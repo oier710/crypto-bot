@@ -19706,3 +19706,17 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-03 07:08:30,899 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-03 07:08:32,322 INFO USDC 186.42 (wallet 0.70 + Aave 0.00 + Dolomite 185.72) | ETH -16.57$ BTC -35.48$ ARB -12.65$ | deuda ETH 0.010474 BTC 0.000628 ARB 109.455372 | HF ∞ / Dolomite 2.49 | acumulado 0.00$ -> equity trading 121.72 USD (total 121.72)
 2026-12-03 07:08:34,614 INFO Chequeo de stops completado.
+2026-12-03 07:21:52,782 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-03 07:21:54,213 INFO USDC 186.42 (wallet 0.70 + Aave 0.00 + Dolomite 185.72) | ETH -16.45$ BTC -35.24$ ARB -12.58$ | deuda ETH 0.010474 BTC 0.000628 ARB 109.455525 | HF ∞ / Dolomite 2.50 | acumulado 0.00$ -> equity trading 122.15 USD (total 122.15)
+2026-12-03 07:21:54,213 WARNING PARCIAL 1 corto BTC: 56292.17 (+1.6 ATR desde 61147.77) -> cierro 1/3 (11.74$)
+2026-12-03 07:21:55,049 INFO DOLOMITE withdraw 11.28 USDC (cuenta 1)
+2026-12-03 07:21:56,501 INFO tx ok ab4a83766b9d51de06b25daa794a41b3e188463a78a5d6f8d1d78fda5e75c8d4 gas=640928
+2026-12-03 07:21:57,431 INFO SWAP exactOut 0xaf88d0 -> 0x2f2a25 | out=20861 in~11781684
+2026-12-03 07:21:59,002 INFO tx ok 2560a43ec695aeb9dd1091428489ce773ae8275ca0c868fb8e799f9bd89f65ed gas=137496
+2026-12-03 07:21:59,003 INFO DOLOMITE repay 20861 0x2f2a25
+2026-12-03 07:22:00,518 INFO tx ok 2a65f17af395a93b48ea4dd0ac4e4ba2b341dd2a25f62f17c1afa41100c5e6ff gas=641449
+2026-12-03 07:22:01,400 INFO CORTO BTC recortado: 11.74$
+2026-12-03 07:22:01,401 WARNING RESULTADO BTC corto (parcial 1): bruto +1.01$ costes 0.09$ -> neto +0.92$ | realizado acumulado +1.84$
+2026-12-03 07:22:01,402 INFO BTC stop a entrada: 61025.47
+2026-12-03 07:22:02,446 INFO USDC 174.64 (wallet 0.20 + Aave 0.00 + Dolomite 174.44) | ETH -16.45$ BTC -23.50$ ARB -12.58$ | deuda ETH 0.010474 BTC 0.000420 ARB 109.455527 | HF ∞ / Dolomite 2.87 | acumulado 0.00$ -> equity trading 122.11 USD (total 122.11)
+2026-12-03 07:22:05,240 INFO Chequeo de stops completado.
