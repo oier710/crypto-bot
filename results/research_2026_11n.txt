@@ -1,0 +1,98 @@
+# Investigación dic-2026 (14ª parte) — stops de más calidad: suelos y techos, Fibonacci y RSI (ideas de Oier)
+Datos: Coinbase 1h reales, evaluación 2024-03-03 -> 2026-12-03. Base = producción v6 (señal, tamaño, cartera y costes reales).
+Comprobación del simulador: diferencia máxima con producción 0.000000 $ (debe ser 0).
+Columna extra: actua = veces que la regla nueva movió el stop o cobró antes.
+
+## PERIODO COMPLETO (2024-03-03 -> 2026-12-03)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)             +107.4%  +30.4%  -19.3%   1.12  11/33   -10.4%   153    60%   +3.17   -3.08   39.59      0
+E10 techo/suelo 10 días tras parcial 1   +97.1%  +28.0%  -19.4%   1.04  12/33   -10.4%   164    59%   +3.06   -2.94   41.65    102
+E20 techo/suelo 20 días tras parcial 1   +98.0%  +28.2%  -18.2%   1.06  12/33   -10.4%   157    59%   +2.95   -2.83   39.06     45
+E10e techo/suelo 10 días desde la entrada   +60.1%  +18.7%  -19.1%   0.78  14/33   -12.4%   240    46%   +2.53   -1.76   52.26    398
+F62 Fibonacci: retrocede como mucho 61.8 %   +70.9%  +21.5%  -19.2%   0.84  13/33   -11.0%   183    57%   +2.83   -2.88   41.70    891
+F38 Fibonacci: retrocede como mucho 38.2 %   +49.0%  +15.6%  -25.1%   0.61  16/33   -16.1%   221    58%   +2.63   -2.98   47.34    935
+FP parciales áureas 1.618 / 2.618 ATR   +98.7%  +28.4%  -21.2%   1.05  12/33   -12.7%   146    58%   +3.37   -3.03   38.34      0
+R1 RSI extremo: persigue a 2 ATR       +57.6%  +18.0%  -19.9%   0.72  13/33   -12.1%   171    54%   +2.57   -2.32   38.42    370
+R2 RSI extremo: cobra la parcial 1 antes  +107.2%  +30.3%  -19.2%   1.13  12/33   -10.4%   155    61%   +3.10   -3.05   39.80     21
+C1 E10 + R1                            +51.3%  +16.2%  -19.9%   0.66  14/33   -12.0%   174    54%   +2.53   -2.32   38.81    409
+
+## 1ª MITAD (2024-03-03 -> 2025-07-19)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +41.4%  +28.7%  -18.6%   1.05   5/16   -10.4%    75    61%   +2.42   -2.52   16.11      0
+E10 techo/suelo 10 días tras parcial 1   +39.0%  +27.1%  -18.4%   0.99   6/16   -10.3%    81    59%   +2.36   -2.34   17.25     53
+E20 techo/suelo 20 días tras parcial 1   +35.5%  +24.7%  -18.2%   0.93   6/16   -10.2%    79    59%   +2.30   -2.37   16.58     26
+E10e techo/suelo 10 días desde la entrada   +30.0%  +21.0%  -17.9%   0.83   7/16   -10.7%   116    46%   +2.22   -1.44   22.51    203
+F62 Fibonacci: retrocede como mucho 61.8 %   +32.1%  +22.4%  -18.0%   0.84   6/16    -8.8%    97    59%   +2.26   -2.51   18.98    458
+F38 Fibonacci: retrocede como mucho 38.2 %   +33.0%  +23.1%  -21.8%   0.78   9/16    -8.8%   121    60%   +2.25   -2.66   23.23    446
+FP parciales áureas 1.618 / 2.618 ATR   +37.1%  +25.8%  -19.2%   0.97   6/16   -11.4%    70    57%   +2.64   -2.39   15.38      0
+R1 RSI extremo: persigue a 2 ATR       +18.9%  +13.4%  -19.9%   0.56   7/16    -7.4%    85    54%   +2.26   -2.30   17.27    169
+R2 RSI extremo: cobra la parcial 1 antes   +37.6%  +26.1%  -18.7%   0.97   6/16   -10.4%    74    61%   +2.39   -2.52   15.84      8
+C1 E10 + R1                            +17.8%  +12.6%  -19.9%   0.54   8/16    -7.4%    86    55%   +2.25   -2.37   17.48    184
+
+## 2ª MITAD (2025-07-19 -> 2026-12-03)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +47.7%  +32.8%  -14.9%   1.32   6/17    -9.0%    77    58%   +2.45   -2.21   18.31      0
+E10 techo/suelo 10 días tras parcial 1   +41.6%  +28.8%  -15.9%   1.16   6/17   -10.2%    83    57%   +2.43   -2.25   19.49     53
+E20 techo/suelo 20 días tras parcial 1   +46.4%  +31.9%  -15.9%   1.28   6/17   -10.5%    78    58%   +2.46   -2.20   18.42     23
+E10e techo/suelo 10 días desde la entrada   +22.5%  +15.9%  -19.2%   0.74   8/17   -12.4%   123    46%   +1.99   -1.51   25.06    196
+F62 Fibonacci: retrocede como mucho 61.8 %   +26.6%  +18.7%  -17.4%   0.82   7/17   -10.8%    86    55%   +2.41   -2.32   18.73    440
+F38 Fibonacci: retrocede como mucho 38.2 %   +14.3%  +10.2%  -23.8%   0.49   7/17   -15.0%   100    55%   +2.24   -2.39   20.43    485
+FP parciales áureas 1.618 / 2.618 ATR   +44.3%  +30.5%  -17.2%   1.21   6/17   -11.1%    74    57%   +2.67   -2.36   18.09      0
+R1 RSI extremo: persigue a 2 ATR       +34.2%  +23.9%  -18.5%   0.97   6/17   -11.7%    85    54%   +2.26   -1.87   18.98    205
+R2 RSI extremo: cobra la parcial 1 antes   +46.7%  +32.2%  -14.5%   1.32   6/17    -9.0%    81    59%   +2.27   -2.09   18.84     15
+C1 E10 + R1                            +30.4%  +21.3%  -18.6%   0.88   6/17   -11.7%    87    53%   +2.24   -1.85   19.25    230
+
+## TERCIO 1 (2024-03-03 -> 2025-02-01)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)               +9.5%  +10.4%  -18.6%   0.46   5/11   -10.4%    60    58%   +2.03   -2.47   12.15      0
+E10 techo/suelo 10 días tras parcial 1    +8.2%   +9.0%  -18.4%   0.42   5/11   -10.3%    62    58%   +1.99   -2.45   12.45     26
+E20 techo/suelo 20 días tras parcial 1    +6.3%   +6.9%  -18.2%   0.35   5/11   -10.2%    63    57%   +1.98   -2.41   12.60     10
+E10e techo/suelo 10 días desde la entrada    +3.0%   +3.3%  -17.9%   0.24   5/11   -10.7%    92    42%   +1.97   -1.40   16.98    142
+F62 Fibonacci: retrocede como mucho 61.8 %    +1.8%   +1.9%  -18.0%   0.20   5/11    -8.8%    80    57%   +1.91   -2.51   14.87    328
+F38 Fibonacci: retrocede como mucho 38.2 %    -5.1%   -5.6%  -21.8%  -0.04   7/11    -8.8%    90    57%   +1.88   -2.58   15.82    294
+FP parciales áureas 1.618 / 2.618 ATR    +6.6%   +7.2%  -19.2%   0.36   5/11   -11.4%    56    54%   +2.23   -2.33   11.60      0
+R1 RSI extremo: persigue a 2 ATR        -3.9%   -4.3%  -19.9%   0.01   6/11    -7.4%    66    53%   +2.01   -2.44   12.91    117
+R2 RSI extremo: cobra la parcial 1 antes    +8.1%   +8.9%  -18.7%   0.42   5/11   -10.4%    60    58%   +1.99   -2.47   12.11      5
+C1 E10 + R1                             -3.9%   -4.3%  -19.9%   0.01   6/11    -7.4%    66    53%   +2.01   -2.44   12.91    120
+
+## TERCIO 2 (lateral) (2025-02-01 -> 2026-01-02)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +46.7%  +52.0%  -11.7%   1.75   2/11    -5.3%    41    63%   +2.79   -1.90    9.55      0
+E10 techo/suelo 10 días tras parcial 1   +45.9%  +51.1%  -11.6%   1.69   3/11    -5.3%    48    62%   +2.59   -1.69   10.96     45
+E20 techo/suelo 20 días tras parcial 1   +46.5%  +51.7%  -11.7%   1.74   2/11    -5.3%    42    62%   +2.79   -1.79    9.69     26
+E10e techo/suelo 10 días desde la entrada   +38.4%  +42.7%  -13.2%   1.47   4/11    -6.8%    63    59%   +2.53   -1.86   13.52    129
+F62 Fibonacci: retrocede como mucho 61.8 %   +36.5%  +40.5%  -13.6%   1.39   4/11    -7.2%    47    57%   +3.16   -2.38   10.77    296
+F38 Fibonacci: retrocede como mucho 38.2 %   +38.9%  +43.2%  -13.3%   1.19   5/11    -5.5%    63    62%   +3.11   -3.22   14.70    330
+FP parciales áureas 1.618 / 2.618 ATR   +46.8%  +52.1%  -11.6%   1.76   3/11    -5.4%    40    62%   +2.82   -1.89    9.43      0
+R1 RSI extremo: persigue a 2 ATR       +36.7%  +40.7%  -12.2%   1.31   3/11    -5.4%    46    57%   +2.65   -1.71   10.38     92
+R2 RSI extremo: cobra la parcial 1 antes   +46.1%  +51.4%  -11.7%   1.74   3/11    -5.3%    40    62%   +2.88   -1.89    9.44      4
+C1 E10 + R1                            +35.5%  +39.4%  -12.3%   1.27   3/11    -5.4%    48    56%   +2.64   -1.68   10.61    127
+
+## TERCIO 3 (2026-01-02 -> 2026-12-03)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +24.7%  +27.3%  -14.5%   1.23   5/11    -9.5%    52    54%   +2.09   -1.77   12.31      0
+E10 techo/suelo 10 días tras parcial 1   +23.4%  +25.8%  -14.8%   1.15   5/11    -9.8%    53    53%   +2.17   -1.84   12.47     34
+E20 techo/suelo 20 días tras parcial 1   +24.7%  +27.3%  -14.5%   1.23   5/11    -9.5%    52    54%   +2.09   -1.77   12.31      7
+E10e techo/suelo 10 días desde la entrada   +13.8%  +15.1%  -18.3%   0.75   6/11   -11.6%    86    41%   +1.90   -1.22   17.38    132
+F62 Fibonacci: retrocede como mucho 61.8 %   +22.6%  +25.0%  -15.9%   1.10   5/11   -10.3%    56    55%   +2.23   -2.04   12.81    276
+F38 Fibonacci: retrocede como mucho 38.2 %   +12.2%  +13.4%  -22.5%   0.61   5/11   -14.7%    66    53%   +2.13   -2.02   14.03    306
+FP parciales áureas 1.618 / 2.618 ATR   +21.0%  +23.1%  -16.4%   1.02   5/11   -11.1%    49    53%   +2.27   -2.02   12.16      0
+R1 RSI extremo: persigue a 2 ATR       +22.6%  +24.9%  -16.9%   1.08   5/11   -10.6%    58    52%   +2.15   -1.67   13.26    167
+R2 RSI extremo: cobra la parcial 1 antes   +26.0%  +28.7%  -13.4%   1.30   5/11    -9.5%    55    56%   +1.96   -1.77   12.95     11
+C1 E10 + R1                            +22.4%  +24.8%  -17.1%   1.07   5/11   -10.8%    58    52%   +2.17   -1.68   13.29    178
+
+## RESUMEN (periodo completo)
+                                              ret  max_dd  neg_months  worst_month  sharpe  trades  win_rate  actua  gana_tercios  gana_ambas_mitades
+variant                                                                                                                                              
+A actual (persigue 3 ATR)                   1.074  -0.193          11       -0.104   1.118     153     0.601      0             0               False
+E10 techo/suelo 10 días tras parcial 1      0.971  -0.194          12       -0.104   1.036     164     0.585    102             0               False
+E20 techo/suelo 20 días tras parcial 1      0.980  -0.182          12       -0.104   1.064     157     0.592     45             0               False
+E10e techo/suelo 10 días desde la entrada   0.601  -0.191          14       -0.124   0.780     240     0.462    398             0               False
+F62 Fibonacci: retrocede como mucho 61.8 %  0.709  -0.192          13       -0.110   0.838     183     0.574    891             0               False
+F38 Fibonacci: retrocede como mucho 38.2 %  0.490  -0.251          16       -0.161   0.608     221     0.579    935             0               False
+FP parciales áureas 1.618 / 2.618 ATR       0.987  -0.212          12       -0.127   1.053     146     0.575      0             1               False
+R1 RSI extremo: persigue a 2 ATR            0.576  -0.199          13       -0.121   0.716     171     0.544    370             0               False
+R2 RSI extremo: cobra la parcial 1 antes    1.072  -0.192          12       -0.104   1.125     155     0.606     21             1               False
+C1 E10 + R1                                 0.513  -0.199          14       -0.120   0.662     174     0.540    409             0               False
+
+Ninguna variante pasa el criterio: se mantiene el stop actual.
