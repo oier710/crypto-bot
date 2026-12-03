@@ -19622,3 +19622,6 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-03 00:06:45,663 INFO USDC 186.41 (wallet 0.70 + Aave 0.00 + Dolomite 185.71) | ETH -17.15$ BTC -36.96$ ARB -12.76$ | deuda ETH 0.010474 BTC 0.000628 ARB 109.450076 | HF ∞ / Dolomite 2.41 | acumulado 0.00$ -> equity trading 119.54 USD (total 119.54)
 2026-12-03 00:06:45,665 INFO Resultado realizado acumulado: +0.92$ | equity trading 119.54$ (+3.79$ desde 115.75$) | acumulado {} = 0.00$ (coste 0.00$)
 2026-12-03 00:06:45,666 INFO Ciclo diario completado. Stops: {'ETH': 1858.7323663121492, 'ARB': 0.14775925498600614, 'BTC': 67366.6506806269} | posiciones: {'ETH': {'entrada': 1891.31, 'parciales': 1, 'ref': 1717.99}, 'ARB': {'entrada': 0.12, 'parciales': 0, 'ref': 0.12}, 'BTC': {'entrada': 61147.77, 'parciales': 0, 'ref': 61147.77}}
+2026-12-03 00:21:15,209 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-03 00:21:17,549 INFO USDC 186.41 (wallet 0.70 + Aave 0.00 + Dolomite 185.71) | ETH -17.19$ BTC -37.00$ ARB -12.74$ | deuda ETH 0.010474 BTC 0.000628 ARB 109.450287 | HF ∞ / Dolomite 2.40 | acumulado 0.00$ -> equity trading 119.48 USD (total 119.48)
+2026-12-03 00:21:21,265 INFO Chequeo de stops completado.
