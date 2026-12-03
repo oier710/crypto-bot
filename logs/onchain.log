@@ -19747,3 +19747,17 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-03 09:36:19,464 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-03 09:36:20,889 INFO USDC 174.64 (wallet 0.20 + Aave 0.00 + Dolomite 174.44) | ETH -16.20$ BTC -23.00$ ARB -12.55$ | deuda ETH 0.010474 BTC 0.000420 ARB 109.457068 | HF ∞ / Dolomite 2.91 | acumulado 0.00$ -> equity trading 122.89 USD (total 122.89)
 2026-12-03 09:36:23,184 INFO Chequeo de stops completado.
+2026-12-03 09:51:09,418 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-03 09:51:13,283 INFO USDC 174.64 (wallet 0.20 + Aave 0.00 + Dolomite 174.44) | ETH -15.95$ BTC -22.38$ ARB -12.29$ | deuda ETH 0.010474 BTC 0.000420 ARB 109.457239 | HF ∞ / Dolomite 2.98 | acumulado 0.00$ -> equity trading 124.03 USD (total 124.03)
+2026-12-03 09:51:13,285 INFO ETH stop persigue: 1858.73 -> 1839.55 (extremo 1532.91, 3.0 ATR)
+2026-12-03 09:51:13,286 WARNING REENTRADA ETH en mínimo nuevo 1532.91 (corrección 2.6 ATR): recompro 7.94$
+2026-12-03 09:51:15,622 INFO DOLOMITE borrow 5181731862668699 0x82aF49
+2026-12-03 09:51:17,717 INFO tx ok 7ae9a0fa8561820dc015d0df95fba0ce381e1d0bab69266408ebd232f428eb17 gas=632280
+2026-12-03 09:51:18,215 INFO SWAP 0x82aF49 -> 0xaf88d0 | in=5181731862668699 out~7941508
+2026-12-03 09:51:20,303 INFO tx ok 2f7b05f20320a124f1ace00ea1f3e6278b848934b6c40c3075c3f7cdad9b6c2c gas=132075
+2026-12-03 09:51:20,545 INFO DOLOMITE deposit 7.89 USDC (cuenta 1)
+2026-12-03 09:51:22,945 INFO tx ok 0a15efe0d9c69ff8dbe4e0d968a3e31939f3d956e8edd9255642af61fbb82c26 gas=640388
+2026-12-03 09:51:23,187 INFO CORTO ETH abierto en Dolomite: 7.94$ | salud 2.69
+2026-12-03 09:51:25,983 INFO USDC 182.58 (wallet 0.25 + Aave 0.00 + Dolomite 182.34) | ETH -23.89$ BTC -22.38$ ARB -12.29$ | deuda ETH 0.015656 BTC 0.000420 ARB 109.457241 | HF ∞ / Dolomite 2.69 | acumulado 0.00$ -> equity trading 124.03 USD (total 124.03)
+2026-12-03 09:51:25,984 INFO ETH stop sube a 1674.01; parciales a 1391.81 y 1250.72
+2026-12-03 09:51:33,072 INFO Chequeo de stops completado.
