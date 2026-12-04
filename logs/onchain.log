@@ -20253,3 +20253,18 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-04 22:51:34,976 INFO BTC stop a entrada: 54307.59
 2026-12-04 22:51:35,981 INFO USDC 183.61 (wallet 0.19 + Aave 0.00 + Dolomite 183.42) | ETH -21.97$ BTC -19.16$ ARB -11.94$ | deuda ETH 0.015658 BTC 0.000420 ARB 109.483811 | HF ∞ / Dolomite 3.00 | acumulado 0.00$ -> equity trading 130.53 USD (total 130.53)
 2026-12-04 22:51:38,385 INFO Chequeo de stops completado.
+2026-12-04 23:06:23,229 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-04 23:06:25,037 INFO USDC 183.61 (wallet 0.19 + Aave 0.00 + Dolomite 183.42) | ETH -21.44$ BTC -18.72$ ARB -11.59$ | deuda ETH 0.015658 BTC 0.000420 ARB 109.483994 | HF ∞ / Dolomite 3.05 | acumulado 0.00$ -> equity trading 131.85 USD (total 131.85)
+2026-12-04 23:06:25,039 WARNING PARCIAL 1 corto ETH: 1375.43 (+1.7 ATR desde 1532.91) -> cierro 1/3 (7.15$)
+2026-12-04 23:06:26,321 INFO DOLOMITE withdraw 7.10 USDC (cuenta 1)
+2026-12-04 23:06:27,798 INFO tx ok 494dd34a4871e97da3630374d07eaab5dad59c9aa5a740cd7a6b0d81a1a86e1d gas=959723
+2026-12-04 23:06:28,728 INFO SWAP exactOut 0xaf88d0 -> 0x82aF49 | out=5195771219068318 in~7135820
+2026-12-04 23:06:30,327 INFO tx ok ec3c054bd28e1672430abecd3e1711a31bb1bcc375010ba022887cb558ce2184 gas=591962
+2026-12-04 23:06:30,328 INFO DOLOMITE repay 5195771219068318 0x82aF49
+2026-12-04 23:06:31,866 INFO tx ok 3627b0d4723922868c6a63a67b28f5c0770abbfe6375388183a30daf91b962dd gas=946191
+2026-12-04 23:06:32,710 INFO CORTO ETH recortado: 7.15$
+2026-12-04 23:06:32,711 WARNING RESULTADO ETH corto (parcial 1): bruto +2.06$ costes 0.08$ -> neto +1.98$ | realizado acumulado +7.37$
+2026-12-04 23:06:32,712 INFO ETH stop a entrada: 1674.01
+2026-12-04 23:06:32,712 INFO ETH stop persigue: 1674.01 -> 1657.62 (extremo 1375.43, 3.0 ATR)
+2026-12-04 23:06:33,706 INFO USDC 176.49 (wallet 0.17 + Aave 0.00 + Dolomite 176.32) | ETH -14.30$ BTC -18.72$ ARB -11.59$ | deuda ETH 0.010463 BTC 0.000420 ARB 109.483996 | HF ∞ / Dolomite 3.40 | acumulado 0.00$ -> equity trading 131.88 USD (total 131.88)
+2026-12-04 23:06:36,845 INFO Chequeo de stops completado.
