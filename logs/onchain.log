@@ -20033,3 +20033,17 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-04 06:52:03,442 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-04 06:52:04,870 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.60) | ETH -24.23$ BTC -10.79$ ARB -13.02$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.472350 | HF ∞ / Dolomite 3.09 | acumulado 0.00$ -> equity trading 123.76 USD (total 123.76)
 2026-12-04 06:52:07,358 INFO Chequeo de stops completado.
+2026-12-04 07:06:13,890 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-04 07:06:17,964 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.60) | ETH -24.07$ BTC -10.66$ ARB -12.94$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.472520 | HF ∞ / Dolomite 3.11 | acumulado 0.00$ -> equity trading 124.13 USD (total 124.13)
+2026-12-04 07:06:17,966 INFO BTC stop persigue: 60478.03 -> 60373.50 (extremo 51045.18, 3.0 ATR)
+2026-12-04 07:06:17,967 WARNING REENTRADA BTC en mínimo nuevo 51045.18 (corrección 1.2 ATR): recompro 21.29$
+2026-12-04 07:06:20,485 INFO DOLOMITE borrow 41701 0x2f2a25
+2026-12-04 07:06:22,674 INFO tx ok dc49cc16ee79c901f2c06f77686d1e9e482f76efda311262eebcc0f946e460bb gas=634212
+2026-12-04 07:06:23,194 INFO SWAP 0x2f2a25 -> 0xaf88d0 | in=41701 out~21370839
+2026-12-04 07:06:25,128 INFO tx ok c1ba6a37f13c6e4d03ed1a96682d20e45c5d2323610e4d0d100c7e6a5fd20fff gas=136307
+2026-12-04 07:06:25,382 INFO DOLOMITE deposit 21.32 USDC (cuenta 1)
+2026-12-04 07:06:27,754 INFO tx ok 9ff9240337520916f5db191e6f5f200cc2492b53f41bff080abe2c7093f54698 gas=640304
+2026-12-04 07:06:28,041 INFO CORTO BTC abierto en Dolomite: 21.29$ | salud 2.42
+2026-12-04 07:06:30,963 INFO USDC 193.17 (wallet 0.25 + Aave 0.00 + Dolomite 192.92) | ETH -24.07$ BTC -31.95$ ARB -12.94$ | deuda ETH 0.015657 BTC 0.000628 ARB 109.472522 | HF ∞ / Dolomite 2.42 | acumulado 0.00$ -> equity trading 124.22 USD (total 124.22)
+2026-12-04 07:06:30,964 INFO BTC stop sube a 55839.16; parciales a 46251.20 y 41457.23
+2026-12-04 07:06:38,159 INFO Chequeo de stops completado.
