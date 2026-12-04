@@ -19940,3 +19940,15 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-03 23:51:36,054 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-03 23:51:40,208 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.21$ BTC -11.08$ ARB -13.18$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467330 | HF ∞ / Dolomite 3.00 | acumulado 0.00$ -> equity trading 122.33 USD (total 122.33)
 2026-12-03 23:51:47,588 INFO Chequeo de stops completado.
+2026-12-04 00:06:06,962 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-04 00:06:09,403 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.14$ BTC -11.04$ ARB -13.17$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467503 | HF ∞ / Dolomite 3.01 | acumulado 0.00$ -> equity trading 122.45 USD (total 122.45)
+2026-12-04 00:06:11,089 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.14$ BTC -11.04$ ARB -13.17$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467503 | HF ∞ / Dolomite 3.01 | acumulado 0.00$ -> equity trading 122.45 USD (total 122.45)
+2026-12-04 00:06:18,241 INFO BTC cierre=52752.73 señal=-1 ATR=3195.98 tengo=-11.04$ objetivo=-11.04$
+2026-12-04 00:06:25,611 INFO ETH cierre=1611.60 señal=-1 ATR=101.05 tengo=-25.14$ objetivo=-25.14$
+2026-12-04 00:06:37,957 INFO ARB cierre=0.12 señal=-1 ATR=0.01 tengo=-13.17$ objetivo=-13.17$
+2026-12-04 00:06:39,652 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.14$ BTC -11.04$ ARB -13.17$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467509 | HF ∞ / Dolomite 3.01 | acumulado 0.00$ -> equity trading 122.45 USD (total 122.45)
+2026-12-04 00:06:45,486 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.14$ BTC -11.04$ ARB -13.17$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467510 | HF ∞ / Dolomite 3.01 | acumulado 0.00$ -> equity trading 122.45 USD (total 122.45)
+2026-12-04 00:06:45,487 INFO ACUMULACIÓN: ganancia nueva +2.78$ -> 1.11$ pendientes de comprar (30 %)
+2026-12-04 00:06:47,280 INFO USDC 171.80 (wallet 0.20 + Aave 0.00 + Dolomite 171.59) | ETH -25.14$ BTC -11.04$ ARB -13.17$ | deuda ETH 0.015657 BTC 0.000211 ARB 109.467510 | HF ∞ / Dolomite 3.01 | acumulado 0.00$ -> equity trading 122.45 USD (total 122.45)
+2026-12-04 00:06:47,280 INFO Resultado realizado acumulado: +3.70$ | equity trading 122.45$ (+6.70$ desde 115.75$) | acumulado {} = 0.00$ (coste 0.00$)
+2026-12-04 00:06:47,281 INFO Ciclo diario completado. Stops: {'ETH': 1674.006066760353, 'ARB': 0.14775925498600614, 'BTC': 60478.03102094036} | posiciones: {'ETH': {'entrada': 1772.17, 'parciales': 0, 'ref': 1532.91}, 'ARB': {'entrada': 0.12, 'parciales': 0, 'ref': 0.12}, 'BTC': {'entrada': 61147.77, 'parciales': 2, 'ref': 61147.77}}
