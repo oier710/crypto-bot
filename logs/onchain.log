@@ -20239,3 +20239,17 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-04 22:36:08,166 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-04 22:36:12,291 INFO USDC 193.19 (wallet 0.25 + Aave 0.00 + Dolomite 192.94) | ETH -23.33$ BTC -30.03$ ARB -13.02$ | deuda ETH 0.015658 BTC 0.000628 ARB 109.483626 | HF ∞ / Dolomite 2.51 | acumulado 0.00$ -> equity trading 126.82 USD (total 126.82)
 2026-12-04 22:36:19,610 INFO Chequeo de stops completado.
+2026-12-04 22:51:26,294 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-04 22:51:27,683 INFO USDC 193.19 (wallet 0.25 + Aave 0.00 + Dolomite 192.94) | ETH -21.97$ BTC -28.74$ ARB -11.94$ | deuda ETH 0.015658 BTC 0.000628 ARB 109.483810 | HF ∞ / Dolomite 2.68 | acumulado 0.00$ -> equity trading 130.54 USD (total 130.54)
+2026-12-04 22:51:27,685 WARNING PARCIAL 1 corto BTC: 45921.63 (+1.6 ATR desde 51045.18) -> cierro 1/3 (9.58$)
+2026-12-04 22:51:28,490 INFO DOLOMITE withdraw 9.52 USDC (cuenta 1)
+2026-12-04 22:51:30,080 INFO tx ok 9969fefe5036d89c29963c900f0a0792fae4f4b3bd965e13a05462aac716b625 gas=640077
+2026-12-04 22:51:31,005 INFO SWAP exactOut 0xaf88d0 -> 0x2f2a25 | out=20861 in~9580871
+2026-12-04 22:51:32,635 INFO tx ok 324a953a514a627bd2de2fb1dd62a5c8d49e114a2081d96a4ad073860c02837b gas=144952
+2026-12-04 22:51:32,636 INFO DOLOMITE repay 20861 0x2f2a25
+2026-12-04 22:51:34,111 INFO tx ok 9b79ef380d0fabe0ef663db0773e612af78cd93a0a79f3b549aad10571b9224c gas=640650
+2026-12-04 22:51:34,974 INFO CORTO BTC recortado: 9.58$
+2026-12-04 22:51:34,975 WARNING RESULTADO BTC corto (parcial 1): bruto +1.77$ costes 0.09$ -> neto +1.69$ | realizado acumulado +5.39$
+2026-12-04 22:51:34,976 INFO BTC stop a entrada: 54307.59
+2026-12-04 22:51:35,981 INFO USDC 183.61 (wallet 0.19 + Aave 0.00 + Dolomite 183.42) | ETH -21.97$ BTC -19.16$ ARB -11.94$ | deuda ETH 0.015658 BTC 0.000420 ARB 109.483811 | HF ∞ / Dolomite 3.00 | acumulado 0.00$ -> equity trading 130.53 USD (total 130.53)
+2026-12-04 22:51:38,385 INFO Chequeo de stops completado.
