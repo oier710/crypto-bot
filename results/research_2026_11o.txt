@@ -1,0 +1,77 @@
+# Investigación dic-2026 (15ª parte) — tope en % al stop que persigue (crítica de Oier)
+Datos: Coinbase 1h reales, evaluación 2024-03-05 -> 2026-12-05. Base = producción v6 (señal, tamaño, cartera y costes reales).
+Comprobación del simulador: diferencia máxima con producción 0.000000 $ (debe ser 0).
+Columna extra: actua = veces que el tope en % apretó el stop.
+
+## PERIODO COMPLETO (2024-03-05 -> 2026-12-05)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)             +115.9%  +32.3%  -19.6%   1.23  11/33   -10.4%   153    61%   +3.02   -3.08   38.83      0
+T8 tope 8 % desde parcial 1            +82.9%  +24.6%  -22.3%   0.88  14/33   -13.1%   207    57%   +2.57   -2.56   43.96    821
+T10 tope 10 % desde parcial 1          +81.0%  +24.1%  -22.8%   0.89  15/33   -13.3%   192    58%   +2.51   -2.59   41.78    746
+T12 tope 12 % desde parcial 1          +90.0%  +26.3%  -20.3%   0.96  16/33   -11.8%   184    59%   +2.54   -2.58   42.04    661
+T15 tope 15 % desde parcial 1         +111.9%  +31.4%  -19.4%   1.12  15/33   -13.0%   176    60%   +2.86   -2.78   42.09    611
+T10b tope 10 % solo último tercio      +70.3%  +21.3%  -20.8%   0.87  15/33   -11.8%   175    57%   +2.47   -2.60   38.96    327
+T10e tope 10 % desde la entrada        +36.9%  +12.1%  -24.8%   0.60  16/33   -11.8%   305    47%   +1.77   -1.40   52.02   3634
+
+## 1ª MITAD (2024-03-05 -> 2025-07-21)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +36.5%  +25.4%  -18.7%   1.08   5/16   -10.4%    75    63%   +2.25   -2.62   15.72      0
+T8 tope 8 % desde parcial 1            +19.4%  +13.8%  -22.3%   0.65   8/16    -8.9%   110    57%   +2.15   -2.54   21.03    406
+T10 tope 10 % desde parcial 1          +19.6%  +13.9%  -20.9%   0.66   9/16   -10.2%   101    59%   +2.07   -2.61   19.72    341
+T12 tope 12 % desde parcial 1          +25.9%  +18.2%  -19.5%   0.78  10/16    -9.2%    98    61%   +2.07   -2.69   19.79    296
+T15 tope 15 % desde parcial 1          +32.1%  +22.5%  -18.1%   0.91   9/16    -9.9%    91    62%   +2.18   -2.70   18.51    270
+T10b tope 10 % solo último tercio      +18.3%  +13.0%  -20.8%   0.65   9/16    -9.4%    91    57%   +2.24   -2.58   18.13    118
+T10e tope 10 % desde la entrada         +7.4%   +5.3%  -24.8%   0.44  10/16    -9.9%   162    48%   +1.53   -1.38   25.59   1874
+
+## 2ª MITAD (2025-07-21 -> 2026-12-05)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +48.0%  +33.0%  -16.1%   1.33   6/17   -10.2%    78    55%   +2.31   -2.04   18.01      0
+T8 tope 8 % desde parcial 1            +47.9%  +32.9%  -20.4%   1.11   6/17   -12.3%    96    54%   +2.35   -1.96   20.04    425
+T10 tope 10 % desde parcial 1          +44.4%  +30.6%  -21.3%   1.09   6/17   -12.8%    91    54%   +2.21   -1.87   19.04    425
+T12 tope 12 % desde parcial 1          +45.8%  +31.5%  -18.5%   1.14   6/17   -11.2%    86    53%   +2.21   -1.77   18.83    377
+T15 tope 15 % desde parcial 1          +52.1%  +35.6%  -16.7%   1.33   6/17   -12.0%    85    54%   +2.38   -1.83   18.81    354
+T10b tope 10 % solo último tercio      +40.2%  +27.8%  -17.4%   1.10   6/17   -11.4%    85    55%   +2.03   -1.97   18.66    221
+T10e tope 10 % desde la entrada        +27.6%  +19.4%  -22.1%   0.80   6/17   -10.9%   143    44%   +2.02   -1.44   26.29   1768
+
+## TERCIO 1 (2024-03-05 -> 2025-02-03)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +13.6%  +14.9%  -18.7%   0.77   5/11   -10.4%    60    60%   +1.86   -2.60   11.96      0
+T8 tope 8 % desde parcial 1             -6.6%   -7.2%  -22.3%   0.08   6/11    -8.9%    82    56%   +1.78   -2.46   14.53    265
+T10 tope 10 % desde parcial 1           -6.3%   -6.8%  -20.9%   0.09   7/11   -10.2%    74    57%   +1.77   -2.52   13.50    221
+T12 tope 12 % desde parcial 1           -1.0%   -1.1%  -19.5%   0.28   8/11    -9.2%    70    57%   +1.81   -2.58   13.13    185
+T15 tope 15 % desde parcial 1           +0.5%   +0.5%  -18.1%   0.33   7/11    -9.9%    68    57%   +1.79   -2.54   12.81    182
+T10b tope 10 % solo último tercio       -3.3%   -3.6%  -20.8%   0.20   7/11    -9.4%    70    56%   +1.92   -2.50   13.06     79
+T10e tope 10 % desde la entrada        -15.0%  -16.3%  -24.8%  -0.26   8/11    -9.9%   116    46%   +1.35   -1.40   17.30   1264
+
+## TERCIO 2 (lateral) (2025-02-03 -> 2026-01-04)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +40.7%  +45.2%  -11.8%   1.74   2/11    -5.5%    41    63%   +2.57   -1.86    9.34      0
+T8 tope 8 % desde parcial 1            +22.7%  +25.0%  -14.5%   0.95   4/11    -7.8%    59    58%   +2.67   -2.26   12.63    267
+T10 tope 10 % desde parcial 1          +28.1%  +31.1%  -13.3%   1.13   4/11    -6.5%    57    60%   +2.63   -2.13   12.41    240
+T12 tope 12 % desde parcial 1          +28.0%  +31.0%  -13.2%   1.15   4/11    -6.0%    56    62%   +2.34   -2.06   12.28    211
+T15 tope 15 % desde parcial 1          +39.2%  +43.5%  -11.9%   1.55   4/11    -5.6%    50    62%   +2.71   -2.11   11.02    188
+T10b tope 10 % solo último tercio      +24.8%  +27.4%  -13.2%   1.11   3/11    -6.1%    48    56%   +2.44   -2.07   10.44     98
+T10e tope 10 % desde la entrada        +20.6%  +22.7%  -13.6%   0.96   4/11    -7.9%    97    48%   +2.28   -1.57   17.92   1225
+
+## TERCIO 3 (2026-01-04 -> 2026-12-05)
+variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  actua
+A actual (persigue 3 ATR)              +37.1%  +41.2%  -14.7%   1.61   5/11    -9.5%    52    56%   +2.06   -1.86   12.63      0
+T8 tope 8 % desde parcial 1            +43.6%  +48.5%  -19.2%   1.57   5/11   -11.5%    66    59%   +2.20   -2.08   14.60    303
+T10 tope 10 % desde parcial 1          +39.9%  +44.3%  -20.0%   1.50   5/11   -12.0%    62    58%   +2.07   -1.96   13.88    294
+T12 tope 12 % desde parcial 1          +40.6%  +45.1%  -17.2%   1.56   5/11   -10.5%    57    56%   +2.09   -1.70   13.54    255
+T15 tope 15 % desde parcial 1          +39.7%  +44.1%  -15.4%   1.62   5/11   -11.0%    56    55%   +2.13   -1.67   13.02    243
+T10b tope 10 % solo último tercio      +38.1%  +42.2%  -16.3%   1.56   5/11   -10.7%    58    59%   +2.00   -2.07   13.68    155
+T10e tope 10 % desde la entrada        +31.7%  +35.1%  -20.3%   1.29   5/11   -10.4%    90    43%   +2.05   -1.27   17.52   1143
+
+## RESUMEN (periodo completo)
+                                     ret  max_dd  neg_months  worst_month  sharpe  trades  win_rate  actua  gana_tercios  gana_ambas_mitades
+variant                                                                                                                                     
+A actual (persigue 3 ATR)          1.159  -0.196          11       -0.104   1.227     153     0.608      0             0               False
+T8 tope 8 % desde parcial 1        0.829  -0.223          14       -0.131   0.883     207     0.570    821             1               False
+T10 tope 10 % desde parcial 1      0.810  -0.228          15       -0.133   0.893     192     0.578    746             1               False
+T12 tope 12 % desde parcial 1      0.900  -0.203          16       -0.118   0.958     184     0.587    661             1               False
+T15 tope 15 % desde parcial 1      1.119  -0.194          15       -0.130   1.124     176     0.597    611             1               False
+T10b tope 10 % solo último tercio  0.703  -0.208          15       -0.118   0.868     175     0.571    327             1               False
+T10e tope 10 % desde la entrada    0.369  -0.248          16       -0.118   0.601     305     0.466   3634             0               False
+
+Ninguna variante pasa el criterio: se mantiene el stop actual.
