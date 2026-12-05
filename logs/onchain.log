@@ -20338,3 +20338,6 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-05 01:51:09,204 INFO BTC stop persigue: 53608.15 -> 53257.69 (extremo 43669.74, 3.0 ATR)
 2026-12-05 01:51:09,204 INFO ETH stop persigue: 1657.62 -> 1653.15 (extremo 1370.96, 3.0 ATR)
 2026-12-05 01:51:12,885 INFO Chequeo de stops completado.
+2026-12-05 02:06:11,083 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-05 02:06:12,939 INFO USDC 170.38 (wallet 0.10 + Aave 0.00 + Dolomite 170.28) | ETH -14.26$ BTC -18.23$ ARB -7.00$ | deuda ETH 0.010463 BTC 0.000420 ARB 73.088383 | HF ∞ / Dolomite 3.76 | acumulado 2.36$ -> equity trading 130.89 USD (total 133.25)
+2026-12-05 02:06:15,588 INFO Chequeo de stops completado.
