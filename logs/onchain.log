@@ -20826,3 +20826,6 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-06 14:21:04,880 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-06 14:21:06,447 INFO USDC 161.77 (wallet 0.19 + Aave 0.00 + Dolomite 161.59) | ETH -14.83$ BTC -9.60$ ARB -8.47$ | deuda ETH 0.010464 BTC 0.000211 ARB 73.106250 | HF ∞ / Dolomite 4.25 | acumulado 2.47$ -> equity trading 128.87 USD (total 131.34)
 2026-12-06 14:21:09,160 INFO Chequeo de stops completado.
+2026-12-06 14:36:12,440 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-06 14:36:14,683 INFO USDC 161.77 (wallet 0.19 + Aave 0.00 + Dolomite 161.59) | ETH -14.93$ BTC -9.67$ ARB -8.52$ | deuda ETH 0.010464 BTC 0.000211 ARB 73.106375 | HF ∞ / Dolomite 4.21 | acumulado 2.49$ -> equity trading 128.65 USD (total 131.14)
+2026-12-06 14:36:18,274 INFO Chequeo de stops completado.
