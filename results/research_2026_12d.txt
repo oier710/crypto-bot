@@ -1,0 +1,4 @@
+# Investigación dic-2026 (4ª parte) — liquidez en Uniswap solo en mercado lateral
+Pool ETH/USDC 0.05 %: 0xc6962004f452be9203591991d15f6b388e09e8d0 · token0 WETH · token1 USDC · fee 500
+  https://arbitrum-one-rpc.publicnode.com: 403 Client Error: Forbidden for url: https://arbitrum-one-rpc.publicnode.com/
+  https://arbitrum.llamarpc.com: HTTPSConnectionPool(host='arbitrum.llamarpc.com', port=443): Max retries exceede
