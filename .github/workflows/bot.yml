@@ -74,6 +74,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -f logs/onchain_state.json logs/onchain_trades.csv logs/onchain.log logs/equity.csv logs/pnl.csv || true
           git add -f logs/notify_state.json 2>/dev/null || true
+          git add -f logs/accum.csv 2>/dev/null || true
           git diff --cached --quiet || git commit -m "bot: $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase --autostash || true
           git push || true
