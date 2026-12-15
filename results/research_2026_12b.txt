@@ -14,11 +14,22 @@ Pasan el filtro de elección: 7 · elegidas: 7
 ## Las elegidas (con datos de la 1ª mitad) y lo que hicieron después
 cuenta         cambios ret elegir Sharpe | ret probar   caída Sharpe
 0xf124…5bf1        50     +20.9%   2.26 |     -13.6%  -28.7%  -0.69
-0x44f4…fab0        66      +8.5%   1.00 |     -10.4%  -14.7%  -1.35
-0x65f1…8171        14      +7.1%   0.73 |     +10.1%  -12.9%   1.22
+0x44f4…fab0        66      +8.5%   1.00 |     -10.7%  -14.7%  -1.38
+0x65f1…8171        14      +7.1%   0.73 |      +9.8%  -12.9%   1.18
 0xba43…3063       114      +4.1%   0.71 |      -8.4%  -12.3%  -1.61
 0xef63…ff18        12      +0.4%   0.37 |      -1.2%   -3.0%  -0.54
 0xb683…8b92         8      +1.7%   0.35 |      +0.0%   +0.0%   0.00
 0x79b5…730c        37      +0.8%   0.29 |      -4.6%  -17.0%  -0.45
 
 ## Contraste: ¿la 1ª mitad predice la 2ª? (todas las cuentas útiles)
+Correlación de rangos Sharpe elegir vs probar: -0.06 (0 = la historia no dice nada)
+Retorno medio al probar · mejor cuarto en elegir: -2.7% · peor cuarto: -2.3% · todas: -2.8%
+
+## Periodo de prueba (fuera de muestra)
+                              retorno   caída Sharpe | 1er cuarto | 2º cuarto
+cartera copiadora (10)          -4.1%   -9.6%  -0.84 |   -4.6% -1.97 |   +0.5%  0.33
+nuestro sistema BTC/ETH        +22.5%  -14.6%   1.74 |   -9.0% -1.74 |  +34.6%  5.01
+comprar y mantener             -24.9%  -51.3%  -0.80 |  +28.1%  2.58 |  -41.4% -3.55
+Correlación diaria copiadora vs nuestro sistema: -0.33
+
+VEREDICTO: NO PASA (completo no, 1er cuarto no, 2º cuarto no)
