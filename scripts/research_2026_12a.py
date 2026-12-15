@@ -62,7 +62,8 @@ def load(ticker: str) -> pd.DataFrame:
         for _ in range(3):
             try:
                 r = requests.get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}",
-                                 params={"range": "max", "interval": "1d", "events": "div,splits"},
+                                 params={"period1": int(pd.Timestamp(START).timestamp()), "period2": int(time.time()),
+                                         "interval": "1d", "events": "div,splits"},
                                  headers=UA, timeout=60)
                 r.raise_for_status()
                 j = r.json()["chart"]["result"][0]
@@ -71,6 +72,8 @@ def load(ticker: str) -> pd.DataFrame:
                 df = pd.DataFrame({"open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"],
                                    "adj": adj}, index=pd.to_datetime(j["timestamp"], unit="s").normalize())
                 df = df.dropna()
+                if len(df) < 1000:
+                    raise RuntimeError(f"solo {len(df)} velas (¿no diarias?)")
                 df = df[~df.index.duplicated(keep="last")]
                 k = df["adj"] / df["close"]
                 for c in ("open", "high", "low", "close"):
