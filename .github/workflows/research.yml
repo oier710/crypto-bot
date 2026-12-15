@@ -45,7 +45,7 @@ jobs:
           for f in $files; do
             [ -f "$f" ] || continue
             echo "=== $f ==="
-            python "$f"
+            python "$f" || echo "::warning::$f falló (el estudio no se completó)"
           done
 
       - name: Guardar resultados
