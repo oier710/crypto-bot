@@ -19,7 +19,7 @@ Criterio (fijado antes):
   2) Combinada 80/20: Sharpe mayor que la actual en el periodo completo y en ambas mitades, y caída máxima no peor
      que la actual en más de 1 punto.
   PASA si cumple 1) y 2).
-Salida: results/research_2026_12e.txt y .csv
+Salida: results/research_2026_12e.txt y .csv (1ª ejecución: 2026-12-15)
 """
 from __future__ import annotations
 

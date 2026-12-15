@@ -42,8 +42,10 @@ from bot.strategies import trend_ema  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "results"
 FEES_FILE = OUT / "research_2026_12d_fees.csv"
-RPCS = ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.drpc.org",
-        "https://arbitrum.llamarpc.com"]
+RPCS = ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co", "https://arbitrum-one.public.blastapi.io",
+        "https://arbitrum.drpc.org", "https://1rpc.io/arb", "https://rpc.ankr.com/arbitrum",
+        "https://arbitrum.blockpi.network/v1/rpc/public", "https://arb-pokt.nodies.app",
+        "https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.llamarpc.com", "https://arbitrum.meowrpc.com"]
 FACTORY = "0x1F98431c8aD98523631AE4a59f267346ea31F984"
 WETH = "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1"
 USDC = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
@@ -90,6 +92,7 @@ def pick_rpc(pool: str, old_block: int):
             if res[0] and res[0] != "0x":
                 say(f"RPC con historial: {u}")
                 return u
+            say(f"  {u}: sin historial ({str(res[0])[:60]})")
         except Exception as e:  # noqa: BLE001
             say(f"  {u}: {str(e)[:80]}")
     return None
