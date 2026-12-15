@@ -6,7 +6,7 @@ API para bots). Aquí solo se LEEN datos públicos del Polymarket internacional 
 
 Diseño (fijado ANTES de ver resultados):
   Mercados: binarios (2 resultados) cerrados y resueltos (precio final 1/0), con volumen >= 50 k$, que se cerraron en
-  los últimos ~2 años. Precio: historial horario de la CLOB del resultado 0 (el otro = 1 - p; ignora el diferencial).
+  los últimos ~2 años. Precio: historial (velas de 3 h) de la data-api v2 del resultado 0 (el otro = 1 - p; ignora el diferencial).
   1) CALIBRACIÓN: a 24 h y a 7 días del cierre, por tramos de precio, ¿con qué frecuencia gana de verdad el resultado?
      (si los favoritos ganan más de lo que dice su precio, hay ventaja en comprarlos; los improbables al revés).
   2) REGLAS (cada mercado, ambos resultados; se compra el que cumple; se mantiene hasta la resolución):
@@ -34,7 +34,7 @@ import requests
 
 OUT = Path(__file__).resolve().parent.parent / "results"
 GAMMA = "https://gamma-api.polymarket.com/markets"
-CLOB = "https://clob.polymarket.com/prices-history"
+HIST = "https://data-api.polymarket.com/v2/prices-history"
 MIN_VOL, DAYS_BACK, MAX_MARKETS = 50_000, 730, 2000
 CACHE_FILE = OUT / "research_2026_12c_cache.csv"
 RULES = {
@@ -53,12 +53,16 @@ def say(s: str = "") -> None:
 
 
 def get(url, params, tries=4):
+    last = None
     for k in range(tries):
         try:
             r = requests.get(url, params=params, headers=UA, timeout=60)
             if r.status_code == 429:
                 time.sleep(5 * (k + 1))
                 continue
+            if 400 <= r.status_code < 500:
+                say(f"  {r.status_code} en {url}: {r.text[:200]}")
+                return None
             r.raise_for_status()
             return r.json()
         except Exception as e:  # noqa: BLE001
@@ -83,7 +87,7 @@ def list_markets() -> pd.DataFrame:
     while len(rows) < 20000:
         j = get(GAMMA, {"closed": "true", "limit": 500, "offset": offset, "order": "volumeNum", "ascending": "false",
                         "end_date_min": since, "volume_num_min": MIN_VOL})
-        if not j:
+        if not j or not isinstance(j, list):
             break
         if offset == 0:
             say(f"Ejemplo de mercado (claves): {sorted(j[0].keys())[:40]}")
@@ -108,9 +112,7 @@ def list_markets() -> pd.DataFrame:
                     cat = ev[0].get("category") or ev[0].get("seriesSlug") or ""
             rows.append(dict(id=m.get("id"), q=(m.get("question") or "")[:80], end=pd.to_datetime(end, utc=True),
                              vol=vol, tok0=toks[0], tok1=toks[1], win0=int(p[0] == 1.0), cat=str(cat)[:20]))
-        if len(j) < 500:
-            break
-        offset += 500
+        offset += len(j)
         time.sleep(0.3)
     df = pd.DataFrame(rows).drop_duplicates("id")
     return df
@@ -128,13 +130,13 @@ def prices(tok: str, end: pd.Timestamp, cache: dict) -> dict:
     if (tok, 24) in cache and (tok, 168) in cache:
         return {h: cache[(tok, h)] for h in (24, 168)}
     t24, t168 = (int((end - pd.Timedelta(hours=h)).timestamp()) for h in (24, 168))
-    j = get(CLOB, {"market": tok, "startTs": t168 - 12 * 3600, "endTs": t24 + 1, "fidelity": 60})
+    j = get(HIST, {"token_id": tok, "start": t168 - 12 * 3600, "end": t24 + 1, "bucket_seconds": 10800})
     time.sleep(0.1)
-    hist = (j or {}).get("history") or []
+    hist = [(int(x["timestamp"]), float(x["price"])) for x in ((j or {}).get("data") or [])]
     out = {}
     for h, t in ((24, t24), (168, t168)):
-        pts = [x for x in hist if x["t"] <= t and x["t"] >= t - 12 * 3600]
-        out[h] = float(pts[-1]["p"]) if pts else None
+        pts = [pp for tt, pp in hist if t - 12 * 3600 <= tt <= t]
+        out[h] = pts[-1] if pts else None
         cache[(tok, h)] = out[h]
     return out
 
@@ -194,6 +196,9 @@ def main():
                 for side, p in ((0, p0), (1, 1.0 - p0)):
                     win = m.win0 if side == 0 else 1 - m.win0
                     obs.append(dict(id=m.id, end=m.end, cat=m.cat, h=hours, p=p, win=win))
+            if n == 25 and not obs:
+                say("Ningún precio en los primeros 25 mercados: se aborta para revisar la API.")
+                break
             if n % 250 == 0:
                 say(f"  ... {n}/{len(mk)} mercados")
                 save_cache(cache)
