@@ -94,6 +94,42 @@ def leaderboard() -> pd.DataFrame:
 
 def fills(addr: str, t0: int, t1: int) -> tuple[list, bool]:
     """Devuelve fills de BTC/ETH entre t0 y t1 (ms) y si el historial llega hasta t0."""
+    if addr in CACHE:
+        return CACHE[addr]
+    res, reached = _fills(addr, t0, t1)
+    CACHE[addr] = (res, reached)
+    return res, reached
+
+
+CACHE_FILE = OUT / "research_2026_12b_fills.csv"
+CACHE: dict = {}
+
+
+def load_cache():
+    if not CACHE_FILE.exists():
+        return
+    c = pd.read_csv(CACHE_FILE)
+    for addr, g in c.groupby("addr"):
+        reached = bool(g["reached"].iloc[0])
+        fl = [dict(coin=r.coin, time=int(r.time), startPosition=str(r.startPosition), sz=str(r.sz), side=r.side)
+              for r in g.itertuples() if isinstance(r.coin, str)]
+        CACHE[addr] = (fl, reached)
+    say(f"Caché: {len(CACHE)} cuentas ya leídas antes")
+
+
+def save_cache():
+    rows = []
+    for addr, (fl, reached) in CACHE.items():
+        if not fl:
+            rows.append(dict(addr=addr, reached=reached, coin=None, time=0, startPosition=0, sz=0, side=None))
+        for f in fl:
+            rows.append(dict(addr=addr, reached=reached, coin=f["coin"], time=int(f["time"]),
+                             startPosition=f["startPosition"], sz=f["sz"], side=f["side"]))
+    OUT.mkdir(exist_ok=True)
+    pd.DataFrame(rows).to_csv(CACHE_FILE, index=False)
+
+
+def _fills(addr: str, t0: int, t1: int) -> tuple[list, bool]:
     out, start, end, reached = [], t0, t1, False
     for _ in range(6):                                   # 6 x 2000 > el máximo que da la API (10.000 últimos)
         j = post({"type": "userFillsByTime", "user": addr, "startTime": start, "endTime": end})
@@ -199,6 +235,7 @@ def main():
     idx = pd.date_range(t0, now, freq="1h")
     px = {c: h[c]["close"].reindex(idx).ffill().bfill() for c in COINS}
 
+    load_cache()
     lb = leaderboard()
     say(f"Ranking: {len(lb)} cuentas")
     pool = lb[(lb.value >= 25_000) & (lb.vlm_month >= 5e5) & (lb.vlm_month <= 3e8)]
@@ -245,7 +282,7 @@ def main():
 
     say("\n## Contraste: ¿la 1ª mitad predice la 2ª? (todas las cuentas útiles)")
     if len(good) > 5:
-        say(f"Correlación de rangos Sharpe elegir vs probar: {good.sh_e.corr(good.sh_p, method='spearman'):+.2f} "
+        say(f"Correlación de rangos Sharpe elegir vs probar: {good.sh_e.astype(float).rank().corr(good.sh_p.astype(float).rank()):+.2f} "
             "(0 = la historia no dice nada)")
         q = good.sh_e.rank(pct=True)
         say(f"Retorno medio al probar · mejor cuarto en elegir: {good[q >= 0.75].ret_p.mean():+.1%} · "
@@ -284,5 +321,6 @@ if __name__ == "__main__":
     try:
         main()
     finally:
+        save_cache()
         OUT.mkdir(exist_ok=True)
         (OUT / "research_2026_12b.txt").write_text("\n".join(lines) + "\n")
