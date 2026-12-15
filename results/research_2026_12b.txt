@@ -1,0 +1,24 @@
+# Investigación dic-2026 (2ª parte) — copiar cuentas rentables de Hyperliquid (segundo bot)
+Ventana 2025-12-20 -> 2026-12-15 · elegir hasta 2026-06-18 · probar después
+Ejemplo de fila del ranking: {"ethAddress": "0x85ecf584f25db6f146718b86d493e33c5af72052", "accountValue": "57781768.8698760197", "windowPerformances": [["day", {"pnl": "498097.721866", "roi": "0.0097904888", "vlm": "1112837089.7400000095"}], ["week", {"pnl": "952164.0130100002", "roi": "0.0170315065", "vlm": "6070252210.1499977112"}], ["month", {"pnl": "5496405.673037", "roi": "0.079807573", "vlm": "51196094818.9200134277"}],
+Ranking: 47939 cuentas
+Grupo (valor >= 25 k$, volumen mensual 0.5-300 M$): 5891 cuentas
+  ... 20/160 cuentas leídas (7 con historial útil)
+  ... 60/160 cuentas leídas (26 con historial útil)
+  ... 80/160 cuentas leídas (34 con historial útil)
+  ... 100/160 cuentas leídas (45 con historial útil)
+  ... 140/160 cuentas leídas (68 con historial útil)
+Cuentas con historial útil: 77 de 160
+Pasan el filtro de elección: 7 · elegidas: 7
+
+## Las elegidas (con datos de la 1ª mitad) y lo que hicieron después
+cuenta         cambios ret elegir Sharpe | ret probar   caída Sharpe
+0xf124…5bf1        50     +20.9%   2.26 |     -13.6%  -28.7%  -0.69
+0x44f4…fab0        66      +8.5%   1.00 |     -10.4%  -14.7%  -1.35
+0x65f1…8171        14      +7.1%   0.73 |     +10.1%  -12.9%   1.22
+0xba43…3063       114      +4.1%   0.71 |      -8.4%  -12.3%  -1.61
+0xef63…ff18        12      +0.4%   0.37 |      -1.2%   -3.0%  -0.54
+0xb683…8b92         8      +1.7%   0.35 |      +0.0%   +0.0%   0.00
+0x79b5…730c        37      +0.8%   0.29 |      -4.6%  -17.0%  -0.45
+
+## Contraste: ¿la 1ª mitad predice la 2ª? (todas las cuentas útiles)
