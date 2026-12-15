@@ -240,7 +240,7 @@ def main():
     say("\n## Las elegidas (con datos de la 1ª mitad) y lo que hicieron después")
     say(f"{'cuenta':14s} {'cambios':>7s} {'ret elegir':>10s} {'Sharpe':>6s} | {'ret probar':>10s} {'caída':>7s} {'Sharpe':>6s}")
     for r in sel.itertuples():
-        say(f"{r.addr[:6]}…{r.addr[-4:]}   {r.cambios_eleccion:7d} {r.ret_e:+10.1%} {r.sh_e:6.2f} | {r.ret_p:+10.1%} "
+        say(f"{r.addr[:6]}…{r.addr[-4:]}   {int(r.cambios_eleccion):7d} {r.ret_e:+10.1%} {r.sh_e:6.2f} | {r.ret_p:+10.1%} "
             f"{r.dd_p:+7.1%} {r.sh_p:6.2f}")
 
     say("\n## Contraste: ¿la 1ª mitad predice la 2ª? (todas las cuentas útiles)")
@@ -281,4 +281,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        OUT.mkdir(exist_ok=True)
+        (OUT / "research_2026_12b.txt").write_text("\n".join(lines) + "\n")
