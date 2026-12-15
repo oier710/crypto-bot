@@ -1,0 +1,61 @@
+# Investigación dic-2026 (3ª parte) — Polymarket: ¿reglas sencillas con ventaja?
+Ejemplo de mercado (claves): ['acceptingOrders', 'acceptingOrdersTimestamp', 'active', 'approved', 'archived', 'automaticallyActive', 'automaticallyResolved', 'bestAsk', 'bestBid', 'clearBookOnStart', 'clobRewards', 'clobTokenIds', 'closed', 'closedTime', 'comboStatus', 'conditionId', 'createdAt', 'cyom', 'deploying', 'description', 'enableOrderBook', 'endDate', 'endDateIso', 'events', 'fallbackResolutionType', 'featured', 'feeType', 'feesEnabled', 'funded', 'groupItemThreshold', 'groupItemTitle', 'hasReviewedDates', 'holdingRewardsEnabled', 'icon', 'id', 'image', 'lastTradePrice', 'manualActivation', 'negRisk', 'negRiskMarketID']
+  422 en https://gamma-api.polymarket.com/markets: {"type":"validation error","error":"offset too large, use /markets/keyset for deeper pagination"}
+
+Mercados binarios resueltos con volumen >= 50,000 $ (últimos 730 días): 2098
+Se usan los 2000 de más volumen · 2024-11-19 -> 2026-12-13
+  ... 250/2000 mercados
+  ... 500/2000 mercados
+  ... 750/2000 mercados
+  ... 1000/2000 mercados
+  ... 1250/2000 mercados
+  ... 1500/2000 mercados
+  ... 1750/2000 mercados
+  ... 2000/2000 mercados
+Observaciones de precio útiles: 2984
+
+## 1. Calibración: precio frente a frecuencia real de acierto
+
+A 24 h del cierre:
+tramo               n precio medio  gana de verdad diferencia
+(0.0, 0.05]         4        0.021           0.000     -0.021
+(0.95, 0.97]        1        0.962           1.000     +0.038
+(0.97, 1.0]         3        0.984           1.000     +0.016
+
+A 7 días del cierre:
+tramo               n precio medio  gana de verdad diferencia
+(0.0, 0.05]       846        0.007           0.011     +0.004
+(0.05, 0.1]        99        0.070           0.192     +0.122
+(0.1, 0.2]        125        0.149           0.184     +0.035
+(0.2, 0.3]        106        0.247           0.340     +0.092
+(0.3, 0.4]        143        0.351           0.406     +0.055
+(0.4, 0.5]        173        0.455           0.439     -0.016
+(0.5, 0.6]        171        0.549           0.550     +0.001
+(0.6, 0.7]        138        0.652           0.609     -0.043
+(0.7, 0.8]        105        0.753           0.667     -0.087
+(0.8, 0.85]        60        0.826           0.750     -0.076
+(0.85, 0.9]        65        0.875           0.877     +0.002
+(0.9, 0.95]        99        0.930           0.808     -0.122
+(0.95, 0.97]       49        0.962           0.898     -0.064
+(0.97, 1.0]       797        0.995           0.995     -0.000
+
+## 2. Reglas (se mantiene hasta la resolución)
+
+### R1 favorito a 24 h (0.85-0.97): 1 operaciones · aciertos 100.0% · precio medio 0.962
+  tomador : retorno medio +3.03% por operación (t +0.0) · mitades +nan% / +3.03% · tercios +nan% / +nan% / +3.03% · peor racha 0.0 apuestas -> no pasa
+  creador : retorno medio +4.00% por operación (t +0.0) · mitades +nan% / +4.00% · tercios +nan% / +nan% / +4.00% · peor racha 0.0 apuestas
+
+### R2 favorito a 7 días (0.80-0.95): 224 operaciones · aciertos 81.2% · precio medio 0.886
+  tomador : retorno medio -9.87% por operación (t -3.4) · mitades -5.89% / -13.85% · tercios -6.50% / -9.22% / -13.84% · peor racha -21.3 apuestas -> no pasa
+  creador : retorno medio -8.22% por operación (t -2.8) · mitades -4.17% / -12.28% · tercios -4.73% / -7.67% / -12.22% · peor racha -17.7 apuestas
+  por categoría (tomador): ? 128 ops -11.54% · soccer-fifwc 25 ops -10.25% · us-strikes-iran 9 ops +10.37% · fed-interest-rates 8 ops +10.88% · bitcoin-hit-price-mo 7 ops -20.17% · btc-monthly-prices 6 ops +13.41%
+
+### R3 favorito claro a 7 días (0.90-0.97): 148 operaciones · aciertos 83.8% · precio medio 0.940
+  tomador : retorno medio -12.04% por operación (t -3.8) · mitades -13.53% / -10.56% · tercios -8.24% / -14.20% / -13.66% · peor racha -17.0 apuestas -> no pasa
+  creador : retorno medio -11.01% por operación (t -3.4) · mitades -12.52% / -9.50% · tercios -7.20% / -13.18% / -12.62% · peor racha -15.8 apuestas
+  por categoría (tomador): ? 79 ops -13.41% · soccer-fifwc 12 ops -3.73% · fed-interest-rates 9 ops +4.51% · bitcoin-hit-price-mo 8 ops -9.04% · israel-x-hamas-cease 5 ops -16.61% · russia-x-ukraine-cea 3 ops -64.79%
+
+### R4 control a 7 días (0.40-0.60): 175 operaciones · aciertos 54.9% · precio medio 0.503
+  tomador : retorno medio +2.51% por operación (t +0.4) · mitades +1.31% / +3.69% · tercios +1.29% / -5.22% / +11.30% · peor racha -11.9 apuestas -> no pasa
+  creador : retorno medio +9.14% por operación (t +1.2) · mitades +7.89% / +10.38% · tercios +7.95% / +0.79% / +18.53% · peor racha -10.0 apuestas
+  por categoría (tomador): soccer-fifwc 46 ops -16.11% · ? 27 ops -1.85% · premier-league-2025 20 ops -23.10% · nfl-2025 16 ops +8.49% · nfl-2026 14 ops -17.25% · ucl-2025 13 ops +55.20%
