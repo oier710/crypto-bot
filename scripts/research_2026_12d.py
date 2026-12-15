@@ -64,7 +64,11 @@ def say(s: str = "") -> None:
 
 def rpc(url, calls):
     body = [{"jsonrpc": "2.0", "id": i, "method": m, "params": p} for i, (m, p) in enumerate(calls)]
-    r = requests.post(url, json=body, timeout=60)
+    for k in range(6):
+        r = requests.post(url, json=body, timeout=60)
+        if r.status_code != 429:
+            break
+        time.sleep(3 * (k + 1))
     r.raise_for_status()
     out = {x["id"]: x for x in r.json()}
     return [out[i].get("result") for i in range(len(calls))]
@@ -128,8 +132,10 @@ def fee_growth(days: pd.DatetimeIndex) -> pd.DataFrame:
             rows.append(dict(day=d.tz_localize(None), block=b, fg0=str(int(g0, 16)), fg1=str(int(g1, 16)),
                              liq=str(int(liq, 16))))
         except Exception as e:  # noqa: BLE001
-            say(f"  fallo {d.date()}: {str(e)[:80]}")
-        time.sleep(0.15)
+            fails = locals().get("fails", 0) + 1
+            if fails <= 5:
+                say(f"  fallo {d.date()}: {str(e)[:80]}")
+        time.sleep(0.6)
         if n % 100 == 0:
             say(f"  ... {n}/{len(todo)} días leídos")
             _save(cache, rows)
@@ -152,9 +158,12 @@ def daily_fee_per_L(fg: pd.DataFrame) -> pd.DataFrame:
     g1 = [int(x) for x in fg.fg1.astype(str)]
     out = []
     for i in range(len(fg) - 1):
-        d0 = ((g0[i + 1] - g0[i]) % 2 ** 256) / Q128
-        d1 = ((g1[i + 1] - g1[i]) % 2 ** 256) / Q128
-        out.append(dict(day=pd.Timestamp(fg.day.iloc[i]).tz_localize("UTC"), f0=d0, f1=d1))
+        a, b = pd.Timestamp(fg.day.iloc[i]), pd.Timestamp(fg.day.iloc[i + 1])
+        n = max((b - a).days, 1)
+        d0 = ((g0[i + 1] - g0[i]) % 2 ** 256) / Q128 / n
+        d1 = ((g1[i + 1] - g1[i]) % 2 ** 256) / Q128 / n
+        for k in range(n):                      # si faltan días, el total se reparte a partes iguales
+            out.append(dict(day=(a + pd.Timedelta(days=k)).tz_localize("UTC"), f0=d0, f1=d1))
     return pd.DataFrame(out).set_index("day")
 
 
