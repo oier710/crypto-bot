@@ -1,0 +1,289 @@
+# Investigación dic-2026 (1ª parte) — sistema del bot en acciones e índices vía perpetuos
+Datos Yahoo diarios ajustados desde 2010-01-01. Costes base 0.10 %/lado + 6 %/año (largos); altos 0.20 % + 10 %.
+SPY: 2010-01-01 -> 2026-12-14 (205 días)
+QQQ: 2010-01-01 -> 2026-12-14 (205 días)
+NVDA: 2010-01-01 -> 2026-12-14 (205 días)
+TSLA: 2010-07-01 -> 2026-12-14 (199 días)
+AAPL: 2010-03-01 -> 2026-12-14 (69 días)
+MSFT: 2010-03-01 -> 2026-12-14 (69 días)
+AMZN: 2010-01-01 -> 2026-12-14 (205 días)
+GOOGL: 2010-01-01 -> 2026-12-14 (205 días)
+META: 2012-06-01 -> 2026-12-14 (176 días)
+GLD: 2010-01-01 -> 2026-12-14 (205 días)
+
+### SPY (6 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +159.3%   +5.8%  -15.8%   3.31  58/203
+sistema L+C (costes base)        1ª mitad       +68.6%   +6.4%   -9.7%   4.66  30/101
+sistema L+C (costes base)        2ª mitad       +52.4%   +5.1%  -15.8%   2.54  28/101
+sistema solo largo (costes base) completo      +159.3%   +5.8%  -15.8%   3.31  58/203
+sistema solo largo (costes base) 1ª mitad       +68.6%   +6.4%   -9.7%   4.66  30/101
+sistema solo largo (costes base) 2ª mitad       +52.4%   +5.1%  -15.8%   2.54  28/101
+sistema L+C (costes altos)       completo      +151.9%   +5.6%  -16.0%   3.22  62/203
+sistema L+C (costes altos)       1ª mitad       +66.7%   +6.3%   -9.8%   4.56  30/101
+sistema L+C (costes altos)       2ª mitad       +49.7%   +4.9%  -16.0%   2.44  32/101
+sistema solo largo (costes altos) completo      +151.9%   +5.6%  -16.0%   3.22  62/203
+sistema solo largo (costes altos) 1ª mitad       +66.7%   +6.3%   -9.8%   4.56  30/101
+sistema solo largo (costes altos) 2ª mitad       +49.7%   +4.9%  -16.0%   2.44  32/101
+comprar y mantener 100 %         completo      +772.4%  +13.6%  -23.9%   4.43  65/203
+comprar y mantener 100 %         1ª mitad      +199.7%  +13.9%  -16.2%   5.35  29/101
+comprar y mantener 100 %         2ª mitad      +180.7%  +13.0%  -23.9%   3.77  36/101
+comprar y mantener 75 %          completo      +579.3%  +12.0%  -22.6%   4.37  65/203
+comprar y mantener 75 %          1ª mitad      +149.8%  +11.5%  -12.9%   5.44  29/101
+comprar y mantener 75 %          2ª mitad      +163.2%  +12.1%  -22.6%   3.77  36/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.10 € vs comprar y mantener 6.95 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.10 € vs comprar y mantener 6.95 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.05 € vs comprar y mantener 6.95 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.05 € vs comprar y mantener 6.95 €
+
+### QQQ (6 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +323.5%   +8.9%  -26.2%   3.57  77/203
+sistema L+C (costes base)        1ª mitad      +107.6%   +9.1%  -11.4%   4.42  37/101
+sistema L+C (costes base)        2ª mitad       +99.3%   +8.5%  -26.2%   3.01  40/101
+sistema solo largo (costes base) completo      +323.5%   +8.9%  -26.2%   3.57  77/203
+sistema solo largo (costes base) 1ª mitad      +107.6%   +9.1%  -11.4%   4.42  37/101
+sistema solo largo (costes base) 2ª mitad       +99.3%   +8.5%  -26.2%   3.01  40/101
+sistema L+C (costes altos)       completo      +308.9%   +8.7%  -26.6%   3.49  77/203
+sistema L+C (costes altos)       1ª mitad      +104.9%   +8.9%  -11.5%   4.34  37/101
+sistema L+C (costes altos)       2ª mitad       +95.0%   +8.2%  -26.6%   2.92  40/101
+sistema solo largo (costes altos) completo      +308.9%   +8.7%  -26.6%   3.49  77/203
+sistema solo largo (costes altos) 1ª mitad      +104.9%   +8.9%  -11.5%   4.34  37/101
+sistema solo largo (costes altos) 2ª mitad       +95.0%   +8.2%  -26.6%   2.92  40/101
+comprar y mantener 100 %         completo     +1604.8%  +18.2%  -32.6%   4.77  76/203
+comprar y mantener 100 %         1ª mitad      +339.7%  +19.2%  -12.9%   6.00  37/101
+comprar y mantener 100 %         2ª mitad      +277.2%  +17.0%  -32.6%   3.98  39/101
+comprar y mantener 75 %          completo     +1203.6%  +16.4%  -31.6%   4.66  76/203
+comprar y mantener 75 %          1ª mitad      +254.8%  +16.2%  -10.0%   6.06  37/101
+comprar y mantener 75 %          2ª mitad      +258.1%  +16.3%  -31.6%   3.96  39/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.10 € vs comprar y mantener 13.36 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.10 € vs comprar y mantener 13.36 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.01 € vs comprar y mantener 13.36 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.01 € vs comprar y mantener 13.36 €
+
+### NVDA (13 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      -100.0%  -42.5% -100.3%  -0.68  98/203
+sistema L+C (costes base)        1ª mitad      -100.0%   +nan% -100.3%  -2.19  53/101
+sistema L+C (costes base)        2ª mitad      -142.6%   +nan% -168.2%   1.39  44/101
+sistema solo largo (costes base) completo     +1363.9%  +17.2%  -55.9%   2.92  62/203
+sistema solo largo (costes base) 1ª mitad      +163.3%  +12.2%  -55.9%   2.66  26/101
+sistema solo largo (costes base) 2ª mitad      +422.4%  +21.6%  -53.8%   3.13  36/101
+sistema L+C (costes altos)       completo      -100.0%  -41.1% -100.5%  -1.01  98/203
+sistema L+C (costes altos)       1ª mitad      -100.0%   +nan% -100.5%  -1.77  53/101
+sistema L+C (costes altos)       2ª mitad      -141.4%   +nan% -166.9%   1.38  44/101
+sistema solo largo (costes altos) completo     +1300.7%  +16.9%  -56.1%   2.88  62/203
+sistema solo largo (costes altos) 1ª mitad      +159.5%  +12.0%  -56.1%   2.63  26/101
+sistema solo largo (costes altos) 2ª mitad      +407.0%  +21.2%  -54.1%   3.08  36/101
+comprar y mantener 100 %         completo    +35082.6%  +41.3%  -62.8%   4.57  74/203
+comprar y mantener 100 %         1ª mitad     +1562.4%  +39.7%  -49.9%   4.62  38/101
+comprar y mantener 100 %         2ª mitad     +1947.6%  +42.9%  -62.8%   4.51  36/101
+comprar y mantener 75 %          completo    +26311.9%  +39.0%  -62.6%   4.59  74/203
+comprar y mantener 75 %          1ª mitad     +1171.8%  +35.3%  -41.1%   4.81  38/101
+comprar y mantener 75 %          2ª mitad     +1910.5%  +42.6%  -62.6%   4.51  36/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor no) · tras impuestos: 1 € -> 0.00 € vs comprar y mantener 271.14 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 8.18 € vs comprar y mantener 271.14 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor no) · tras impuestos: 1 € -> 0.00 € vs comprar y mantener 271.14 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 7.88 € vs comprar y mantener 271.14 €
+
+### TSLA (11 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +349.4%   +9.6%  -66.2%   1.96  75/197
+sistema L+C (costes base)        1ª mitad      +315.2%  +19.0%  -27.2%   3.10  44/98 
+sistema L+C (costes base)        2ª mitad        +8.2%   +1.0%  -66.2%   0.89  31/98 
+sistema solo largo (costes base) completo      +349.4%   +9.6%  -66.2%   1.96  75/197
+sistema solo largo (costes base) 1ª mitad      +315.2%  +19.0%  -27.2%   3.10  44/98 
+sistema solo largo (costes base) 2ª mitad        +8.2%   +1.0%  -66.2%   0.89  31/98 
+sistema L+C (costes altos)       completo      +334.5%   +9.3%  -66.7%   1.93  75/197
+sistema L+C (costes altos)       1ª mitad      +308.5%  +18.8%  -27.2%   3.07  44/98 
+sistema L+C (costes altos)       2ª mitad        +6.4%   +0.8%  -66.7%   0.86  31/98 
+sistema solo largo (costes altos) completo      +334.5%   +9.3%  -66.7%   1.93  75/197
+sistema solo largo (costes altos) 1ª mitad      +308.5%  +18.8%  -27.2%   3.07  44/98 
+sistema solo largo (costes altos) 2ª mitad        +6.4%   +0.8%  -66.7%   0.86  31/98 
+comprar y mantener 100 %         completo    +27174.6%  +40.6%  -67.7%   3.80  92/197
+comprar y mantener 100 %         1ª mitad     +1227.8%  +37.2%  -34.2%   3.74  48/98 
+comprar y mantener 100 %         2ª mitad     +1512.3%  +40.3%  -67.7%   3.70  44/98 
+comprar y mantener 75 %          completo    +20380.9%  +38.2%  -67.6%   3.74  92/197
+comprar y mantener 75 %          1ª mitad      +920.9%  +32.9%  -33.0%   3.66  48/98 
+comprar y mantener 75 %          2ª mitad     +1483.1%  +40.0%  -67.6%   3.69  44/98 
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.87 € vs comprar y mantener 210.24 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.87 € vs comprar y mantener 210.24 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.79 € vs comprar y mantener 210.24 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.79 € vs comprar y mantener 210.24 €
+
+### AAPL (3 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo     +1025.0%  +15.5%  -19.4%   6.83   0/0  
+sistema L+C (costes base)        1ª mitad      +182.3%  +13.4%  -19.4%   6.63   0/0  
+sistema L+C (costes base)        2ª mitad      +337.6%  +19.5%  -13.9%   7.67   0/0  
+sistema solo largo (costes base) completo     +1319.0%  +17.1%  -13.9%   7.70   0/0  
+sistema solo largo (costes base) 1ª mitad      +256.1%  +16.6%  -10.5%   8.89   0/0  
+sistema solo largo (costes base) 2ª mitad      +337.6%  +19.5%  -13.9%   7.67   0/0  
+sistema L+C (costes altos)       completo     +1009.9%  +15.4%  -19.4%   6.78   0/0  
+sistema L+C (costes altos)       1ª mitad      +180.3%  +13.3%  -19.4%   6.58   0/0  
+sistema L+C (costes altos)       2ª mitad      +335.1%  +19.4%  -14.0%   7.62   0/0  
+sistema solo largo (costes altos) completo     +1303.0%  +17.0%  -14.0%   7.67   0/0  
+sistema solo largo (costes altos) 1ª mitad      +254.3%  +16.6%  -10.6%   8.86   0/0  
+sistema solo largo (costes altos) 2ª mitad      +335.1%  +19.4%  -14.0%   7.62   0/0  
+comprar y mantener 100 %         completo     +4233.1%  +25.2%  -33.0%   7.43   0/0  
+comprar y mantener 100 %         1ª mitad      +599.9%  +26.6%  -33.0%   8.27   0/0  
+comprar y mantener 100 %         2ª mitad      +686.4%  +28.3%  -16.8%   7.81   0/0  
+comprar y mantener 75 %          completo     +3174.9%  +23.1%  -29.2%   7.35   0/0  
+comprar y mantener 75 %          1ª mitad      +449.9%  +22.9%  -29.2%   8.28   0/0  
+comprar y mantener 75 %          2ª mitad      +647.3%  +27.5%  -16.7%   7.81   0/0  
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 6.80 € vs comprar y mantener 33.60 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo sí, mitades no, tercios 2/3, caída menor sí) · tras impuestos: 1 € -> 8.18 € vs comprar y mantener 33.60 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 6.72 € vs comprar y mantener 33.60 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo sí, mitades no, tercios 2/3, caída menor sí) · tras impuestos: 1 € -> 8.11 € vs comprar y mantener 33.60 €
+
+### MSFT (3 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +698.8%  +13.2%  -13.9%   6.67   0/0  
+sistema L+C (costes base)        1ª mitad      +105.4%   +9.1%  -13.5%   6.07   0/0  
+sistema L+C (costes base)        2ª mitad      +290.7%  +17.9%  -13.9%   7.42   0/0  
+sistema solo largo (costes base) completo      +799.8%  +14.0%  -13.9%   7.15   0/0  
+sistema solo largo (costes base) 1ª mitad      +131.4%  +10.7%  -11.3%   7.47   0/0  
+sistema solo largo (costes base) 2ª mitad      +290.7%  +17.9%  -13.9%   7.42   0/0  
+sistema L+C (costes altos)       completo      +690.5%  +13.1%  -14.1%   6.63   0/0  
+sistema L+C (costes altos)       1ª mitad      +104.6%   +9.1%  -13.8%   6.03   0/0  
+sistema L+C (costes altos)       2ª mitad      +288.2%  +17.8%  -14.1%   7.38   0/0  
+sistema solo largo (costes altos) completo      +792.1%  +13.9%  -14.1%   7.12   0/0  
+sistema solo largo (costes altos) 1ª mitad      +130.9%  +10.7%  -11.3%   7.45   0/0  
+sistema solo largo (costes altos) 2ª mitad      +288.2%  +17.8%  -14.1%   7.38   0/0  
+comprar y mantener 100 %         completo     +2118.7%  +20.3%  -23.7%   8.01   0/0  
+comprar y mantener 100 %         1ª mitad      +437.8%  +22.6%  -14.3%   9.25   0/0  
+comprar y mantener 100 %         2ª mitad      +316.1%  +18.8%  -23.7%   7.04   0/0  
+comprar y mantener 75 %          completo     +1589.0%  +18.3%  -23.2%   7.95   0/0  
+comprar y mantener 75 %          1ª mitad      +328.3%  +19.3%  -11.4%   9.58   0/0  
+comprar y mantener 75 %          2ª mitad      +297.5%  +18.1%  -23.2%   6.97   0/0  
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 5.19 € vs comprar y mantener 17.31 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 5.70 € vs comprar y mantener 17.31 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 5.15 € vs comprar y mantener 17.31 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 5.66 € vs comprar y mantener 17.31 €
+
+### AMZN (8 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +210.4%   +6.9%  -49.6%   1.97  85/203
+sistema L+C (costes base)        1ª mitad      +109.1%   +9.2%  -49.6%   2.73  39/101
+sistema L+C (costes base)        2ª mitad       +45.6%   +4.5%  -46.6%   1.39  46/101
+sistema solo largo (costes base) completo      +423.0%  +10.3%  -46.6%   2.77  82/203
+sistema solo largo (costes base) 1ª mitad      +252.4%  +16.2%  -15.6%   5.27  36/101
+sistema solo largo (costes base) 2ª mitad       +45.6%   +4.5%  -46.6%   1.39  46/101
+sistema L+C (costes altos)       completo      +199.1%   +6.7%  -49.9%   1.91  88/203
+sistema L+C (costes altos)       1ª mitad      +105.3%   +8.9%  -49.9%   2.67  39/101
+sistema L+C (costes altos)       2ª mitad       +43.0%   +4.3%  -46.9%   1.35  49/101
+sistema solo largo (costes altos) completo      +406.3%  +10.0%  -46.9%   2.72  85/203
+sistema solo largo (costes altos) 1ª mitad      +247.6%  +16.0%  -15.7%   5.21  36/101
+sistema solo largo (costes altos) 2ª mitad       +43.0%   +4.3%  -46.9%   1.35  49/101
+comprar y mantener 100 %         completo     +3939.2%  +24.4%  -52.1%   4.02  82/203
+comprar y mantener 100 %         1ª mitad     +1255.4%  +36.3%  -23.7%   5.77  36/101
+comprar y mantener 100 %         2ª mitad      +185.0%  +13.2%  -52.1%   2.48  46/101
+comprar y mantener 75 %          completo     +2954.4%  +22.4%  -51.5%   3.93  82/203
+comprar y mantener 75 %          1ª mitad      +941.5%  +32.1%  -21.5%   5.83  36/101
+comprar y mantener 75 %          2ª mitad      +180.7%  +13.0%  -51.5%   2.47  46/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.44 € vs comprar y mantener 31.33 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.69 € vs comprar y mantener 31.33 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.36 € vs comprar y mantener 31.33 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 3.59 € vs comprar y mantener 31.33 €
+
+### GOOGL (7 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo       +99.5%   +4.2%  -40.3%   1.42  83/203
+sistema L+C (costes base)        1ª mitad       +50.8%   +5.0%  -40.3%   1.67  43/101
+sistema L+C (costes base)        2ª mitad       +23.3%   +2.5%  -39.0%   1.04  40/101
+sistema solo largo (costes base) completo      +160.0%   +5.8%  -39.0%   1.85  78/203
+sistema solo largo (costes base) 1ª mitad       +96.6%   +8.4%  -22.2%   2.80  38/101
+sistema solo largo (costes base) 2ª mitad       +23.3%   +2.5%  -39.0%   1.04  40/101
+sistema L+C (costes altos)       completo       +91.3%   +3.9%  -40.8%   1.36  83/203
+sistema L+C (costes altos)       1ª mitad       +48.7%   +4.8%  -40.8%   1.63  43/101
+sistema L+C (costes altos)       2ª mitad       +19.9%   +2.2%  -39.4%   0.97  40/101
+sistema solo largo (costes altos) completo      +150.3%   +5.6%  -39.4%   1.79  78/203
+sistema solo largo (costes altos) 1ª mitad       +94.6%   +8.2%  -22.5%   2.76  38/101
+sistema solo largo (costes altos) 2ª mitad       +19.9%   +2.2%  -39.4%   0.97  40/101
+comprar y mantener 100 %         completo     +1930.9%  +19.4%  -40.4%   3.67  82/203
+comprar y mantener 100 %         1ª mitad      +325.7%  +18.8%  -21.5%   3.88  41/101
+comprar y mantener 100 %         2ª mitad      +338.9%  +19.1%  -40.4%   3.40  41/101
+comprar y mantener 75 %          completo     +1448.2%  +17.5%  -39.2%   3.62  82/203
+comprar y mantener 75 %          1ª mitad      +244.3%  +15.8%  -16.4%   3.94  41/101
+comprar y mantener 75 %          2ª mitad      +316.2%  +18.4%  -39.2%   3.37  41/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 1.59 € vs comprar y mantener 15.87 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 1.96 € vs comprar y mantener 15.87 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor no) · tras impuestos: 1 € -> 1.54 € vs comprar y mantener 15.87 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 1.90 € vs comprar y mantener 15.87 €
+
+### META (10 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo       -84.4%  -12.0%  -91.3%  -1.13  68/174
+sistema L+C (costes base)        1ª mitad       -47.6%   -8.5%  -77.6%  -0.39  34/87 
+sistema L+C (costes base)        2ª mitad       -70.2%  -15.5%  -84.3%  -1.97  34/86 
+sistema solo largo (costes base) completo      +100.2%   +4.9%  -55.8%   1.58  53/174
+sistema solo largo (costes base) 1ª mitad       +99.9%  +10.0%  -31.9%   3.14  26/87 
+sistema solo largo (costes base) 2ª mitad        +0.2%   +0.0%  -55.8%   0.51  27/86 
+sistema L+C (costes altos)       completo       -85.1%  -12.3%  -91.6%  -1.17  68/174
+sistema L+C (costes altos)       1ª mitad       -48.7%   -8.8%  -77.9%  -0.43  34/87 
+sistema L+C (costes altos)       2ª mitad       -70.9%  -15.8%  -84.5%  -2.02  34/86 
+sistema solo largo (costes altos) completo       +94.3%   +4.7%  -56.0%   1.53  53/174
+sistema solo largo (costes altos) 1ª mitad       +97.5%   +9.8%  -32.2%   3.08  26/87 
+sistema solo largo (costes altos) 2ª mitad        -1.6%   -0.2%  -56.0%   0.46  27/86 
+comprar y mantener 100 %         completo     +2041.4%  +23.5%  -75.4%   3.41  68/174
+comprar y mantener 100 %         1ª mitad      +472.6%  +27.2%  -41.9%   3.81  34/87 
+comprar y mantener 100 %         2ª mitad      +247.5%  +18.9%  -75.4%   2.92  34/86 
+comprar y mantener 75 %          completo     +1531.0%  +21.2%  -73.4%   3.40  68/174
+comprar y mantener 75 %          1ª mitad      +354.5%  +23.2%  -31.4%   3.93  34/87 
+comprar y mantener 75 %          2ª mitad      +234.8%  +18.3%  -73.4%   2.91  34/86 
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor no) · tras impuestos: 1 € -> 0.16 € vs comprar y mantener 16.72 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.69 € vs comprar y mantener 16.72 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor no) · tras impuestos: 1 € -> 0.15 € vs comprar y mantener 16.72 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.65 € vs comprar y mantener 16.72 €
+
+### GLD (10 operaciones L+C, costes base)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo       +74.7%   +3.3%  -25.8%   1.76  81/203
+sistema L+C (costes base)        1ª mitad       +18.3%   +2.0%  -25.8%   1.12  40/101
+sistema L+C (costes base)        2ª mitad       +47.7%   +4.7%  -23.0%   2.46  41/101
+sistema solo largo (costes base) completo       +60.4%   +2.8%  -25.8%   1.64  66/203
+sistema solo largo (costes base) 1ª mitad        +8.6%   +1.0%  -25.8%   0.72  25/101
+sistema solo largo (costes base) 2ª mitad       +47.7%   +4.7%  -23.0%   2.46  41/101
+sistema L+C (costes altos)       completo       +69.5%   +3.2%  -26.1%   1.68  81/203
+sistema L+C (costes altos)       1ª mitad       +16.7%   +1.9%  -26.1%   1.05  40/101
+sistema L+C (costes altos)       2ª mitad       +45.3%   +4.5%  -23.3%   2.36  41/101
+sistema solo largo (costes altos) completo       +56.1%   +2.7%  -26.1%   1.55  66/203
+sistema solo largo (costes altos) 1ª mitad        +7.4%   +0.9%  -26.1%   0.65  25/101
+sistema solo largo (costes altos) 2ª mitad       +45.3%   +4.5%  -23.3%   2.36  41/101
+comprar y mantener 100 %         completo      +216.5%   +7.0%  -42.9%   2.25  99/203
+comprar y mantener 100 %         1ª mitad       +12.0%   +1.4%  -42.9%   0.75  52/101
+comprar y mantener 100 %         2ª mitad      +189.1%  +13.4%  -31.3%   3.88  46/101
+comprar y mantener 75 %          completo      +162.4%   +5.9%  -35.8%   2.20  99/203
+comprar y mantener 75 %          1ª mitad        +9.0%   +1.0%  -35.8%   0.65  52/101
+comprar y mantener 75 %          2ª mitad      +145.0%  +11.2%  -29.2%   3.73  46/101
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.49 € vs comprar y mantener 2.67 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.39 € vs comprar y mantener 2.67 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.45 € vs comprar y mantener 2.67 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 1.36 € vs comprar y mantener 2.67 €
+
+## CARTERA: los activos a partes iguales (cada uno en su parte, sin reequilibrar)
+
+### CARTERA 10 activos (2012-06-01 -> 2026-12-14)
+variante                         periodo       retorno    CAGR   caída Sharpe  meses-
+sistema L+C (costes base)        completo      +244.3%   +8.9%  -30.7%   5.90   0/0  
+sistema L+C (costes base)        1ª mitad       +85.8%   +8.9%   -7.8%   9.95   0/0  
+sistema L+C (costes base)        2ª mitad       +78.6%   +8.6%  -30.7%   4.53   0/0  
+sistema solo largo (costes base) completo      +549.2%  +13.7%  -35.0%   5.82   0/0  
+sistema solo largo (costes base) 1ª mitad      +144.3%  +13.1%  -19.2%   9.58   0/0  
+sistema solo largo (costes base) 2ª mitad      +148.1%  +13.8%  -35.0%   4.76   0/0  
+sistema L+C (costes altos)       completo      +237.7%   +8.7%  -30.9%   5.81   0/0  
+sistema L+C (costes altos)       1ª mitad       +84.0%   +8.8%   -7.9%   9.77   0/0  
+sistema L+C (costes altos)       2ª mitad       +76.9%   +8.4%  -30.9%   4.46   0/0  
+sistema solo largo (costes altos) completo      +531.6%  +13.5%  -35.2%   5.74   0/0  
+sistema solo largo (costes altos) 1ª mitad      +141.7%  +12.9%  -19.4%   9.43   0/0  
+sistema solo largo (costes altos) 2ª mitad      +144.0%  +13.5%  -35.2%   4.69   0/0  
+comprar y mantener 100 %         completo     +6717.8%  +33.7%  -54.8%   7.77   0/0  
+comprar y mantener 100 %         1ª mitad      +445.6%  +26.4%  -22.8%  10.45   0/0  
+comprar y mantener 100 %         2ª mitad      +902.7%  +38.8%  -54.8%   7.21   0/0  
+comprar y mantener 75 %          completo     +5148.7%  +31.3%  -54.5%   7.52   0/0  
+comprar y mantener 75 %          1ª mitad      +350.7%  +23.1%  -20.8%  10.38   0/0  
+comprar y mantener 75 %          2ª mitad      +844.1%  +37.6%  -54.5%   7.14   0/0  
+  -> sistema L+C (costes base): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.64 € vs comprar y mantener 52.73 €
+  -> sistema solo largo (costes base): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 4.22 € vs comprar y mantener 52.73 €
+  -> sistema L+C (costes altos): no pasa (Sharpe completo no, mitades no, tercios 0/3, caída menor sí) · tras impuestos: 1 € -> 2.60 € vs comprar y mantener 52.73 €
+  -> sistema solo largo (costes altos): no pasa (Sharpe completo no, mitades no, tercios 1/3, caída menor sí) · tras impuestos: 1 € -> 4.13 € vs comprar y mantener 52.73 €
