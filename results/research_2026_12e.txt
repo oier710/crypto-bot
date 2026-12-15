@@ -1,0 +1,60 @@
+# Investigación dic-2026 (5ª parte) — tendencia de la relación ETH/BTC
+Datos Coinbase 1h reales · evaluación 2024-03-15 -> 2026-12-15
+ETH/BTC: 0.05350 -> 0.03091 (-42.2%)
+
+## completo (2024-03-15 -> 2026-12-15)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                      +108.8%  +30.6%  -21.5%   1.12  12/33 
+ETH/BTC sola (f 0.5)                        -5.4%   -2.0%  -17.8%  -0.07  16/33 
+ETH/BTC sola (f 0.625)                      -7.4%   -2.8%  -21.9%  -0.07  16/33 
+actual 80% + ETH/BTC 20% (f 0.5)           +86.1%  +25.3%  -19.5%   1.08  13/33 
+actual 70% + ETH/BTC 30% (f 0.5)           +74.7%  +22.5%  -18.2%   1.04  14/33 
+
+## 1ª mitad (2024-03-15 -> 2025-07-31)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                       +35.4%  +24.6%  -18.2%   0.94   6/16 
+ETH/BTC sola (f 0.5)                        -4.1%   -3.0%  -17.8%  -0.12   7/16 
+ETH/BTC sola (f 0.625)                      -5.6%   -4.1%  -21.9%  -0.13   7/16 
+actual 80% + ETH/BTC 20% (f 0.5)           +27.5%  +19.3%  -16.4%   0.88   7/16 
+actual 70% + ETH/BTC 30% (f 0.5)           +23.6%  +16.6%  -15.4%   0.84   8/16 
+
+## 2ª mitad (2025-07-31 -> 2026-12-15)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                       +59.9%  +40.7%  -21.5%   1.41   6/17 
+ETH/BTC sola (f 0.5)                        -0.1%   -0.1%  -14.1%   0.06   9/17 
+ETH/BTC sola (f 0.625)                      -0.3%   -0.2%  -17.4%   0.06   9/17 
+actual 80% + ETH/BTC 20% (f 0.5)           +50.8%  +34.8%  -19.5%   1.36   6/17 
+actual 70% + ETH/BTC 30% (f 0.5)           +45.8%  +31.5%  -18.2%   1.33   6/17 
+
+## 1er tercio (2024-03-15 -> 2025-02-13)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                       +12.1%  +13.2%  -18.2%   0.56   5/11 
+ETH/BTC sola (f 0.5)                        -8.9%   -9.7%  -17.8%  -0.69   5/11 
+ETH/BTC sola (f 0.625)                     -11.2%  -12.1%  -21.9%  -0.68   5/11 
+actual 80% + ETH/BTC 20% (f 0.5)            +7.9%   +8.6%  -16.4%   0.46   6/11 
+actual 70% + ETH/BTC 30% (f 0.5)            +5.8%   +6.3%  -15.4%   0.39   6/11 
+
+## 2º tercio (2025-02-13 -> 2026-01-14)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                       +39.9%  +44.2%  -10.5%   1.58   3/11 
+ETH/BTC sola (f 0.5)                       +13.5%  +14.8%  -15.3%   0.89   5/11 
+ETH/BTC sola (f 0.625)                     +16.7%  +18.3%  -18.8%   0.89   5/11 
+actual 80% + ETH/BTC 20% (f 0.5)           +35.5%  +39.3%   -8.9%   1.56   3/11 
+actual 70% + ETH/BTC 30% (f 0.5)           +33.2%  +36.6%   -8.5%   1.54   4/11 
+
+## 3er tercio (2026-01-14 -> 2026-12-15)
+variante                                  retorno    CAGR   caída Sharpe  meses-
+actual (BTC/ETH/ARB)                       +33.3%  +36.8%  -21.5%   1.33   5/11 
+ETH/BTC sola (f 0.5)                        -8.5%   -9.2%  -14.1%  -0.87   6/11 
+ETH/BTC sola (f 0.625)                     -10.5%  -11.4%  -17.4%  -0.86   6/11 
+actual 80% + ETH/BTC 20% (f 0.5)           +27.5%  +30.2%  -19.5%   1.26   5/11 
+actual 70% + ETH/BTC 30% (f 0.5)           +24.2%  +26.6%  -18.2%   1.21   5/11 
+
+ETH/BTC f 0.5: 68 operaciones, acierto 53%
+
+ETH/BTC f 0.625: 68 operaciones, acierto 53%
+Correlación diaria ETH/BTC (f 0.5) con la cartera actual: +0.24
+
+Criterio 1 (ETH/BTC sola rentable y estable): no
+Criterio 2 (combinada 80/20 mejora a la actual): no
+VEREDICTO: NO PASA

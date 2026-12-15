@@ -1,4 +1,533 @@
 # Investigación dic-2026 (4ª parte) — liquidez en Uniswap solo en mercado lateral
 Pool ETH/USDC 0.05 %: 0xc6962004f452be9203591991d15f6b388e09e8d0 · token0 WETH · token1 USDC · fee 500
-  https://arbitrum-one-rpc.publicnode.com: 403 Client Error: Forbidden for url: https://arbitrum-one-rpc.publicnode.com/
-  https://arbitrum.llamarpc.com: HTTPSConnectionPool(host='arbitrum.llamarpc.com', port=443): Max retries exceede
+  https://arb1.arbitrum.io/rpc: sin historial (None)
+RPC con historial: https://arbitrum.gateway.tenderly.co
+  fallo 2024-03-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-03-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-04-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-05-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 100/1007 días leídos
+  fallo 2024-06-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-06-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-07-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-08-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-09-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 200/1007 días leídos
+  fallo 2024-10-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-10-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-11-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2024-12-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 300/1007 días leídos
+  fallo 2025-01-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-01-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-02-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-03-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 400/1007 días leídos
+  fallo 2025-04-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-04-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-05-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-06-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 500/1007 días leídos
+  fallo 2025-07-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-07-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-08-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-09-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-10-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 600/1007 días leídos
+  fallo 2025-11-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-11-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2025-12-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-01-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 700/1007 días leídos
+  fallo 2026-02-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-02-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-03-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-04-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-01: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-12: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 800/1007 días leídos
+  fallo 2026-05-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-05-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-06-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-07-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-08-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 900/1007 días leídos
+  fallo 2026-09-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-17: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-25: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-09-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-20: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-23: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-28: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-10-31: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-04: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-06: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-07: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-10: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-11: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-15: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-16: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-18: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-19: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-21: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-22: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-24: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-26: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-27: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-29: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-11-30: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-02: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-03: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-05: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-08: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-09: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  ... 1000/1007 días leídos
+  fallo 2026-12-13: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+  fallo 2026-12-14: 429 Client Error: Too Many Requests for url: https://arbitrum.gateway.tenderly.c
+Días con datos de comisiones: 551 (2024-03-15 -> 2026-12-12)
+Días laterales de ETH (señal 0): 130 de 1006 (13%)
+Referencia: rendimiento anual en comisiones de una posición ±10 % siempre en rango ≈ 226%
+
+## Liquidez en lateral ±10%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo      -19.05%    +1.80%    -20.85%    -37.62%
+1ª mitad      +11.60%    +0.80%    +10.80%    -11.43%
+2ª mitad      -27.01%    +0.99%    -28.00%    -36.39%
+1er tercio    +10.93%    +0.36%    +10.57%     -4.39%
+2º tercio     -30.55%    +0.84%    -31.39%    -34.44%
+3er tercio     +5.97%    +0.59%     +5.38%     -5.70%
+  entradas 22 · salidas por rango 13 · horas en liquidez 3034 (en rango 3021) · comisiones cobradas 256.67 $ · costes 22.96 $ (sobre 1000 $)
+
+## Liquidez en lateral ±5%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo      -30.84%    +1.80%    -32.63%    -41.06%
+1ª mitad       +0.80%    +0.80%     +0.00%    -13.49%
+2ª mitad      -30.53%    +0.99%    -31.52%    -37.19%
+1er tercio     +5.15%    +0.36%     +4.79%     -7.82%
+2º tercio     -34.15%    +0.84%    -34.98%    -36.51%
+3er tercio     +0.04%    +0.59%     -0.55%     -7.96%
+  entradas 37 · salidas por rango 31 · horas en liquidez 2845 (en rango 2814) · comisiones cobradas 411.89 $ · costes 37.19 $ (sobre 1000 $)
+
+## Liquidez en lateral ±20%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo       +0.01%    +1.80%     -1.78%    -31.76%
+1ª mitad      +28.41%    +0.80%    +27.61%    -10.24%
+2ª mitad      -19.97%    +0.99%    -20.96%    -31.77%
+1er tercio    +12.79%    +0.36%    +12.43%     -5.00%
+2º tercio     -18.04%    +0.84%    -18.88%    -28.81%
+3er tercio     +8.31%    +0.59%     +7.72%     -4.95%
+  entradas 14 · salidas por rango 5 · horas en liquidez 3090 (en rango 3085) · comisiones cobradas 154.03 $ · costes 15.04 $ (sobre 1000 $)
+
+## Liquidez siempre ±10%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo      -98.02%   +14.72%   -112.74%    -98.23%
+1ª mitad      -78.79%    +7.10%    -85.89%    -81.54%
+2ª mitad      -89.62%    +7.11%    -96.72%    -90.73%
+1er tercio    -63.87%    +4.68%    -68.56%    -65.29%
+2º tercio     -73.11%    +4.68%    -77.79%    -75.09%
+3er tercio    -74.70%    +4.68%    -79.39%    -77.74%
+  entradas 99 · salidas por rango 98 · horas en liquidez 23148 (en rango 23050) · comisiones cobradas 990.32 $ · costes 46.51 $ (sobre 1000 $)
+
+## Liquidez siempre ±5%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo     -100.55%   +14.72%   -115.27%   -100.55%
+1ª mitad      -95.12%    +7.10%   -102.23%    -95.25%
+2ª mitad      -94.83%    +7.11%   -101.93%    -95.02%
+1er tercio    -83.70%    +4.68%    -88.38%    -84.58%
+2º tercio     -88.40%    +4.68%    -93.08%    -89.20%
+3er tercio    -83.41%    +4.68%    -88.09%    -84.06%
+  entradas 276 · salidas por rango 275 · horas en liquidez 21311 (en rango 21036) · comisiones cobradas 1003.72 $ · costes 102.78 $ (sobre 1000 $)
+
+## Liquidez siempre ±20%
+periodo      liquidez  Dolomite diferencia caída liq.
+completo      -91.76%   +14.72%   -106.48%    -92.41%
+1ª mitad      -69.87%    +7.10%    -76.98%    -74.79%
+2ª mitad      -68.34%    +7.11%    -75.45%    -72.79%
+1er tercio    -44.18%    +4.68%    -48.86%    -56.85%
+2º tercio     -54.80%    +4.68%    -59.48%    -61.50%
+3er tercio    -57.43%    +4.68%    -62.11%    -60.52%
+  entradas 33 · salidas por rango 32 · horas en liquidez 23730 (en rango 23698) · comisiones cobradas 643.10 $ · costes 18.22 $ (sobre 1000 $)
+
+VEREDICTO (en lateral ±10 %): NO PASA
