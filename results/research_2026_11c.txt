@@ -1,64 +1,64 @@
 # Investigación nov-2026 (3ª parte) — ¿comprobar la señal diaria cada hora? (idea de Oier)
-Datos: Coinbase 1h reales, evaluación 2024-02-05 -> 2026-11-06. Cartera v5 (BTC 42.5 / ETH 42.5 / ARB 15 %), gestión v3 idéntica; solo cambia CUÁNDO se mira la señal.
+Datos: Coinbase 1h reales, evaluación 2024-03-15 -> 2026-12-15. Cartera v5 (BTC 42.5 / ETH 42.5 / ARB 15 %), gestión v3 idéntica; solo cambia CUÁNDO se mira la señal.
 Costes 0.10 %/lado + gas; cortos +0.10 %; interés cortos BTC/ETH 4 %/año, ARB 7 %/año.
 Comprobación del cálculo: la señal provisional de la última hora del día coincide con la diaria en 100.0% de los días.
 Columnas: m- = meses en negativo / meses; BTC$/ETH$/ARB$ = lo que aporta cada moneda.
 
-## PERIODO COMPLETO (2024-02-05 -> 2026-11-06)
+## PERIODO COMPLETO (2024-03-15 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +82.4%  +24.4%  -17.7%   0.98  10/33    -7.3%   139    60%   +3.24   -3.19   36.06  +13.76  +45.55  +36.03
-B cada hora                            +21.4%   +7.3%  -23.7%   0.41  17/33    -8.6%   214    39%   +2.38   -1.34   42.11   -0.47  +15.28   +9.99
-C cada hora + confirmación 4 h          +5.2%   +1.9%  -31.2%   0.20  20/33    -9.4%   173    42%   +2.29   -1.60   33.78  -12.06  +16.31   +1.77
-D cada hora solo para salir            +54.4%  +17.1%  -20.8%   0.76  15/33    -7.2%   169    47%   +2.95   -1.93   38.08   +6.65  +32.02  +24.29
-E cada hora: entrar con 4 h, salir al momento   +13.5%   +4.7%  -26.0%   0.31  19/33    -8.5%   184    43%   +2.26   -1.57   36.40   -6.53  +20.29   +1.82
+A actual (1 vez al día)                +84.4%  +24.9%  -19.8%   0.95  11/33    -7.3%   138    59%   +2.75   -2.78   33.44   +9.76  +41.58  +45.03
+B cada hora                            +14.2%   +4.9%  -24.7%   0.29  17/33    -8.9%   215    38%   +1.87   -1.16   38.94   -3.17   +5.17  +14.43
+C cada hora + confirmación 4 h          +3.5%   +1.3%  -28.9%   0.18  19/33    -9.8%   173    42%   +1.94   -1.51   32.10  -15.11   +8.96  +10.18
+D cada hora solo para salir            +58.2%  +18.1%  -18.7%   0.75  14/33    -7.9%   166    46%   +2.53   -1.76   35.29   +3.30  +31.07  +32.04
+E cada hora: entrar con 4 h, salir al momento   +16.5%   +5.7%  -21.5%   0.35  18/33    -8.0%   183    43%   +1.98   -1.48   34.56   -9.93  +18.82  +10.22
 
-## 1ª MITAD (2024-02-05 -> 2025-06-21)
+## 1ª MITAD (2024-03-15 -> 2025-07-31)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +41.4%  +28.6%  -14.6%   1.10   4/16    -7.3%    70    61%   +2.86   -2.73   16.05   +9.93  +21.64  +16.35
-B cada hora                             +5.3%   +3.8%  -23.7%   0.27   8/16    -8.6%   116    38%   +2.36   -1.34   22.29   +1.53   -2.91   +7.51
-C cada hora + confirmación 4 h          -5.9%   -4.3%  -31.2%  -0.03  10/16    -9.4%    94    39%   +2.43   -1.68   18.27   -6.06   -4.77   +4.02
-D cada hora solo para salir            +25.2%  +17.7%  -20.8%   0.76   8/16    -7.2%    87    47%   +2.61   -1.66   18.00   +4.89   +9.77  +14.46
-E cada hora: entrar con 4 h, salir al momento    +2.6%   +1.9%  -26.0%   0.20   9/16    -8.5%    97    42%   +2.35   -1.65   19.16   -1.45   -0.55   +4.99
+A actual (1 vez al día)                +28.3%  +19.9%  -14.8%   0.78   5/16    -7.2%    69    59%   +2.19   -2.34   14.23   -3.49  +17.45  +18.36
+B cada hora                            -10.3%   -7.6%  -22.6%  -0.23   8/16    -8.9%   118    36%   +1.72   -1.15   20.58   -9.40  -10.34   +7.83
+C cada hora + confirmación 4 h         -13.9%  -10.3%  -25.2%  -0.27  10/16    -9.8%    96    40%   +1.88   -1.59   17.22  -17.00  -10.25  +11.19
+D cada hora solo para salir            +15.5%  +11.0%  -18.7%   0.48   8/16    -7.1%    85    46%   +2.03   -1.49   16.03   -7.21   +8.10  +16.79
+E cada hora: entrar con 4 h, salir al momento    -3.1%   -2.2%  -21.4%   0.05   9/16    -7.1%    98    42%   +1.88   -1.52   17.72  -13.57   -2.39  +12.40
 
-## 2ª MITAD (2025-06-21 -> 2026-11-06)
+## 2ª MITAD (2025-07-31 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +23.8%  +16.8%  -15.1%   0.79   6/17    -6.2%    69    58%   +2.26   -2.17   15.36   +2.81  +15.91   +8.80
-B cada hora                            +15.8%  +11.2%  -14.1%   0.59   9/17    -6.4%    98    40%   +2.18   -1.14   18.97   -2.02  +19.53   +0.76
-C cada hora + confirmación 4 h         +12.6%   +9.0%  -16.2%   0.50   9/17    -6.3%    79    46%   +2.16   -1.47   15.81   -6.48  +23.63   -2.54
-D cada hora solo para salir            +20.3%  +14.4%  -14.1%   0.71   7/17    -6.9%    82    48%   +2.28   -1.53   16.83   +1.38  +18.14   +4.01
-E cada hora: entrar con 4 h, salir al momento   +10.9%   +7.8%  -17.7%   0.45  10/17    -7.0%    87    45%   +1.99   -1.36   16.71   -5.15  +21.11   -3.32
+A actual (1 vez al día)                +38.9%  +27.0%  -15.1%   1.23   6/17    -6.3%    69    57%   +2.11   -2.10   15.86  +14.41  +18.98  +11.55
+B cada hora                            +30.0%  +21.0%  -14.6%   1.07   8/17    -6.4%    96    38%   +2.14   -1.12   19.14   +8.50  +22.55   +3.60
+C cada hora + confirmación 4 h         +25.5%  +18.0%  -16.8%   0.95   8/17    -6.3%    78    45%   +1.95   -1.44   16.16   +4.42  +27.05   -1.90
+D cada hora solo para salir            +34.9%  +24.3%  -14.2%   1.16   6/17    -7.2%    81    46%   +2.18   -1.49   17.13  +12.79  +21.29   +6.22
+E cada hora: entrar con 4 h, salir al momento   +24.0%  +16.9%  -18.2%   0.90   9/17    -7.4%    86    44%   +1.79   -1.33   17.02   +6.13  +24.38   -2.75
 
-## TERCIO 1 (2024-02-05 -> 2025-01-05)
+## TERCIO 1 (2024-03-15 -> 2025-02-13)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +25.0%  +27.6%  -13.4%   1.03   4/11    -7.3%    49    59%   +2.67   -2.64   11.38   +3.43  +12.56  +12.94
-B cada hora                            +11.9%  +13.1%  -22.4%   0.59   5/11    -8.0%    77    39%   +2.41   -1.34   15.35   -2.15   +0.40  +15.52
-C cada hora + confirmación 4 h          +0.9%   +1.0%  -29.1%   0.17   7/11    -9.1%    63    40%   +2.53   -1.72   12.76   -7.22   -1.40   +9.69
-D cada hora solo para salir            +12.0%  +13.2%  -20.8%   0.59   6/11    -7.2%    61    44%   +2.53   -1.67   12.95   -2.97   +5.44  +11.46
-E cada hora: entrar con 4 h, salir al momento    +6.1%   +6.6%  -25.8%   0.37   6/11    -8.5%    65    43%   +2.40   -1.72   13.32   -3.97   +0.47  +10.52
+A actual (1 vez al día)                 +7.9%   +8.6%  -14.8%   0.36   4/11    -7.2%    53    55%   +1.78   -2.30   10.56   -8.34   +1.81  +15.52
+B cada hora                            -12.5%  -13.6%  -22.6%  -0.48   6/11    -8.9%    96    32%   +1.52   -1.06   16.29  -12.40  -14.24  +12.15
+C cada hora + confirmación 4 h         -16.6%  -18.0%  -25.2%  -0.59   8/11    -9.8%    75    36%   +1.67   -1.51   13.18  -17.19  -14.76  +12.74
+D cada hora solo para salir             -3.2%   -3.5%  -18.7%  -0.08   7/11    -7.1%    68    38%   +1.72   -1.42   12.42  -13.12   -4.71  +14.21
+E cada hora: entrar con 4 h, salir al momento   -11.1%  -12.0%  -21.4%  -0.34   7/11    -7.1%    78    37%   +1.65   -1.42   13.85  -14.74  -11.99  +13.91
 
-## TERCIO 2 (lateral) (2025-01-05 -> 2025-12-06)
+## TERCIO 2 (lateral) (2025-02-13 -> 2026-01-14)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +21.2%  +23.3%  -12.8%   1.00   2/11    -6.1%    45    51%   +2.14   -1.62    9.00   -2.38  +17.90   +9.03
-B cada hora                             -3.7%   -4.0%  -15.4%  -0.05   6/11    -4.6%    71    32%   +1.56   -1.05   12.06   -5.91   +7.81   -6.13
-C cada hora + confirmación 4 h          -5.2%   -5.7%  -16.3%  -0.12   5/11    -5.8%    58    34%   +1.82   -1.37   10.43  -10.58  +10.77   -6.25
-D cada hora solo para salir            +15.8%  +17.4%  -14.1%   0.81   2/11    -7.0%    53    45%   +2.00   -1.37    9.85   +0.19  +14.60   +3.50
-E cada hora: entrar con 4 h, salir al momento    -2.9%   -3.2%  -17.1%  -0.02   5/11    -6.8%    62    34%   +1.82   -1.25   11.05   -8.70  +11.40   -6.10
+A actual (1 vez al día)                +26.6%  +29.4%  -12.4%   1.17   2/11    -5.8%    44    64%   +1.98   -1.74    9.89   -2.49  +18.61  +14.65
+B cada hora                             +9.5%  +10.4%  -14.5%   0.53   6/11    -4.6%    56    43%   +1.94   -1.26   10.68   -7.46  +19.63   -1.24
+C cada hora + confirmación 4 h          +8.3%   +9.1%  -16.3%   0.47   7/11    -5.1%    50    48%   +1.82   -1.57   10.42  -12.67  +23.80   -1.48
+D cada hora solo para salir            +23.9%  +26.4%  -14.0%   1.07   2/11    -6.8%    49    61%   +2.02   -1.65   10.45   +0.09  +18.45   +9.12
+E cada hora: entrar con 4 h, salir al momento    +7.2%   +7.9%  -17.3%   0.43   7/11    -6.6%    53    49%   +1.81   -1.55   10.82  -10.83  +20.76   -1.57
 
-## TERCIO 3 (2025-12-06 -> 2026-11-06)
+## TERCIO 3 (2026-01-14 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$    BTC$    ETH$    ARB$
-A actual (1 vez al día)                +13.4%  +14.8%  -12.0%   0.75   5/11    -5.7%    44    59%   +1.88   -1.87    9.67  +12.98   +3.60   -1.06
-B cada hora                            +10.6%  +11.6%  -10.7%   0.62   6/11    -6.2%    67    42%   +2.01   -1.15   13.47   +9.80   +2.41   -0.00
-C cada hora + confirmación 4 h          +9.9%  +10.9%  -10.3%   0.60   6/11    -5.9%    50    50%   +2.13   -1.66   10.79   +9.55   +2.54   -0.61
-D cada hora solo para salir            +12.4%  +13.6%  -11.8%   0.71   6/11    -6.1%    54    48%   +2.14   -1.49   11.37  +10.89   +4.25   -0.83
-E cada hora: entrar con 4 h, salir al momento    +9.8%  +10.7%   -9.9%   0.60   7/11    -6.1%    56    46%   +2.07   -1.41   11.49  +10.06   +2.89   -1.64
+A actual (1 vez al día)                +39.5%  +43.9%  -12.1%   1.81   5/11    -5.7%    42    57%   +2.18   -1.93   10.40  +25.98  +17.86   +1.51
+B cada hora                            +39.3%  +43.6%  -10.3%   1.81   5/11    -6.1%    63    43%   +2.16   -1.12   13.96  +25.32  +17.33   +2.69
+C cada hora + confirmación 4 h         +36.2%  +40.2%  -10.4%   1.69   5/11    -6.0%    48    50%   +2.29   -1.64   11.49  +22.25  +17.64   +2.04
+D cada hora solo para salir            +38.3%  +42.6%  -11.5%   1.76   5/11    -6.2%    50    48%   +2.30   -1.48   11.62  +23.28  +19.54   +1.21
+E cada hora: entrar con 4 h, salir al momento   +35.9%  +39.8%   -9.7%   1.69   6/11    -6.1%    53    47%   +2.19   -1.41   12.08  +22.83  +18.11   +0.62
 
 ## RESUMEN (periodo completo)
                                                  ret   cagr  max_dd  neg_months  worst_month  sharpe  trades  win_rate  fees_usd  retorno_por_caida  tercios_positivos  gana_a_actual_en_tercios  gana_a_actual_en_ambas_mitades
 variant                                                                                                                                                                                                                         
-A actual (1 vez al día)                        0.824  0.244  -0.177          10       -0.073   0.985     139     0.604    36.059              4.654                  3                         0                           False
-B cada hora                                    0.214  0.073  -0.237          17       -0.086   0.410     214     0.393    42.112              0.904                  2                         0                           False
-C cada hora + confirmación 4 h                 0.052  0.019  -0.312          20       -0.094   0.198     173     0.422    33.777              0.167                  2                         0                           False
-D cada hora solo para salir                    0.544  0.171  -0.208          15       -0.072   0.758     169     0.473    38.082              2.621                  3                         0                           False
-E cada hora: entrar con 4 h, salir al momento  0.135  0.047  -0.260          19       -0.085   0.309     184     0.435    36.398              0.518                  2                         0                           False
+A actual (1 vez al día)                        0.844  0.249  -0.198          11       -0.073   0.949     138     0.587    33.442              4.261                  3                         0                           False
+B cada hora                                    0.142  0.049  -0.247          17       -0.089   0.288     215     0.377    38.937              0.576                  2                         0                           False
+C cada hora + confirmación 4 h                 0.035  0.013  -0.289          19       -0.098   0.178     173     0.416    32.097              0.120                  2                         0                           False
+D cada hora solo para salir                    0.582  0.181  -0.187          14       -0.079   0.747     166     0.464    35.292              3.104                  2                         0                           False
+E cada hora: entrar con 4 h, salir al momento  0.165  0.057  -0.215          18       -0.080   0.347     183     0.426    34.560              0.766                  2                         0                           False
 
 Ninguna variante gana a la actual de forma consistente: se mantiene la decisión una vez al día.

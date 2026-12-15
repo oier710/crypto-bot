@@ -1,70 +1,70 @@
 # Investigación nov-2026 (7ª parte) — stop que persigue en el último tercio (idea de Oier)
-Datos: Coinbase 1h reales, evaluación 2024-02-14 -> 2026-11-15. Cartera v5, gestión v3 y costes idénticos a producción.
+Datos: Coinbase 1h reales, evaluación 2024-03-15 -> 2026-12-15. Cartera v5, gestión v3 y costes idénticos a producción.
 Comprobación del simulador: diferencia máxima con el de producción 0.000000 $ (debe ser 0).
 Columnas extra: stops = cierres por stop (incluye el stop que persigue); señal = cierres por cambio de señal.
 
-## PERIODO COMPLETO (2024-02-14 -> 2026-11-15)
+## PERIODO COMPLETO (2024-03-15 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)        +78.2%  +23.4%  -17.0%   0.95  11/33    -7.3%   141    60%   +2.87   -2.92   34.94     73     68
-S1 persigue 2 ATR tras parcial 2       +49.5%  +15.8%  -22.7%   0.65  12/33   -12.8%   162    56%   +2.55   -2.59   37.24     95     67
-S2 persigue 3 ATR tras parcial 2       +88.2%  +25.9%  -21.1%   0.99  11/33   -12.6%   152    60%   +3.09   -3.11   39.12     85     67
-S3 persigue 4 ATR tras parcial 2       +85.0%  +25.1%  -18.5%   0.99  11/33   -10.6%   145    60%   +2.96   -2.94   36.40     77     68
-S4 persigue 3 ATR tras parcial 1       +93.5%  +27.1%  -21.0%   1.03  11/33   -12.8%   154    60%   +3.13   -3.18   39.97     87     67
-S5 persigue 2 ATR tras parcial 1       +59.7%  +18.6%  -20.2%   0.73  13/33   -13.0%   173    57%   +2.58   -2.58   40.02    106     67
+A actual (stop fijo en entrada)        +84.3%  +24.9%  -19.8%   0.95  11/33    -7.3%   138    59%   +2.75   -2.78   33.44     71     67
+S1 persigue 2 ATR tras parcial 2       +54.4%  +17.1%  -20.9%   0.67  13/33   -12.6%   160    55%   +2.43   -2.37   35.62     94     66
+S2 persigue 3 ATR tras parcial 2       +96.9%  +27.9%  -23.4%   1.01  12/33   -12.4%   150    59%   +3.03   -2.95   37.45     84     66
+S3 persigue 4 ATR tras parcial 2       +88.9%  +26.0%  -19.7%   0.98  12/33   -11.2%   142    58%   +2.81   -2.79   34.64     75     67
+S4 persigue 3 ATR tras parcial 1       +99.6%  +28.6%  -23.4%   1.02  12/33   -12.4%   152    59%   +3.00   -2.96   37.91     86     66
+S5 persigue 2 ATR tras parcial 1       +66.3%  +20.3%  -21.7%   0.76  15/33   -12.7%   173    57%   +2.53   -2.36   38.64    107     66
 
-## 1ª MITAD (2024-02-14 -> 2025-06-30)
+## 1ª MITAD (2024-03-15 -> 2025-07-31)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)        +32.5%  +22.7%  -15.2%   0.90   5/16    -7.3%    71    62%   +2.49   -2.65   15.52     35     36
-S1 persigue 2 ATR tras parcial 2       +17.7%  +12.5%  -22.7%   0.53   6/16    -9.8%    82    59%   +2.38   -2.73   17.10     46     36
-S2 persigue 3 ATR tras parcial 2       +37.0%  +25.7%  -18.2%   0.95   5/16   -10.4%    75    63%   +2.57   -2.76   16.44     39     36
-S3 persigue 4 ATR tras parcial 2       +39.5%  +27.4%  -18.5%   1.01   5/16   -10.6%    73    63%   +2.62   -2.75   16.16     37     36
-S4 persigue 3 ATR tras parcial 1       +40.3%  +27.9%  -18.0%   1.01   5/16   -10.1%    77    64%   +2.58   -2.82   16.88     41     36
-S5 persigue 2 ATR tras parcial 1       +24.1%  +17.0%  -20.2%   0.66   7/16    -7.0%    90    60%   +2.31   -2.67   18.72     55     35
+A actual (stop fijo en entrada)        +28.2%  +19.8%  -14.8%   0.78   5/16    -7.2%    69    59%   +2.19   -2.34   14.23     34     35
+S1 persigue 2 ATR tras parcial 2       +15.7%  +11.2%  -18.2%   0.46   7/16   -10.1%    80    56%   +2.07   -2.38   16.02     45     35
+S2 persigue 3 ATR tras parcial 2       +32.5%  +22.7%  -19.5%   0.82   6/16   -11.0%    73    60%   +2.29   -2.49   15.14     38     35
+S3 persigue 4 ATR tras parcial 2       +34.7%  +24.2%  -19.7%   0.88   6/16   -11.2%    71    61%   +2.31   -2.47   14.84     36     35
+S4 persigue 3 ATR tras parcial 1       +33.0%  +23.0%  -19.2%   0.83   6/16   -10.7%    74    61%   +2.25   -2.49   15.26     39     35
+S5 persigue 2 ATR tras parcial 1       +19.2%  +13.7%  -18.1%   0.53   8/16    -7.4%    87    59%   +1.96   -2.39   17.24     53     34
 
-## 2ª MITAD (2025-06-30 -> 2026-11-15)
+## 2ª MITAD (2025-07-31 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)        +30.6%  +21.4%  -15.1%   0.96   6/16    -6.2%    70    57%   +2.26   -2.10   15.85     38     32
-S1 persigue 2 ATR tras parcial 2       +24.5%  +17.3%  -19.1%   0.75   6/16   -12.0%    80    54%   +2.22   -2.01   18.06     49     31
-S2 persigue 3 ATR tras parcial 2       +32.9%  +23.0%  -19.8%   0.98   6/16   -12.4%    77    56%   +2.45   -2.22   18.04     46     31
-S3 persigue 4 ATR tras parcial 2       +28.7%  +20.1%  -15.9%   0.92   6/16    -7.0%    72    56%   +2.27   -2.04   16.12     40     32
-S4 persigue 3 ATR tras parcial 1       +32.9%  +23.0%  -19.8%   0.98   6/16   -12.4%    77    56%   +2.45   -2.22   18.04     46     31
-S5 persigue 2 ATR tras parcial 1       +25.4%  +17.9%  -20.0%   0.77   6/16   -12.1%    83    53%   +2.23   -1.96   18.46     51     32
+A actual (stop fijo en entrada)        +38.9%  +27.0%  -15.1%   1.23   6/17    -6.2%    69    57%   +2.11   -2.10   15.86     37     32
+S1 persigue 2 ATR tras parcial 2       +33.8%  +23.6%  -19.1%   1.03   6/17   -11.7%    80    54%   +2.27   -1.98   18.15     49     31
+S2 persigue 3 ATR tras parcial 2       +44.3%  +30.5%  -19.7%   1.30   6/17   -12.1%    77    56%   +2.47   -2.18   18.16     46     31
+S3 persigue 4 ATR tras parcial 2       +36.9%  +25.6%  -15.9%   1.20   6/17    -6.9%    71    55%   +2.11   -2.03   16.10     39     32
+S4 persigue 3 ATR tras parcial 1       +46.4%  +31.9%  -19.7%   1.34   6/17   -12.1%    78    56%   +2.47   -2.18   18.46     47     31
+S5 persigue 2 ATR tras parcial 1       +39.9%  +27.7%  -20.0%   1.12   7/17   -11.8%    86    55%   +2.49   -1.92   19.38     54     32
 
-## TERCIO 1 (2024-02-14 -> 2025-01-14)
+## TERCIO 1 (2024-03-15 -> 2025-02-13)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)         +9.8%  +10.8%  -15.2%   0.48   5/11    -7.3%    54    59%   +2.20   -2.69   11.55     29     25
-S1 persigue 2 ATR tras parcial 2        -2.1%   -2.3%  -22.7%   0.07   6/11    -9.8%    63    56%   +2.18   -2.81   12.99     38     25
-S2 persigue 3 ATR tras parcial 2       +13.0%  +14.3%  -17.3%   0.57   5/11   -10.4%    58    60%   +2.27   -2.81   12.39     33     25
-S3 persigue 4 ATR tras parcial 2       +15.0%  +16.5%  -17.6%   0.64   5/11   -10.6%    56    61%   +2.31   -2.80   12.05     31     25
-S4 persigue 3 ATR tras parcial 1       +15.6%  +17.1%  -17.0%   0.65   5/11   -10.1%    60    62%   +2.27   -2.87   12.77     35     25
-S5 persigue 2 ATR tras parcial 1        +2.9%   +3.1%  -20.2%   0.24   6/11    -7.0%    67    57%   +2.22   -2.80   13.70     42     25
+A actual (stop fijo en entrada)         +7.9%   +8.6%  -14.8%   0.36   4/11    -7.2%    53    55%   +1.78   -2.30   10.56     27     26
+S1 persigue 2 ATR tras parcial 2        -1.9%   -2.0%  -18.2%   0.03   6/11   -10.1%    62    53%   +1.90   -2.46   12.14     36     26
+S2 persigue 3 ATR tras parcial 2       +11.0%  +12.1%  -19.5%   0.45   5/11   -11.0%    57    56%   +1.91   -2.46   11.41     31     26
+S3 persigue 4 ATR tras parcial 2       +12.3%  +13.6%  -19.7%   0.50   5/11   -11.2%    55    56%   +1.93   -2.44   11.08     29     26
+S4 persigue 3 ATR tras parcial 1       +11.4%  +12.5%  -19.2%   0.46   5/11   -10.7%    58    57%   +1.87   -2.46   11.52     32     26
+S5 persigue 2 ATR tras parcial 1        +0.7%   +0.8%  -18.1%   0.12   6/11    -7.4%    64    55%   +1.89   -2.47   12.36     39     25
 
-## TERCIO 2 (lateral) (2025-01-14 -> 2025-12-15)
+## TERCIO 2 (lateral) (2025-02-13 -> 2026-01-14)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)        +33.2%  +36.8%  -12.4%   1.42   2/11    -5.7%    42    60%   +2.30   -1.75    9.36     20     22
-S1 persigue 2 ATR tras parcial 2       +34.4%  +38.1%  -12.3%   1.36   2/11    -5.6%    45    58%   +2.57   -1.79    9.99     24     21
-S2 persigue 3 ATR tras parcial 2       +43.5%  +48.4%  -11.9%   1.74   2/11    -5.4%    42    62%   +2.63   -1.83    9.48     21     21
-S3 persigue 4 ATR tras parcial 2       +33.2%  +36.8%  -12.4%   1.42   2/11    -5.7%    42    60%   +2.30   -1.75    9.36     20     22
-S4 persigue 3 ATR tras parcial 1       +43.5%  +48.4%  -11.9%   1.74   2/11    -5.4%    42    62%   +2.63   -1.83    9.48     21     21
-S5 persigue 2 ATR tras parcial 1       +35.5%  +39.3%  -12.2%   1.39   2/11    -5.6%    49    59%   +2.45   -1.73   10.83     28     21
+A actual (stop fijo en entrada)        +26.0%  +28.8%  -12.4%   1.15   2/11    -5.8%    44    64%   +1.98   -1.74    9.89     22     22
+S1 persigue 2 ATR tras parcial 2       +23.8%  +26.3%  -12.5%   1.00   2/11    -5.8%    46    61%   +2.05   -1.75   10.21     25     21
+S2 persigue 3 ATR tras parcial 2       +35.2%  +39.1%  -11.8%   1.44   2/11    -5.6%    44    66%   +2.26   -1.82   10.05     23     21
+S3 persigue 4 ATR tras parcial 2       +26.0%  +28.8%  -12.4%   1.15   2/11    -5.8%    44    64%   +1.98   -1.74    9.89     22     22
+S4 persigue 3 ATR tras parcial 1       +35.2%  +39.1%  -11.8%   1.44   2/11    -5.6%    44    64%   +2.35   -1.72   10.06     23     21
+S5 persigue 2 ATR tras parcial 1       +26.2%  +29.0%  -12.4%   1.06   4/11    -5.9%    52    60%   +2.18   -1.74   11.59     31     21
 
-## TERCIO 3 (2025-12-15 -> 2026-11-15)
+## TERCIO 3 (2026-01-14 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$  stops  señal
-A actual (stop fijo en entrada)        +21.5%  +23.8%  -12.1%   0.92   5/11    -5.7%    47    60%   +1.91   -1.97   10.78     27     20
-S1 persigue 2 ATR tras parcial 2       +15.8%  +17.4%  -17.4%   0.62   5/11   -11.1%    56    55%   +1.91   -1.95   12.89     36     20
-S2 persigue 3 ATR tras parcial 2       +15.7%  +17.3%  -17.2%   0.64   5/11   -11.2%    54    56%   +1.84   -1.88   12.37     34     20
-S3 persigue 4 ATR tras parcial 2       +19.8%  +21.8%  -12.9%   0.86   5/11    -6.4%    49    57%   +1.91   -1.87   11.06     29     20
-S4 persigue 3 ATR tras parcial 1       +15.7%  +17.3%  -17.2%   0.64   5/11   -11.2%    54    56%   +1.84   -1.88   12.37     34     20
-S5 persigue 2 ATR tras parcial 1       +14.5%  +16.0%  -18.1%   0.57   5/11   -11.1%    59    53%   +1.88   -1.76   13.14     38     21
+A actual (stop fijo en entrada)        +39.0%  +43.3%  -12.1%   1.78   5/11    -5.7%    42    57%   +2.18   -1.93   10.40     23     19
+S1 persigue 2 ATR tras parcial 2       +34.0%  +37.6%  -17.4%   1.41   5/11   -11.2%    52    54%   +2.56   -1.94   12.74     33     19
+S2 persigue 3 ATR tras parcial 2       +36.3%  +40.2%  -17.3%   1.58   5/11   -11.4%    50    54%   +2.47   -1.86   12.27     31     19
+S3 persigue 4 ATR tras parcial 2       +37.0%  +41.0%  -12.9%   1.73   5/11    -6.5%    44    55%   +2.18   -1.83   10.68     25     19
+S4 persigue 3 ATR tras parcial 1       +38.8%  +43.1%  -17.3%   1.64   5/11   -11.4%    51    55%   +2.48   -1.86   12.61     32     19
+S5 persigue 2 ATR tras parcial 1       +38.5%  +42.7%  -18.1%   1.50   5/11   -11.3%    58    55%   +2.72   -1.81   13.85     38     20
 
 ## RESUMEN (periodo completo)
                                     ret  max_dd  neg_months  worst_month  sharpe  trades  win_rate  fees_usd  stops  senal  gana_tercios  gana_ambas_mitades
 variant                                                                                                                                                     
-A actual (stop fijo en entrada)   0.782  -0.170          11       -0.073   0.950     141     0.603    34.938     73     68             0               False
-S1 persigue 2 ATR tras parcial 2  0.495  -0.227          12       -0.128   0.649     162     0.562    37.240     95     67             1               False
-S2 persigue 3 ATR tras parcial 2  0.882  -0.211          11       -0.126   0.992     152     0.599    39.117     85     67             2                True
-S3 persigue 4 ATR tras parcial 2  0.850  -0.185          11       -0.106   0.994     145     0.600    36.404     77     68             1               False
-S4 persigue 3 ATR tras parcial 1  0.935  -0.210          11       -0.128   1.026     154     0.604    39.968     87     67             2                True
-S5 persigue 2 ATR tras parcial 1  0.597  -0.202          13       -0.130   0.732     173     0.566    40.015    106     67             1               False
+A actual (stop fijo en entrada)   0.843  -0.198          11       -0.073   0.948     138     0.587    33.442     71     67             0               False
+S1 persigue 2 ATR tras parcial 2  0.544  -0.209          13       -0.126   0.670     160     0.550    35.623     94     66             0               False
+S2 persigue 3 ATR tras parcial 2  0.969  -0.234          12       -0.124   1.005     150     0.587    37.451     84     66             2                True
+S3 persigue 4 ATR tras parcial 2  0.889  -0.197          12       -0.112   0.979     142     0.585    34.639     75     67             1               False
+S4 persigue 3 ATR tras parcial 1  0.996  -0.234          12       -0.124   1.020     152     0.592    37.912     86     66             2                True
+S5 persigue 2 ATR tras parcial 1  0.663  -0.217          15       -0.127   0.757     173     0.566    38.639    107     66             1               False
 
 Ninguna variante pasa el criterio: se mantiene el sistema actual.

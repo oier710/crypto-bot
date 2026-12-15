@@ -1,141 +1,141 @@
 # Investigación nov-2026 (5ª parte) — estrategia de rango para cuando no hay tendencia
-Datos: Coinbase 1h reales, evaluación 2024-02-09 -> 2026-11-10. Cartera v5 (BTC 42.5 / ETH 42.5 / ARB 15 %). La de rango solo opera con la señal de tendencia en 0.
+Datos: Coinbase 1h reales, evaluación 2024-03-15 -> 2026-12-15. Cartera v5 (BTC 42.5 / ETH 42.5 / ARB 15 %). La de rango solo opera con la señal de tendencia en 0.
 Costes 0.10 %/lado + gas; cortos +0.10 %; interés cortos BTC/ETH 4 %/año, ARB 7 %/año.
 BTC: días sin tendencia (señal 0) 30%
 ETH: días sin tendencia (señal 0) 13%
 ARB: días sin tendencia (señal 0) 19%
 
-## PERIODO COMPLETO (2024-02-09 -> 2026-11-10)
+## PERIODO COMPLETO (2024-03-15 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +83.4%  +24.7%  -17.8%   0.99  10/33    -7.2%   140    60%   +3.15   -3.09   36.09
-solo rango: B1 Bollinger 2.0, stop 1   -37.5%  -15.7%  -38.8%  -1.60  18/33    -9.0%    89    34%   +1.11   -1.30   12.83
-COMBINADA + B1 Bollinger 2.0, stop 1   +46.1%  +14.8%  -27.1%   0.61  14/33   -11.1%   229    50%   +2.62   -2.17   48.92
-solo rango: B2 Bollinger 2.0, stop 1    +0.6%   +0.2%  -13.1%   0.07  12/33    -4.7%    41    54%   +1.31   -1.48    4.91
-COMBINADA + B2 Bollinger 2.0, stop 1   +84.0%  +24.8%  -17.4%   1.00  11/33    -7.2%   181    59%   +2.77   -2.68   40.99
-solo rango: B3 Bollinger 1.5, stop 1   -47.7%  -21.0%  -48.5%  -1.99  18/33   -10.6%   117    36%   +0.89   -1.23   16.21
-COMBINADA + B3 Bollinger 1.5, stop 1   +36.0%  +11.8%  -29.3%   0.51  15/33   -12.4%   257    49%   +2.40   -2.02   52.30
-solo rango: B4 Bollinger 2.0, stop 2   -35.9%  -14.9%  -37.4%  -1.49  18/33    -7.9%    80    34%   +1.11   -1.35   11.47
-COMBINADA + B4 Bollinger 2.0, stop 2   +47.7%  +15.2%  -26.5%   0.62  13/33   -11.1%   220    50%   +2.66   -2.24   47.56
-solo rango: B5 Bollinger 2.5, stop 2   -35.2%  -14.6%  -35.6%  -1.92  17/33    -9.2%    53    28%   +1.00   -1.46    7.80
-COMBINADA + B5 Bollinger 2.5, stop 2   +48.3%  +15.4%  -26.2%   0.63  14/33   -10.4%   193    51%   +2.83   -2.43   43.89
-solo rango: R1 RSI 30/70, stop 1.5 A   -34.8%  -14.4%  -38.0%  -1.58  16/33    -9.6%   103    48%   +0.70   -1.37   15.03
-COMBINADA + R1 RSI 30/70, stop 1.5 A   +48.6%  +15.5%  -25.3%   0.64  14/33   -10.6%   243    55%   +2.25   -2.25   51.12
-solo rango: R2 RSI 25/75, stop 2.0 A   -17.1%   -6.6%  -18.9%  -0.93  12/33    -7.5%    57    42%   +1.06   -1.36    8.97
-COMBINADA + R2 RSI 25/75, stop 2.0 A   +66.4%  +20.3%  -24.1%   0.81  14/33    -9.3%   197    55%   +2.69   -2.45   45.06
-solo rango: R3 RSI 30/70, stop 1.5 A    +4.3%   +1.5%   -9.5%   0.28   7/33    -4.0%    39    69%   +0.95   -1.72    4.66
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +87.7%  +25.7%  -17.0%   1.04  11/33    -6.9%   179    62%   +2.62   -2.85   40.74
+ACTUAL (solo tendencia)                +84.3%  +24.9%  -19.8%   0.95  11/33    -7.3%   138    59%   +2.75   -2.78   33.44
+solo rango: B1 Bollinger 2.0, stop 1   -37.4%  -15.6%  -37.6%  -1.61  19/33    -9.0%    86    33%   +1.18   -1.31   12.35
+COMBINADA + B1 Bollinger 2.0, stop 1   +46.4%  +14.9%  -30.7%   0.58  15/33   -12.3%   224    49%   +2.35   -2.04   45.79
+solo rango: B2 Bollinger 2.0, stop 1    -1.7%   -0.6%  -14.6%  -0.05  13/33    -4.7%    43    51%   +1.31   -1.46    5.07
+COMBINADA + B2 Bollinger 2.0, stop 1   +82.6%  +24.5%  -19.3%   0.94  12/33    -7.8%   181    57%   +2.44   -2.43   38.51
+solo rango: B3 Bollinger 1.5, stop 1   -47.0%  -20.6%  -47.6%  -1.97  19/33   -10.5%   114    35%   +0.95   -1.24   15.80
+COMBINADA + B3 Bollinger 1.5, stop 1   +36.6%  +12.0%  -33.6%   0.48  15/33   -14.0%   252    48%   +2.15   -1.91   49.24
+solo rango: B4 Bollinger 2.0, stop 2   -35.5%  -14.7%  -35.7%  -1.49  19/33    -7.9%    78    33%   +1.15   -1.36   11.17
+COMBINADA + B4 Bollinger 2.0, stop 2   +48.3%  +15.4%  -29.9%   0.59  14/33   -12.3%   216    50%   +2.36   -2.10   44.61
+solo rango: B5 Bollinger 2.5, stop 2   -33.7%  -13.9%  -34.0%  -1.84  17/33    -9.2%    51    29%   +1.03   -1.51    7.50
+COMBINADA + B5 Bollinger 2.5, stop 2   +50.1%  +15.9%  -29.6%   0.61  15/33   -12.8%   189    51%   +2.48   -2.29   40.94
+solo rango: R1 RSI 30/70, stop 1.5 A   -36.8%  -15.3%  -38.6%  -1.68  17/33    -9.5%    99    46%   +0.67   -1.38   14.20
+COMBINADA + R1 RSI 30/70, stop 1.5 A   +47.0%  +15.0%  -29.0%   0.57  14/33   -13.0%   237    54%   +2.00   -2.11   47.64
+solo rango: R2 RSI 25/75, stop 2.0 A   -18.8%   -7.3%  -19.4%  -1.04  13/33    -7.4%    54    41%   +1.05   -1.39    8.28
+COMBINADA + R2 RSI 25/75, stop 2.0 A   +65.2%  +20.0%  -25.6%   0.74  14/33   -11.3%   192    54%   +2.38   -2.28   41.72
+solo rango: R3 RSI 30/70, stop 1.5 A    +0.6%   +0.2%   -9.7%   0.07   8/33    -4.1%    39    67%   +0.90   -1.73    4.56
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +84.9%  +25.0%  -19.1%   0.96  11/33    -7.2%   177    60%   +2.30   -2.59   38.00
 
-## 1ª MITAD (2024-02-09 -> 2025-06-26)
+## 1ª MITAD (2024-03-15 -> 2025-07-31)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +38.6%  +26.8%  -15.0%   1.04   4/16    -7.2%    70    61%   +2.75   -2.69   15.91
-solo rango: B1 Bollinger 2.0, stop 1    -6.7%   -5.0%  -15.6%  -0.48   8/16    -6.4%    40    45%   +1.38   -1.60    6.26
-COMBINADA + B1 Bollinger 2.0, stop 1   +31.9%  +22.3%  -20.8%   0.84   7/16    -7.9%   110    55%   +2.35   -2.20   22.17
-solo rango: B2 Bollinger 2.0, stop 1   +15.6%  +11.1%   -5.0%   1.40   4/16    -1.9%    17    76%   +1.62   -1.56    2.09
-COMBINADA + B2 Bollinger 2.0, stop 1   +54.1%  +37.0%  -16.9%   1.33   4/16    -7.0%    87    64%   +2.49   -2.54   17.99
-solo rango: B3 Bollinger 1.5, stop 1   -18.4%  -13.8%  -24.5%  -1.29   8/16    -8.2%    57    42%   +1.05   -1.49    8.62
-COMBINADA + B3 Bollinger 1.5, stop 1   +20.2%  +14.3%  -23.3%   0.59   7/16    -8.4%   127    53%   +2.14   -2.03   24.53
-solo rango: B4 Bollinger 2.0, stop 2    -7.6%   -5.6%  -16.5%  -0.54   8/16    -7.9%    35    46%   +1.37   -1.74    5.37
-COMBINADA + B4 Bollinger 2.0, stop 2   +31.0%  +21.7%  -20.8%   0.82   6/16    -7.9%   105    56%   +2.38   -2.30   21.28
-solo rango: B5 Bollinger 2.5, stop 2   -11.5%   -8.5%  -18.7%  -1.06   7/16    -7.5%    24    42%   +1.21   -1.97    3.81
-COMBINADA + B5 Bollinger 2.5, stop 2   +27.1%  +19.0%  -21.2%   0.74   7/16    -8.0%    94    56%   +2.46   -2.44   19.72
-solo rango: R1 RSI 30/70, stop 1.5 A   -14.9%  -11.1%  -21.6%  -1.22   7/16    -6.4%    49    49%   +0.90   -1.59    7.73
-COMBINADA + R1 RSI 30/70, stop 1.5 A   +23.7%  +16.7%  -23.8%   0.69   7/16    -8.0%   119    56%   +2.09   -2.16   23.64
-solo rango: R2 RSI 25/75, stop 2.0 A    -4.2%   -3.1%  -13.1%  -0.39   5/16    -5.9%    32    50%   +1.18   -1.47    5.08
-COMBINADA + R2 RSI 25/75, stop 2.0 A   +34.3%  +23.9%  -24.1%   0.91   7/16    -7.9%   102    58%   +2.33   -2.23   20.99
-solo rango: R3 RSI 30/70, stop 1.5 A   +12.0%   +8.6%   -3.2%   1.34   2/16    -2.3%    19    79%   +1.22   -1.13    2.23
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +50.5%  +34.6%  -15.5%   1.29   4/16    -6.9%    89    65%   +2.36   -2.48   18.14
+ACTUAL (solo tendencia)                +28.2%  +19.8%  -14.8%   0.78   5/16    -7.2%    69    59%   +2.19   -2.34   14.23
+solo rango: B1 Bollinger 2.0, stop 1   -13.3%   -9.9%  -13.7%  -0.93   9/16    -9.0%    43    40%   +1.55   -1.60    6.83
+COMBINADA + B1 Bollinger 2.0, stop 1   +14.7%  +10.5%  -19.8%   0.44   8/16    -7.7%   112    52%   +2.00   -1.99   21.07
+solo rango: B2 Bollinger 2.0, stop 1   +14.9%  +10.6%   -5.0%   1.35   4/16    -1.9%    18    78%   +1.68   -1.56    2.16
+COMBINADA + B2 Bollinger 2.0, stop 1   +43.3%  +29.9%  -15.3%   1.08   5/16    -6.9%    87    63%   +2.06   -2.25   16.39
+solo rango: B3 Bollinger 1.5, stop 1   -24.4%  -18.4%  -25.3%  -1.60   9/16   -10.5%    62    37%   +1.23   -1.44    9.46
+COMBINADA + B3 Bollinger 1.5, stop 1    +3.4%   +2.5%  -22.8%   0.18   8/16    -8.6%   131    49%   +1.84   -1.82   23.70
+solo rango: B4 Bollinger 2.0, stop 2   -13.0%   -9.6%  -14.2%  -0.90   9/16    -7.9%    38    42%   +1.46   -1.74    5.99
+COMBINADA + B4 Bollinger 2.0, stop 2   +15.0%  +10.7%  -19.9%   0.45   6/16    -7.8%   107    53%   +1.98   -2.08   20.22
+solo rango: B5 Bollinger 2.5, stop 2   -13.3%   -9.8%  -15.4%  -1.20   8/16    -7.5%    27    44%   +1.18   -1.96    4.29
+COMBINADA + B5 Bollinger 2.5, stop 2   +14.7%  +10.5%  -20.1%   0.44   7/16    -7.8%    96    55%   +1.96   -2.21   18.52
+solo rango: R1 RSI 30/70, stop 1.5 A   -21.2%  -15.9%  -23.5%  -1.60   8/16    -7.1%    53    45%   +0.90   -1.58    8.20
+COMBINADA + R1 RSI 30/70, stop 1.5 A    +6.7%   +4.8%  -24.0%   0.25   7/16    -8.1%   122    53%   +1.71   -1.96   22.43
+solo rango: R2 RSI 25/75, stop 2.0 A   -10.7%   -7.9%  -13.1%  -0.98   6/16    -6.0%    33    45%   +1.15   -1.64    5.23
+COMBINADA + R2 RSI 25/75, stop 2.0 A   +17.4%  +12.3%  -24.3%   0.50   7/16    -8.1%   102    55%   +1.91   -2.07   19.46
+solo rango: R3 RSI 30/70, stop 1.5 A   +10.2%   +7.3%   -3.1%   1.17   2/16    -2.3%    18    78%   +1.15   -1.09    2.07
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +38.5%  +26.7%  -13.8%   1.00   4/16    -6.9%    87    63%   +1.92   -2.19   16.31
 
-## 2ª MITAD (2025-06-26 -> 2026-11-10)
+## 2ª MITAD (2025-07-31 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +27.4%  +19.3%  -15.1%   0.88   6/17    -6.2%    70    57%   +2.26   -2.10   15.72
-solo rango: B1 Bollinger 2.0, stop 1   -31.6%  -24.2%  -32.7%  -2.52  11/17    -9.1%    48    21%   +0.69   -1.14    6.87
-COMBINADA + B1 Bollinger 2.0, stop 1    -4.2%   -3.1%  -28.1%   0.04   8/17   -12.1%   118    42%   +1.94   -1.56   22.59
-solo rango: B2 Bollinger 2.0, stop 1   -11.1%   -8.2%  -11.7%  -1.31   8/17    -4.9%    23    35%   +0.58   -1.17    2.58
-COMBINADA + B2 Bollinger 2.0, stop 1   +16.3%  +11.6%  -21.1%   0.56   8/17    -8.1%    93    52%   +1.98   -1.79   18.30
-solo rango: B3 Bollinger 1.5, stop 1   -34.4%  -26.4%  -36.4%  -2.57   9/17   -10.5%    59    27%   +0.74   -1.20    8.55
-COMBINADA + B3 Bollinger 1.5, stop 1    -7.0%   -5.1%  -30.5%  -0.02   8/17   -14.0%   129    43%   +1.83   -1.57   24.27
-solo rango: B4 Bollinger 2.0, stop 2   -29.1%  -22.1%  -30.3%  -2.30  11/17    -8.2%    44    20%   +0.75   -1.15    6.43
-COMBINADA + B4 Bollinger 2.0, stop 2    -1.7%   -1.2%  -26.9%   0.10   8/17   -11.8%   114    43%   +1.98   -1.59   22.15
-solo rango: B5 Bollinger 2.5, stop 2   -26.3%  -19.9%  -26.4%  -2.71  11/17    -9.3%    28    14%   +0.34   -1.32    4.23
-COMBINADA + B5 Bollinger 2.5, stop 2    +1.1%   +0.8%  -26.4%   0.17   8/17   -11.2%    98    45%   +2.08   -1.75   19.95
-solo rango: R1 RSI 30/70, stop 1.5 A   -21.4%  -16.0%  -25.4%  -1.60   9/17    -9.4%    53    47%   +0.65   -1.46    7.89
-COMBINADA + R1 RSI 30/70, stop 1.5 A    +6.1%   +4.4%  -23.8%   0.30   8/17   -11.2%   123    53%   +1.64   -1.79   23.62
-solo rango: R2 RSI 25/75, stop 2.0 A   -10.3%   -7.6%  -13.7%  -1.00   6/17    -7.3%    26    38%   +1.13   -1.45    4.07
-COMBINADA + R2 RSI 25/75, stop 2.0 A   +17.1%  +12.2%  -21.2%   0.59   8/17    -9.3%    96    52%   +2.03   -1.87   19.80
-solo rango: R3 RSI 30/70, stop 1.5 A    -3.7%   -2.7%   -9.8%  -0.33   5/17    -4.2%    23    65%   +0.74   -1.92    2.68
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +23.8%  +16.8%  -19.7%   0.76   7/17    -7.3%    93    59%   +1.84   -2.06   18.40
+ACTUAL (solo tendencia)                +38.9%  +27.0%  -15.1%   1.23   6/17    -6.2%    69    57%   +2.11   -2.10   15.86
+solo rango: B1 Bollinger 2.0, stop 1   -26.1%  -19.7%  -27.0%  -2.21  10/17    -8.2%    43    26%   +0.69   -1.17    5.99
+COMBINADA + B1 Bollinger 2.0, stop 1   +12.7%   +9.1%  -28.0%   0.53   7/17   -12.1%   112    45%   +1.80   -1.62   21.85
+solo rango: B2 Bollinger 2.0, stop 1   -12.6%   -9.3%  -12.8%  -1.48   9/17    -4.9%    25    32%   +0.58   -1.13    2.73
+COMBINADA + B2 Bollinger 2.0, stop 1   +26.3%  +18.5%  -21.6%   0.87   8/17    -8.5%    94    50%   +1.85   -1.75   18.59
+solo rango: B3 Bollinger 1.5, stop 1   -27.8%  -21.1%  -30.0%  -2.26   9/17    -9.3%    52    33%   +0.77   -1.29    7.43
+COMBINADA + B3 Bollinger 1.5, stop 1   +11.0%   +7.9%  -30.5%   0.48   7/17   -14.0%   121    46%   +1.70   -1.66   23.29
+solo rango: B4 Bollinger 2.0, stop 2   -23.8%  -17.9%  -24.8%  -1.98  10/17    -6.9%    40    25%   +0.73   -1.16    5.61
+COMBINADA + B4 Bollinger 2.0, stop 2   +15.0%  +10.7%  -26.7%   0.58   7/17   -11.7%   109    45%   +1.83   -1.63   21.47
+solo rango: B5 Bollinger 2.5, stop 2   -22.8%  -17.2%  -24.1%  -2.47  10/17    -9.3%    24    12%   +0.45   -1.32    3.43
+COMBINADA + B5 Bollinger 2.5, stop 2   +16.0%  +11.4%  -26.5%   0.61   8/17   -11.9%    93    45%   +1.99   -1.78   19.29
+solo rango: R1 RSI 30/70, stop 1.5 A   -18.4%  -13.8%  -19.8%  -1.67   8/17    -9.4%    46    48%   +0.57   -1.40    6.84
+COMBINADA + R1 RSI 30/70, stop 1.5 A   +20.4%  +14.4%  -23.8%   0.71   7/17   -11.9%   115    53%   +1.55   -1.79   22.70
+solo rango: R2 RSI 25/75, stop 2.0 A    -8.5%   -6.3%   -9.9%  -1.06   6/17    -7.4%    21    33%   +1.00   -1.20    3.28
+COMBINADA + R2 RSI 25/75, stop 2.0 A   +30.3%  +21.2%  -21.3%   0.99   7/17    -9.9%    90    51%   +1.94   -1.81   19.14
+solo rango: R3 RSI 30/70, stop 1.5 A    -8.9%   -6.5%   -9.7%  -1.10   6/17    -4.1%    21    57%   +0.53   -1.84    2.36
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +30.0%  +21.0%  -20.6%   0.96   7/17    -7.9%    90    57%   +1.74   -2.04   18.22
 
-## TERCIO 1 (2024-02-09 -> 2025-01-09)
+## TERCIO 1 (2024-03-15 -> 2025-02-13)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +17.2%  +18.9%  -15.0%   0.76   4/11    -7.2%    51    61%   +2.43   -2.61   11.50
-solo rango: B1 Bollinger 2.0, stop 1    -9.2%  -10.0%  -10.8%  -1.64   5/11    -3.9%    24    42%   +1.03   -1.50    3.86
-COMBINADA + B1 Bollinger 2.0, stop 1    +8.0%   +8.8%  -20.8%   0.42   5/11    -7.9%    75    55%   +2.09   -2.15   15.36
-solo rango: B2 Bollinger 2.0, stop 1    +3.4%   +3.7%   -2.8%   0.84   2/11    -1.9%     8    75%   +1.18   -1.59    0.92
-COMBINADA + B2 Bollinger 2.0, stop 1   +20.6%  +22.7%  -16.9%   0.87   4/11    -7.0%    59    63%   +2.23   -2.52   12.42
-solo rango: B3 Bollinger 1.5, stop 1   -11.8%  -12.8%  -14.5%  -1.60   5/11    -5.4%    35    43%   +0.95   -1.44    5.69
-COMBINADA + B3 Bollinger 1.5, stop 1    +5.4%   +5.9%  -23.3%   0.33   5/11    -8.4%    86    53%   +1.95   -2.02   17.19
-solo rango: B4 Bollinger 2.0, stop 2    -9.3%  -10.1%  -11.7%  -1.55   5/11    -4.3%    22    41%   +1.12   -1.61    3.47
-COMBINADA + B4 Bollinger 2.0, stop 2    +7.9%   +8.7%  -20.8%   0.42   5/11    -7.9%    73    55%   +2.14   -2.21   14.97
-solo rango: B5 Bollinger 2.5, stop 2   -11.9%  -12.9%  -12.9%  -2.46   5/11    -3.3%    14    36%   +0.70   -1.92    2.26
-COMBINADA + B5 Bollinger 2.5, stop 2    +5.3%   +5.8%  -21.2%   0.33   5/11    -8.0%    65    55%   +2.19   -2.40   13.76
-solo rango: R1 RSI 30/70, stop 1.5 A   -10.4%  -11.3%  -15.2%  -1.61   4/11    -5.8%    30    47%   +0.81   -1.45    4.87
-COMBINADA + R1 RSI 30/70, stop 1.5 A    +6.8%   +7.4%  -23.8%   0.39   6/11    -8.0%    81    56%   +1.93   -2.09   16.37
-solo rango: R2 RSI 25/75, stop 2.0 A   -10.0%  -10.9%  -13.1%  -2.21   4/11    -5.9%    20    35%   +0.81   -1.32    3.29
-COMBINADA + R2 RSI 25/75, stop 2.0 A    +7.2%   +7.8%  -24.1%   0.40   6/11    -7.9%    71    54%   +2.14   -2.10   14.79
-solo rango: R3 RSI 30/70, stop 1.5 A    +4.9%   +5.3%   -2.4%   1.26   1/11    -0.9%     9    78%   +0.95   -0.52    0.98
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +22.0%  +24.3%  -15.5%   0.93   4/11    -6.9%    60    63%   +2.16   -2.42   12.48
+ACTUAL (solo tendencia)                 +7.9%   +8.6%  -14.8%   0.36   4/11    -7.2%    53    55%   +1.78   -2.30   10.56
+solo rango: B1 Bollinger 2.0, stop 1    -3.8%   -4.1%   -8.2%  -0.58   6/11    -4.0%    24    46%   +1.37   -1.48    3.82
+COMBINADA + B1 Bollinger 2.0, stop 1    +4.0%   +4.4%  -19.8%   0.22   5/11    -7.7%    77    52%   +1.67   -2.01   14.38
+solo rango: B2 Bollinger 2.0, stop 1    +6.1%   +6.6%   -2.8%   1.24   3/11    -1.9%    11    73%   +1.29   -1.09    1.28
+COMBINADA + B2 Bollinger 2.0, stop 1   +14.0%  +15.4%  -15.3%   0.57   4/11    -6.9%    64    58%   +1.68   -2.17   11.85
+solo rango: B3 Bollinger 1.5, stop 1    -9.6%  -10.5%  -12.5%  -1.27   6/11    -5.5%    36    44%   +1.04   -1.38    5.70
+COMBINADA + B3 Bollinger 1.5, stop 1    -1.9%   -2.1%  -22.8%   0.01   5/11    -8.6%    89    51%   +1.52   -1.88   16.26
+solo rango: B4 Bollinger 2.0, stop 2    -5.2%   -5.6%   -9.2%  -0.77   6/11    -4.3%    22    45%   +1.27   -1.54    3.42
+COMBINADA + B4 Bollinger 2.0, stop 2    +2.6%   +2.9%  -19.9%   0.17   5/11    -7.8%    75    52%   +1.65   -2.05   13.98
+solo rango: B5 Bollinger 2.5, stop 2    -8.2%   -9.0%   -9.4%  -1.58   6/11    -3.4%    13    46%   +0.75   -1.99    2.08
+COMBINADA + B5 Bollinger 2.5, stop 2    -0.5%   -0.5%  -20.1%   0.06   6/11    -7.8%    66    53%   +1.61   -2.23   12.64
+solo rango: R1 RSI 30/70, stop 1.5 A   -12.3%  -13.3%  -15.3%  -1.70   5/11    -6.0%    30    47%   +0.85   -1.62    4.74
+COMBINADA + R1 RSI 30/70, stop 1.5 A    -4.6%   -5.0%  -24.0%  -0.10   6/11    -8.1%    83    52%   +1.48   -2.03   15.30
+solo rango: R2 RSI 25/75, stop 2.0 A    -7.0%   -7.7%  -13.1%  -1.29   4/11    -6.0%    19    42%   +1.08   -1.52    3.00
+COMBINADA + R2 RSI 25/75, stop 2.0 A    +0.8%   +0.8%  -24.3%   0.10   6/11    -8.1%    72    51%   +1.63   -2.05   13.57
+solo rango: R3 RSI 30/70, stop 1.5 A    +4.2%   +4.6%   -2.3%   0.91   2/11    -2.3%    12    75%   +0.96   -1.28    1.34
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +12.1%  +13.3%  -13.8%   0.51   4/11    -6.9%    65    58%   +1.59   -2.19   11.90
 
-## TERCIO 2 (lateral) (2025-01-09 -> 2025-12-10)
+## TERCIO 2 (lateral) (2025-02-13 -> 2026-01-14)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +26.6%  +29.4%  -12.5%   1.22   2/11    -5.8%    43    56%   +2.26   -1.64    9.22
-solo rango: B1 Bollinger 2.0, stop 1   -16.3%  -17.6%  -20.6%  -1.34   8/11    -9.0%    37    35%   +1.64   -1.66    5.84
-COMBINADA + B1 Bollinger 2.0, stop 1   +10.2%  +11.2%  -20.6%   0.54   5/11    -8.8%    80    46%   +2.04   -1.65   15.06
-solo rango: B2 Bollinger 2.0, stop 1    -0.2%   -0.3%  -10.8%   0.03   6/11    -4.7%    19    53%   +1.76   -1.99    2.32
-COMBINADA + B2 Bollinger 2.0, stop 1   +26.3%  +29.1%  -19.4%   1.17   3/11    -7.7%    62    55%   +2.11   -1.75   11.53
-solo rango: B3 Bollinger 1.5, stop 1   -21.7%  -23.4%  -23.7%  -1.73   7/11   -10.5%    51    39%   +1.17   -1.56    7.51
-COMBINADA + B3 Bollinger 1.5, stop 1    +4.7%   +5.2%  -20.5%   0.34   5/11    -8.7%    94    47%   +1.77   -1.59   16.72
-solo rango: B4 Bollinger 2.0, stop 2   -16.0%  -17.3%  -19.1%  -1.33   8/11    -8.0%    32    34%   +1.58   -1.70    5.09
-COMBINADA + B4 Bollinger 2.0, stop 2   +10.5%  +11.5%  -20.4%   0.55   5/11    -8.7%    75    47%   +2.05   -1.67   14.30
-solo rango: B5 Bollinger 2.5, stop 2   -12.5%  -13.6%  -14.8%  -1.26   5/11    -7.3%    24    38%   +1.41   -1.80    3.89
-COMBINADA + B5 Bollinger 2.5, stop 2   +14.0%  +15.4%  -19.2%   0.69   4/11    -8.0%    67    49%   +2.03   -1.71   13.11
-solo rango: R1 RSI 30/70, stop 1.5 A   -17.8%  -19.3%  -20.3%  -1.62   8/11    -7.0%    48    50%   +0.92   -1.77    7.42
-COMBINADA + R1 RSI 30/70, stop 1.5 A    +8.6%   +9.5%  -19.7%   0.49   6/11    -8.1%    91    53%   +1.59   -1.71   16.64
-solo rango: R2 RSI 25/75, stop 2.0 A    -0.9%   -1.0%  -10.4%  -0.05   3/11    -5.4%    29    52%   +1.33   -1.49    4.77
-COMBINADA + R2 RSI 25/75, stop 2.0 A   +25.7%  +28.4%  -13.8%   1.15   5/11    -5.8%    72    54%   +1.90   -1.57   13.99
-solo rango: R3 RSI 30/70, stop 1.5 A    -3.3%   -3.6%   -9.3%  -0.36   4/11    -4.1%    20    60%   +1.12   -2.15    2.46
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +23.3%  +25.7%  -18.4%   1.07   3/11    -6.8%    63    57%   +1.88   -1.79   11.68
+ACTUAL (solo tendencia)                +26.0%  +28.8%  -12.4%   1.15   2/11    -5.8%    44    64%   +1.98   -1.74    9.89
+solo rango: B1 Bollinger 2.0, stop 1   -20.3%  -22.0%  -20.3%  -1.81   8/11    -9.1%    33    30%   +1.49   -1.66    5.11
+COMBINADA + B1 Bollinger 2.0, stop 1    +5.7%   +6.2%  -20.8%   0.36   5/11    -8.9%    77    49%   +1.85   -1.69   15.00
+solo rango: B2 Bollinger 2.0, stop 1    -3.0%   -3.3%  -10.9%  -0.26   5/11    -4.8%    16    50%   +1.74   -2.17    1.93
+COMBINADA + B2 Bollinger 2.0, stop 1   +23.0%  +25.4%  -19.5%   1.00   4/11    -7.7%    60    60%   +1.92   -1.89   11.81
+solo rango: B3 Bollinger 1.5, stop 1   -22.6%  -24.4%  -22.6%  -1.88   6/11   -10.4%    46    37%   +1.25   -1.63    6.86
+COMBINADA + B3 Bollinger 1.5, stop 1    +3.4%   +3.7%  -20.9%   0.28   5/11    -8.5%    90    50%   +1.70   -1.67   16.75
+solo rango: B4 Bollinger 2.0, stop 2   -18.6%  -20.1%  -19.6%  -1.65   8/11    -8.1%    29    31%   +1.54   -1.76    4.66
+COMBINADA + B4 Bollinger 2.0, stop 2    +7.4%   +8.1%  -20.4%   0.42   5/11    -8.7%    73    51%   +1.87   -1.75   14.54
+solo rango: B5 Bollinger 2.5, stop 2   -14.0%  -15.2%  -15.6%  -1.52   6/11    -7.3%    23    35%   +1.45   -1.85    3.75
+COMBINADA + B5 Bollinger 2.5, stop 2   +12.0%  +13.2%  -19.0%   0.59   4/11    -8.0%    67    54%   +1.86   -1.79   13.64
+solo rango: R1 RSI 30/70, stop 1.5 A   -18.5%  -20.0%  -20.0%  -1.76   7/11    -7.0%    43    47%   +0.86   -1.67    6.64
+COMBINADA + R1 RSI 30/70, stop 1.5 A    +7.5%   +8.2%  -19.9%   0.43   6/11    -8.1%    87    55%   +1.51   -1.70   16.52
+solo rango: R2 RSI 25/75, stop 2.0 A    -5.1%   -5.5%  -10.6%  -0.54   4/11    -5.4%    27    48%   +1.16   -1.49    4.30
+COMBINADA + R2 RSI 25/75, stop 2.0 A   +21.0%  +23.1%  -14.2%   0.93   5/11    -5.9%    71    58%   +1.72   -1.62   14.19
+solo rango: R3 RSI 30/70, stop 1.5 A    -2.9%   -3.1%   -9.3%  -0.32   3/11    -4.0%    17    59%   +1.12   -2.07    2.11
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +23.2%  +25.6%  -18.2%   1.02   3/11    -6.8%    61    62%   +1.75   -1.84   12.00
 
-## TERCIO 3 (2025-12-10 -> 2026-11-10)
+## TERCIO 3 (2026-01-14 -> 2026-12-15)
 variante                              retorno    CAGR   maxDD Sharpe      m-  peor m   ops acierto   gana$ pierde$ costes$
-ACTUAL (solo tendencia)                +21.7%  +23.9%  -12.2%   1.11   5/11    -5.7%    48    62%   +1.85   -1.98   11.05
-solo rango: B1 Bollinger 2.0, stop 1   -17.3%  -18.7%  -18.5%  -2.21   5/11    -7.9%    28    25%   +0.52   -1.12    4.05
-COMBINADA + B1 Bollinger 2.0, stop 1    +4.3%   +4.8%  -24.3%   0.28   6/11   -11.1%    76    49%   +1.60   -1.52   15.11
-solo rango: B2 Bollinger 2.0, stop 1    -2.1%   -2.3%   -2.9%  -0.61   4/11    -2.0%    14    43%   +0.48   -0.66    1.58
-COMBINADA + B2 Bollinger 2.0, stop 1   +19.6%  +21.6%  -12.0%   1.01   6/11    -6.0%    62    58%   +1.62   -1.57   12.63
-solo rango: B3 Bollinger 1.5, stop 1   -21.8%  -23.5%  -22.7%  -2.73   6/11    -9.3%    31    23%   +0.44   -1.17    4.46
-COMBINADA + B3 Bollinger 1.5, stop 1    -0.2%   -0.2%  -27.2%   0.08   6/11   -13.2%    79    47%   +1.58   -1.52   15.52
-solo rango: B4 Bollinger 2.0, stop 2   -15.4%  -16.7%  -16.8%  -1.91   5/11    -6.8%    26    27%   +0.52   -1.12    3.76
-COMBINADA + B4 Bollinger 2.0, stop 2    +6.2%   +6.8%  -23.1%   0.36   6/11   -10.8%    74    50%   +1.60   -1.54   14.81
-solo rango: B5 Bollinger 2.5, stop 2   -14.9%  -16.2%  -15.1%  -2.59   6/11    -8.9%    15     7%   +0.31   -1.25    2.31
-COMBINADA + B5 Bollinger 2.5, stop 2    +6.7%   +7.4%  -22.8%   0.39   5/11    -9.8%    63    49%   +1.80   -1.66   13.36
-solo rango: R1 RSI 30/70, stop 1.5 A    -9.7%  -10.6%  -12.1%  -1.43   4/11    -9.3%    26    46%   +0.45   -1.18    4.08
-COMBINADA + R1 RSI 30/70, stop 1.5 A   +11.9%  +13.1%  -19.9%   0.62   5/11   -10.1%    74    57%   +1.45   -1.63   15.13
-solo rango: R2 RSI 25/75, stop 2.0 A    -8.2%   -9.0%   -8.2%  -1.99   4/11    -7.3%     8    12%   +0.30   -1.40    1.34
-COMBINADA + R2 RSI 25/75, stop 2.0 A   +13.4%  +14.8%  -18.5%   0.71   5/11    -8.4%    56    55%   +1.80   -1.82   12.39
-solo rango: R3 RSI 30/70, stop 1.5 A    +1.3%   +1.4%   -1.6%   0.50   2/11    -0.9%     9    78%   +0.42   -0.73    0.96
-COMBINADA + R3 RSI 30/70, stop 1.5 A   +23.0%  +25.4%  -11.3%   1.16   5/11    -6.0%    57    65%   +1.58   -1.85   12.02
+ACTUAL (solo tendencia)                +39.0%  +43.3%  -12.1%   1.78   5/11    -5.7%    42    57%   +2.18   -1.93   10.40
+solo rango: B1 Bollinger 2.0, stop 1   -17.8%  -19.3%  -17.9%  -2.26   5/11    -7.9%    29    24%   +0.54   -1.10    4.04
+COMBINADA + B1 Bollinger 2.0, stop 1   +21.1%  +23.3%  -24.2%   0.95   6/11   -11.1%    71    44%   +1.81   -1.47   14.44
+solo rango: B2 Bollinger 2.0, stop 1    -4.1%   -4.5%   -4.4%  -1.12   4/11    -2.0%    16    38%   +0.48   -0.76    1.74
+COMBINADA + B2 Bollinger 2.0, stop 1   +34.9%  +38.7%  -11.9%   1.61   6/11    -5.9%    58    52%   +1.84   -1.51   12.14
+solo rango: B3 Bollinger 1.5, stop 1   -22.1%  -23.8%  -22.1%  -2.75   6/11    -9.3%    32    22%   +0.45   -1.14    4.45
+COMBINADA + B3 Bollinger 1.5, stop 1   +16.8%  +18.5%  -27.1%   0.77   6/11   -13.2%    74    42%   +1.79   -1.47   14.86
+solo rango: B4 Bollinger 2.0, stop 2   -15.7%  -17.0%  -15.9%  -1.93   5/11    -6.8%    27    26%   +0.53   -1.09    3.73
+COMBINADA + B4 Bollinger 2.0, stop 2   +23.2%  +25.6%  -23.0%   1.03   6/11   -10.8%    69    45%   +1.81   -1.49   14.13
+solo rango: B5 Bollinger 2.5, stop 2   -15.0%  -16.3%  -15.0%  -2.55   5/11    -8.9%    15     7%   +0.31   -1.26    2.18
+COMBINADA + B5 Bollinger 2.5, stop 2   +23.9%  +26.4%  -22.7%   1.08   5/11    -9.9%    57    44%   +2.11   -1.64   12.58
+solo rango: R1 RSI 30/70, stop 1.5 A   -11.6%  -12.6%  -12.5%  -1.68   4/11    -9.4%    27    44%   +0.44   -1.24    4.02
+COMBINADA + R1 RSI 30/70, stop 1.5 A   +27.3%  +30.2%  -20.0%   1.21   5/11   -10.3%    69    52%   +1.60   -1.62   14.43
+solo rango: R2 RSI 25/75, stop 2.0 A   -10.0%  -10.9%  -10.3%  -2.29   4/11    -7.5%    10    10%   +0.25   -1.31    1.36
+COMBINADA + R2 RSI 25/75, stop 2.0 A   +28.9%  +32.0%  -18.7%   1.31   5/11    -8.6%    52    48%   +2.11   -1.72   11.77
+solo rango: R3 RSI 30/70, stop 1.5 A    -1.7%   -1.8%   -3.0%  -0.52   2/11    -1.4%    11    64%   +0.40   -1.18    1.12
+COMBINADA + R3 RSI 30/70, stop 1.5 A   +37.3%  +41.4%  -11.3%   1.71   5/11    -6.1%    53    58%   +1.78   -1.79   11.52
 
 ## RESUMEN — cartera COMBINADA (tendencia + rango) frente a la actual
-ACTUAL: retorno +83.4%, caída -17.8%, meses en rojo 10, Sharpe 0.99
+ACTUAL: retorno +84.3%, caída -19.8%, meses en rojo 11, Sharpe 0.95
                                               ret  max_dd  neg_months  sharpe  gana_ambas_mitades  gana_tercios
 variante                                                                                                       
-B1 Bollinger 2.0, stop 1.5 ATR, L+C         0.461  -0.271          14   0.609               False             0
-B2 Bollinger 2.0, stop 1.5 ATR, solo largo  0.840  -0.174          11   0.999               False             1
-B3 Bollinger 1.5, stop 1.5 ATR, L+C         0.360  -0.293          15   0.508               False             0
-B4 Bollinger 2.0, stop 2.5 ATR, L+C         0.477  -0.265          13   0.622               False             0
-B5 Bollinger 2.5, stop 2.0 ATR, L+C         0.483  -0.262          14   0.627               False             0
-R1 RSI 30/70, stop 1.5 ATR, L+C             0.486  -0.253          14   0.635               False             0
-R2 RSI 25/75, stop 2.0 ATR, L+C             0.664  -0.241          14   0.811               False             0
-R3 RSI 30/70, stop 1.5 ATR, solo largo      0.877  -0.170          11   1.040               False             2
+B1 Bollinger 2.0, stop 1.5 ATR, L+C         0.464  -0.307          15   0.575               False             0
+B2 Bollinger 2.0, stop 1.5 ATR, solo largo  0.826  -0.193          12   0.936               False             1
+B3 Bollinger 1.5, stop 1.5 ATR, L+C         0.366  -0.336          15   0.482               False             0
+B4 Bollinger 2.0, stop 2.5 ATR, L+C         0.483  -0.299          14   0.591               False             0
+B5 Bollinger 2.5, stop 2.0 ATR, L+C         0.501  -0.296          15   0.608               False             0
+R1 RSI 30/70, stop 1.5 ATR, L+C             0.470  -0.290          14   0.574               False             0
+R2 RSI 25/75, stop 2.0 ATR, L+C             0.652  -0.256          14   0.743               False             0
+R3 RSI 30/70, stop 1.5 ATR, solo largo      0.849  -0.191          11   0.958               False             1
 
 Ninguna variante de rango mejora a la cartera actual de forma consistente.
