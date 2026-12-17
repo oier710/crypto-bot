@@ -139,7 +139,7 @@ BE_COST = 0.002               # stop "a entrada" = entrada * (1 ± 0.2 %) para c
 # Backtest research_2026_11g (S4): +93.5 % vs +78.2 %, caída máx. −21.0 % vs −17.0 %, peor mes −12.8 % vs −7.3 %.
 # OJO: S4 NO pasó el criterio habitual (más caída y pierde en el último tercio: +15.7 % vs +21.5 %); se despliega por
 # decisión expresa de Oier (prioridad: ganar más y cobrar el resto). Poner TRAIL_ATR = 0 lo desactiva.
-TRAIL_ATR = 3.0
+TRAIL_ATR = 2.0                # 2026-12-17: 3 -> 2 TEMPORAL a petición de Oier (rebote contra los cortos); revisar el 16-ene-2027
 TRAIL_AFTER_PT = 1            # nº de parciales hechas a partir del cual persigue (0 = desactivado si TRAIL_ATR es 0)
 PARTIAL_OUT = 0.95            # la posición está "recortada" si queda < 95 % del tamaño completo
 # USDC en espera con interés (2026-11-24, Oier: "que los dólares que esperan a entrar al mercado generen interés"):

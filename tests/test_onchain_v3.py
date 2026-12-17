@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd  # noqa: E402
 
 from bot import onchain as oc  # noqa: E402
+_PROD_TRAIL = oc.TRAIL_ATR
+oc.TRAIL_ATR = 3.0  # las pruebas del mecanismo están calculadas con 3 ATR (producción: ver bloque 32)
 import logging  # noqa: E402
 
 for h in list(logging.getLogger().handlers):  # no escribir en logs/onchain.log real
@@ -695,7 +697,7 @@ FakeChain.dolo_available = True; P["ETH"] = 2500.0
 
 print("\n== 32. Stop que persigue (3 ATR desde la parcial 1): solo se aprieta, cobra beneficio y no actúa antes de la parcial")
 oc.SHORT_VENUE = dict(REAL_VENUE)
-check(oc.TRAIL_ATR == 3.0 and oc.TRAIL_AFTER_PT == 1, "parámetros: 3 ATR desde la parcial 1")
+check(_PROD_TRAIL == 2.0 and oc.TRAIL_AFTER_PT == 1, "parámetros de producción: 2 ATR desde la parcial 1 (temporal desde 17-dic)")
 # a) largo sin parciales: el stop inicial no se mueve aunque el precio suba (sin llegar a la parcial)
 P.update(ETH=2500.0, BTC=80000.0, ARB=0.30)
 pos = oc.new_pos(1, 2500.0, 100.0, 0.018, 1)
