@@ -24792,3 +24792,21 @@ AssertionError: no conecta al RPC de Arbitrum
 2026-12-19 16:06:10,631 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-19 16:06:14,647 INFO USDC 187.39 (wallet 0.35 + Aave 0.00 + Dolomite 187.04) | ETH -44.25$ BTC -9.85$ ARB -8.00$ | deuda ETH 0.028413 BTC 0.000211 ARB 73.283425 | HF ∞ / Dolomite 2.61 | acumulado 2.62$ -> equity trading 125.30 USD (total 127.92)
 2026-12-19 16:06:21,516 INFO Chequeo de stops completado.
+2026-12-19 16:21:29,983 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-19 16:21:30,066 ERROR EJECUCIÓN FALLIDA: HTTPError: 503 Server Error: Service Unavailable for url: https://api.exchange.coinbase.com/products/BTC-USD/ticker
+Traceback (most recent call last):
+  File "/home/runner/work/crypto-bot/crypto-bot/scripts/run_onchain.py", line 75, in <module>
+    main()
+  File "/home/runner/work/crypto-bot/crypto-bot/scripts/run_onchain.py", line 51, in main
+    onchain.run_cycle(dry_run=False, signals=onchain.load_state().get("last_signal_day") != today)
+  File "/home/runner/work/crypto-bot/crypto-bot/bot/onchain.py", line 1177, in run_cycle
+    prices = {s: spot(s) for s in SYMBOLS}
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/crypto-bot/crypto-bot/bot/onchain.py", line 1177, in <dictcomp>
+    prices = {s: spot(s) for s in SYMBOLS}
+                 ^^^^^^^
+  File "/home/runner/work/crypto-bot/crypto-bot/bot/onchain.py", line 222, in spot
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: https://api.exchange.coinbase.com/products/BTC-USD/ticker
