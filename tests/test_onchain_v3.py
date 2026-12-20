@@ -186,6 +186,7 @@ oc.SYMBOLS = ("BTC", "ETH")       # los bloques 1-16 son de la v3 con dos moneda
 oc.WEIGHTS = {}                   # partes iguales (como antes); los pesos reales se prueban en el bloque 21
 REAL_VENUE = dict(oc.SHORT_VENUE)
 oc.SHORT_VENUE = {"BTC": "aave", "ETH": "aave", "ARB": "dolomite"}   # bloques 1-24: camino Aave (respaldo) + ARB en Dolomite
+_REAL_SPOT = oc.spot   # la función real, para probar el respaldo de precios (bloque 35)
 oc.spot = lambda s: P[s]
 oc.PX_RETRY_SECONDS = 0
 oc.coinbase_daily = fake_daily
@@ -992,6 +993,40 @@ oc.SHORT_VENUE = {"BTC": "aave", "ETH": "aave", "ARB": "dolomite"}
 P["ETH"] = 2500.0
 
 eq, _ = oc.portfolio(FakeChain(), P)
+print("\n== 35. Precio: si Coinbase falla se usa Kraken y luego Bitstamp; si fallan todos, error")
+import requests as _rq
+_real_get = _rq.get
+class _R:
+    def __init__(self, code, js):
+        self.status_code, self._js = code, js
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise _rq.HTTPError(f"{self.status_code}")
+    def json(self):
+        return self._js
+def _fake_get(down):
+    def g(url, params=None, timeout=None, headers=None):
+        if "coinbase" in url:
+            return _R(503, {}) if "coinbase" in down else _R(200, {"price": "100.0"})
+        if "kraken" in url:
+            return _R(503, {}) if "kraken" in down else _R(200, {"error": [], "result": {"XXBTZUSD": {"c": ["101.5", "1"]}}})
+        if "bitstamp" in url:
+            return _R(503, {}) if "bitstamp" in down else _R(200, {"last": "102.25"})
+        raise AssertionError(url)
+    return g
+_spot_fn = _REAL_SPOT
+try:
+    _rq.get = _fake_get(set());                 check(_spot_fn("BTC") == 100.0, "Coinbase funciona: precio de Coinbase")
+    _rq.get = _fake_get({"coinbase"});          check(_spot_fn("BTC") == 101.5, "Coinbase caído: precio de Kraken")
+    _rq.get = _fake_get({"coinbase", "kraken"}); check(_spot_fn("ETH") == 102.25, "Coinbase y Kraken caídos: Bitstamp")
+    _rq.get = _fake_get({"coinbase", "kraken", "bitstamp"})
+    try:
+        _spot_fn("ARB"); check(False, "los tres caídos: debe fallar")
+    except RuntimeError:
+        check(True, "los tres caídos: falla (como antes) y la ejecución se reintenta")
+finally:
+    _rq.get = _real_get
+
 print(f"\nEquity final simulada: {eq:.2f} $")
 print(f"\n{'TODO OK' if not fails else f'{len(fails)} FALLOS'}")
 sys.exit(1 if fails else 0)

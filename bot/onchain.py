@@ -216,11 +216,47 @@ def coinbase_daily(symbol: str, days: int = 220) -> pd.DataFrame:
     return d1
 
 
-def spot(symbol: str) -> float:
+# 2026-12-19 16:20-17:20 UTC Coinbase devolvió 503 durante una hora: 5 ejecuciones seguidas fallaron y los stops no se
+# vigilaron. Ahora, si Coinbase falla, se usa Kraken y después Bitstamp (el contraste con Uniswap sigue igual).
+SPOT_PAIRS = {"kraken": {"BTC": "XBTUSD", "ETH": "ETHUSD", "ARB": "ARBUSD"},
+              "bitstamp": {"BTC": "btcusd", "ETH": "ethusd", "ARB": "arbusd"}}
+
+
+def _spot_coinbase(symbol: str) -> float:
     r = requests.get(f"https://api.exchange.coinbase.com/products/{symbol}-USD/ticker", timeout=15,
                      headers={"User-Agent": "crypto-bot/0.2"})
     r.raise_for_status()
     return float(r.json()["price"])
+
+
+def _spot_kraken(symbol: str) -> float:
+    r = requests.get("https://api.kraken.com/0/public/Ticker", params={"pair": SPOT_PAIRS["kraken"][symbol]}, timeout=15)
+    r.raise_for_status()
+    j = r.json()
+    if j.get("error"):
+        raise RuntimeError(f"Kraken: {j['error']}")
+    return float(next(iter(j["result"].values()))["c"][0])
+
+
+def _spot_bitstamp(symbol: str) -> float:
+    r = requests.get(f"https://www.bitstamp.net/api/v2/ticker/{SPOT_PAIRS['bitstamp'][symbol]}/", timeout=15)
+    r.raise_for_status()
+    return float(r.json()["last"])
+
+
+def spot(symbol: str) -> float:
+    errors = []
+    for name, fn in (("Coinbase", _spot_coinbase), ("Kraken", _spot_kraken), ("Bitstamp", _spot_bitstamp)):
+        try:
+            px = fn(symbol)
+            if not px > 0:
+                raise ValueError(f"precio no válido {px}")
+            if errors:
+                log.warning("PRECIO %s de %s (fallaron: %s)", symbol, name, "; ".join(errors))
+            return px
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{name}: {str(e)[:80]}")
+    raise RuntimeError(f"sin precio de {symbol}: " + "; ".join(errors))
 
 
 def dolomite_shorts_in_state(st: dict) -> list:
