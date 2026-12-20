@@ -1,0 +1,3 @@
+BTC | Coinbase 47141.1200 | Kraken 47131.4000 | Bitstamp 47129.3700
+ETH | Coinbase 1566.1000 | Kraken 1566.0500 | Bitstamp 1566.0000
+ARB | Coinbase 0.1167 | Kraken 0.1167 | Bitstamp 0.1165
