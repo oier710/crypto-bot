@@ -25869,3 +25869,15 @@ requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: ht
 2026-12-22 21:36:13,621 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2026-12-22 21:36:15,826 INFO USDC 179.31 (wallet 0.15 + Aave 0.00 + Dolomite 179.16) | ETH -43.61$ BTC -9.95$ ARB +0.00$ | deuda ETH 0.028422 BTC 0.000211 ARB 0.000000 | HF ∞ / Dolomite 2.89 | acumulado 2.61$ -> equity trading 125.76 USD (total 128.37)
 2026-12-22 21:36:19,664 INFO Chequeo de stops completado.
+2026-12-22 21:51:13,390 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-22 21:51:15,503 INFO USDC 179.31 (wallet 0.15 + Aave 0.00 + Dolomite 179.16) | ETH -43.93$ BTC -10.03$ ARB +0.00$ | deuda ETH 0.028422 BTC 0.000211 ARB 0.000000 | HF ∞ / Dolomite 2.89 | acumulado 2.63$ -> equity trading 125.35 USD (total 127.99)
+2026-12-22 21:51:15,505 WARNING STOP corto BTC: 48043.24 >= 47821.16
+2026-12-22 21:51:16,748 INFO DOLOMITE withdraw 10.24 USDC (cuenta 1)
+2026-12-22 21:51:18,284 INFO tx ok d8a4c376934d81cc06258e44b85353e8346c5a5d1a4bad25776d5008caac8788 gas=641902
+2026-12-22 21:51:19,661 INFO SWAP exactOut 0xaf88d0 -> 0x2f2a25 | out=21216 in~10187463
+2026-12-22 21:51:21,252 INFO tx ok 7108926ccd230ec29235033dbe83cfaff4a77521093d466dd068510713d0576e gas=138834
+2026-12-22 21:51:21,253 INFO DOLOMITE repay 21216 0x2f2a25
+2026-12-22 21:51:23,280 INFO tx ok 033c48b0b2642414b3a9623d652adbe6827ec199a8e085b771ad5a6f3704fb06 gas=645524
+2026-12-22 21:51:25,868 INFO CORTO BTC cerrado: 10.19$
+2026-12-22 21:51:25,869 WARNING RESULTADO BTC corto (stop): bruto +1.33$ costes 0.09$ -> neto +1.24$ | operación completa +8.34$ | realizado acumulado +15.50$
+2026-12-22 21:51:30,628 INFO Chequeo de stops completado.
