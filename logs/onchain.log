@@ -25881,3 +25881,6 @@ requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: ht
 2026-12-22 21:51:25,868 INFO CORTO BTC cerrado: 10.19$
 2026-12-22 21:51:25,869 WARNING RESULTADO BTC corto (stop): bruto +1.33$ costes 0.09$ -> neto +1.24$ | operación completa +8.34$ | realizado acumulado +15.50$
 2026-12-22 21:51:30,628 INFO Chequeo de stops completado.
+2026-12-22 22:06:37,324 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2026-12-22 22:06:38,972 INFO USDC 169.12 (wallet 0.20 + Aave 0.00 + Dolomite 168.91) | ETH -44.22$ BTC +0.11$ ARB +0.00$ | deuda ETH 0.028422 BTC 0.000000 ARB 0.000000 | HF ∞ / Dolomite 3.32 | acumulado 2.65$ -> equity trading 125.01 USD (total 127.66)
+2026-12-22 22:06:41,718 INFO Chequeo de stops completado.
