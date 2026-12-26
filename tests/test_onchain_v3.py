@@ -698,7 +698,7 @@ FakeChain.dolo_available = True; P["ETH"] = 2500.0
 
 print("\n== 32. Stop que persigue (3 ATR desde la parcial 1): solo se aprieta, cobra beneficio y no actúa antes de la parcial")
 oc.SHORT_VENUE = dict(REAL_VENUE)
-check(_PROD_TRAIL == 2.0 and oc.TRAIL_AFTER_PT == 1, "parámetros de producción: 2 ATR desde la parcial 1 (temporal desde 17-dic)")
+check(_PROD_TRAIL == 3.0 and oc.TRAIL_AFTER_PT == 1, "parámetros de producción: 3 ATR desde la parcial 1")
 # a) largo sin parciales: el stop inicial no se mueve aunque el precio suba (sin llegar a la parcial)
 P.update(ETH=2500.0, BTC=80000.0, ARB=0.30)
 pos = oc.new_pos(1, 2500.0, 100.0, 0.018, 1)
