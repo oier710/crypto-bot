@@ -1,0 +1,52 @@
+# Oro automático en Uniswap: viabilidad
+
+## 1. PAXG por red (Dexscreener)
+solana     raydium        PAXG/USDC     liquidez  2,503,955,357 $ · volumen 24 h            1 $ · 5007.91 $ · PAXpQGbDdyBYbq1chTzMQ1aD7pRvZzAZqNhKPrBZab5
+ethereum   uniswap        PAXG/WETH     liquidez  1,148,866,318 $ · volumen 24 h            0 $ · 4171.55 $ · 0xb2e1981D1Ad83Bc156294a1043ABFC1840113bA1
+solana     raydium        PAXG/USDC     liquidez    415,145,191 $ · volumen 24 h      147,993 $ · 4153.40 $ · 8C9eVFUMvLQNFx3m9S9Fn5fHSMFjsyX17mawN7AWXegs
+robinhood  uniswap        PAXG/WETH     liquidez    305,041,163 $ · volumen 24 h            0 $ · 1227.34 $ · 0x992bB3134883650c1e741592C86B8A53f84B320c
+robinhood  uniswap        PAXG/WETH     liquidez    242,278,597 $ · volumen 24 h            0 $ · 1055.65 $ · 0x11b19C4556F6a9A3452f14bceFe74801b6aa861e
+solana     raydium        PAXG/USDC     liquidez     45,845,675 $ · volumen 24 h      147,993 $ · 4603.067 $ · Hoc3bzBUm6saNWLogNR6EfcPj9bLgk4x2nKN3LGhrWMv
+solana     raydium        PAXG/USDC     liquidez     45,249,912 $ · volumen 24 h      107,795 $ · 4537.26 $ · CvuLMpiNq6VdaT7k7P7arU65sW5cu8q1z6hPT4wCzL22
+ethereum   uniswap        PAXG/WETH     liquidez      9,474,119 $ · volumen 24 h      140,132 $ · 3623.53 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   uniswap        PAXG/XAUt     liquidez      2,117,170 $ · volumen 24 h            2 $ · 3613.29 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   uniswap        PAXG/USDC     liquidez      1,923,624 $ · volumen 24 h       89,171 $ · 3616.78 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+base       pancakeswap    PAXG/USDC     liquidez        917,989 $ · volumen 24 h       15,447 $ · 3614.69 $ · 0xe904AEA5E1b110c9174728fA2efFc8aeD19E98Ef
+base       aero           PAXG/USDC     liquidez        873,935 $ · volumen 24 h       29,119 $ · 3615.44 $ · 0xe904AEA5E1b110c9174728fA2efFc8aeD19E98Ef
+ethereum   uniswap        PAXG/WBTC     liquidez        644,296 $ · volumen 24 h        5,536 $ · 3654.065 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   uniswap        PAXG/USDC     liquidez        365,760 $ · volumen 24 h           53 $ · 3616.34 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   metric         PAXG/USDC     liquidez        358,648 $ · volumen 24 h      317,893 $ · 3616.18 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   uniswap        PAXG/WETH     liquidez        313,098 $ · volumen 24 h       16,389 $ · 3626.85 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   curve          PAXG/XAUt     liquidez        245,659 $ · volumen 24 h        3,295 $ · 3632.056 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+ethereum   uniswap        PAXG/cbBTC    liquidez        212,801 $ · volumen 24 h        1,227 $ · 3635.72 $ · 0x45804880De22913dAFE09f4980848ECE6EcbAf78
+
+## 2. Puente (Across, cotización actual)
+USDC Arbitrum -> Ethereum 15 $: comisión 0.015195 $ (0.10%) · llega en ~7 s · mínimo 0.500116 $
+USDC Arbitrum -> Ethereum 30 $: comisión 0.016695 $ (0.06%) · llega en ~7 s · mínimo 0.500116 $
+USDC Arbitrum -> Ethereum 60 $: comisión 0.019695 $ (0.03%) · llega en ~7 s · mínimo 0.500116 $
+USDC Ethereum -> Arbitrum 15 $: comisión 0.007201 $ (0.05%) · llega en ~1 s · mínimo 0.500116 $
+USDC Ethereum -> Arbitrum 30 $: comisión 0.008701 $ (0.03%) · llega en ~1 s · mínimo 0.500116 $
+USDC Ethereum -> Arbitrum 60 $: comisión 0.011701 $ (0.02%) · llega en ~1 s · mínimo 0.500116 $
+ETH Arbitrum -> Ethereum 0.002 ETH: comisión 0.000010 ETH (0.51%) · llega en ~6 s · mínimo 0.000312848043448336 ETH
+ETH Arbitrum -> Ethereum 0.005 ETH: comisión 0.000012 ETH (0.23%) · llega en ~6 s · mínimo 0.000312848043448336 ETH
+
+## 3. Gas de Ethereum, 60 días (200 bloques): un swap (~200k de gas), con ETH a 1,599 $
+mediana: 0.10 gwei = 0.05 $ · percentil 90: 0.60 gwei = 0.21 $ · percentil 99: 20.95 gwei = 6.72 $ · máximo: 142.14 gwei = 45.47 $
+
+## 4. Reglas automáticas: versión simple (desde 2018-07-01, 125 $)
+solo BTC/ETH                       +27.4% al año · caída -30% · Sharpe 0.98 · verdes 58%
++ 25 % oro, banda 2.5 puntos               +29.8% al año · caída -28% · Sharpe 1.03 · verdes 59% · 6.6 ajustes al año
++ 25 % oro, banda 5 puntos                 +30.2% al año · caída -27% · Sharpe 1.05 · verdes 59% · 1.8 ajustes al año
++ 25 % oro, banda 10 puntos                +31.0% al año · caída -28% · Sharpe 1.06 · verdes 59% · 0.6 ajustes al año
++ 25 % oro, banda 5 puntos, 1 $ por ajuste +29.8% al año · caída -28% · Sharpe 1.03 · verdes 59% · 1.8 ajustes al año
++ 25 % oro, banda 5 puntos, 3 $ por ajuste +28.3% al año · caída -29% · Sharpe 1.00 · verdes 59% · 1.8 ajustes al año
++ 25 % oro, comprar y no tocar             +29.2% al año · caída -28% · Sharpe 1.02 · verdes 60% · 0.1 ajustes al año
+
+## 4. Reglas automáticas: bot de hoy (desde 2018-07-01, 125 $)
+solo BTC/ETH                       +16.2% al año · caída -27% · Sharpe 0.74 · verdes 58%
++ 25 % oro, banda 2.5 puntos               +18.3% al año · caída -27% · Sharpe 0.80 · verdes 60% · 4.2 ajustes al año
++ 25 % oro, banda 5 puntos                 +19.0% al año · caída -26% · Sharpe 0.83 · verdes 60% · 0.9 ajustes al año
++ 25 % oro, banda 10 puntos                +18.7% al año · caída -26% · Sharpe 0.82 · verdes 60% · 0.4 ajustes al año
++ 25 % oro, banda 5 puntos, 1 $ por ajuste +18.6% al año · caída -27% · Sharpe 0.81 · verdes 60% · 0.9 ajustes al año
++ 25 % oro, banda 5 puntos, 3 $ por ajuste +17.5% al año · caída -28% · Sharpe 0.77 · verdes 60% · 0.9 ajustes al año
++ 25 % oro, comprar y no tocar             +18.7% al año · caída -26% · Sharpe 0.82 · verdes 61% · 0.1 ajustes al año
