@@ -1,0 +1,101 @@
+# Frenos del bot — BTC/ETH 1h reales, 2018-07-01 -> 2026-12-27
+Comprobación: sin frenos = curva original, diferencia 1.6e-14
+
+## COMPLETO (2018-07-01 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  paradas día/máx
+L7 hoy, vuelve a 7 d      +331.3%  +18.8%  -38.4%   0.69  41/101  -19.5%        42/1
+L1 hoy, vuelve a 1 d      +228.8%  +15.0%  -44.3%   0.56  43/101  -19.1%        67/1
+L30 hoy, vuelve a 30 d    +497.7%  +23.4%  -32.6%   0.88  42/101  -19.2%        24/1
+N sin frenos              +543.1%  +24.5%  -39.4%   0.78  41/101  -15.6%         0/0
+D8 día -8 %               +292.8%  +17.5%  -47.0%   0.63  42/101  -17.7%         9/4
+M solo max -25 %          +357.1%  +19.6%  -44.0%   0.68  42/101  -17.7%         0/7
+M40 solo max -40 %        +492.0%  +23.3%  -41.1%   0.75  41/101  -17.5%         0/1
+G gradual                  +96.2%   +8.3%  -30.6%   0.44  45/101  -11.8%         0/0
+
+## 1ª MITAD (2018-07-01 -> 2022-09-28)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  paradas día/máx
+L7 hoy, vuelve a 7 d      +132.8%  +22.0%  -38.4%   0.72  20/50   -19.5%        36/1
+L1 hoy, vuelve a 1 d       +55.7%  +11.0%  -44.3%   0.46  22/50   -19.1%        60/1
+L30 hoy, vuelve a 30 d    +156.4%  +24.8%  -29.2%   0.87  21/50   -19.2%        20/1
+N sin frenos              +181.0%  +27.5%  -39.4%   0.77  21/50   -15.0%         0/0
+D8 día -8 %                +83.8%  +15.4%  -47.0%   0.55  22/50   -17.7%         9/3
+M solo max -25 %          +113.9%  +19.6%  -44.0%   0.63  22/50   -17.7%         0/6
+M40 solo max -40 %        +158.7%  +25.1%  -41.1%   0.73  21/50   -17.5%         0/1
+G gradual                  +46.7%   +9.4%  -30.6%   0.46  21/50   -11.0%         0/0
+
+## 2ª MITAD (2022-09-28 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  paradas día/máx
+L7 hoy, vuelve a 7 d       +85.3%  +15.6%  -26.4%   0.68  21/51   -18.0%         6/0
+L1 hoy, vuelve a 1 d      +111.1%  +19.2%  -26.8%   0.78  21/51   -15.6%         7/0
+L30 hoy, vuelve a 30 d    +133.1%  +22.1%  -19.0%   0.91  21/51   -15.6%         4/0
+N sin frenos              +128.8%  +21.5%  -24.8%   0.85  20/51   -15.6%         0/0
+D8 día -8 %               +109.1%  +19.0%  -31.3%   0.78  20/51   -15.6%         0/1
+M solo max -25 %          +109.1%  +19.0%  -31.3%   0.78  20/51   -15.6%         0/1
+M40 solo max -40 %        +128.8%  +21.5%  -24.8%   0.85  20/51   -15.6%         0/0
+G gradual                  +22.4%   +4.9%  -19.4%   0.33  25/51   -11.8%         0/0
+
+## DESDE MAR-2024 (2024-03-27 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  paradas día/máx
+L7 hoy, vuelve a 7 d       +48.6%  +15.5%  -26.4%   0.69  12/33   -18.0%         4/0
+L1 hoy, vuelve a 1 d       +75.6%  +22.7%  -19.1%   0.90  12/33   -15.6%         4/0
+L30 hoy, vuelve a 30 d     +74.7%  +22.5%  -19.0%   0.93  12/33   -15.6%         3/0
+N sin frenos               +85.3%  +25.1%  -17.6%   0.97  11/33   -15.6%         0/0
+D8 día -8 %                +85.3%  +25.1%  -17.6%   0.97  11/33   -15.6%         0/0
+M solo max -25 %           +85.3%  +25.1%  -17.6%   0.97  11/33   -15.6%         0/0
+M40 solo max -40 %         +85.3%  +25.1%  -17.6%   0.97  11/33   -15.6%         0/0
+G gradual                  +11.2%   +3.9%  -18.5%   0.31  15/33   -11.8%         0/0
+
+## Cuándo habrían saltado los frenos de hoy (L7) y qué hizo el sistema sin frenos los 7 días siguientes
+2018-09-21 19h  día     desde máx -17.3%  día -5.5%  -> 7 días después +5.8%
+2018-12-24 14h  máximo  desde máx -26.2%  día -4.6%  -> 7 días después +2.4%
+2019-01-02 21h  día     desde máx -8.6%  día -5.1%  -> 7 días después +2.1%
+2019-02-08 16h  día     desde máx -6.1%  día -5.7%  -> 7 días después -0.4%
+2019-05-16 20h  día     desde máx -7.2%  día -6.8%  -> 7 días después -6.0%
+2019-06-30 13h  día     desde máx -6.6%  día -6.6%  -> 7 días después +0.9%
+2019-07-10 20h  día     desde máx -5.8%  día -5.3%  -> 7 días después -13.4%
+2019-10-25 15h  día     desde máx -8.4%  día -6.0%  -> 7 días después -9.9%
+2020-02-15 16h  día     desde máx -5.3%  día -5.3%  -> 7 días después -3.6%
+2020-02-26 16h  día     desde máx -13.0%  día -6.4%  -> 7 días después -2.3%
+2020-03-08 16h  día     desde máx -9.2%  día -5.8%  -> 7 días después -0.7%
+2020-03-15 21h  día     desde máx -8.5%  día -8.5%  -> 7 días después +6.8%
+2020-03-23 16h  día     desde máx -6.5%  día -5.3%  -> 7 días después +0.0%
+2020-03-30 20h  día     desde máx -5.6%  día -5.6%  -> 7 días después -13.0%
+2020-04-06 09h  día     desde máx -5.1%  día -5.1%  -> 7 días después +2.4%
+2020-06-11 16h  día     desde máx -7.3%  día -5.8%  -> 7 días después +1.1%
+2020-09-05 12h  día     desde máx -13.7%  día -7.5%  -> 7 días después +5.0%
+2020-11-26 08h  día     desde máx -9.1%  día -6.6%  -> 7 días después +10.2%
+2020-12-21 12h  día     desde máx -7.4%  día -5.1%  -> 7 días después +9.0%
+2021-01-05 03h  día     desde máx -8.2%  día -5.1%  -> 7 días después +4.3%
+2021-01-15 15h  día     desde máx -6.8%  día -6.6%  -> 7 días después -2.2%
+2021-01-25 23h  día     desde máx -5.8%  día -5.2%  -> 7 días después +3.1%
+2021-02-23 08h  día     desde máx -10.6%  día -5.1%  -> 7 días después -0.6%
+2021-05-12 23h  día     desde máx -8.7%  día -6.5%  -> 7 días después -14.1%
+2021-05-21 14h  día     desde máx -7.2%  día -7.1%  -> 7 días después +0.1%
+2021-05-28 20h  día     desde máx -5.1%  día -5.0%  -> 7 días después +5.2%
+2021-07-21 15h  día     desde máx -6.5%  día -5.5%  -> 7 días después -7.6%
+2021-09-07 17h  día     desde máx -5.4%  día -5.2%  -> 7 días después -2.7%
+2021-09-20 11h  día     desde máx -11.2%  día -5.4%  -> 7 días después +1.1%
+2021-09-27 23h  día     desde máx -5.1%  día -5.1%  -> 7 días después +4.9%
+2021-11-26 08h  día     desde máx -6.7%  día -6.3%  -> 7 días después +6.8%
+2022-02-04 16h  día     desde máx -16.7%  día -6.4%  -> 7 días después -3.3%
+2022-02-15 23h  día     desde máx -7.5%  día -5.7%  -> 7 días después +8.2%
+2022-02-28 15h  día     desde máx -5.7%  día -5.6%  -> 7 días después -4.2%
+2022-03-09 08h  día     desde máx -8.3%  día -5.0%  -> 7 días después +3.0%
+2022-07-16 16h  día     desde máx -12.9%  día -7.1%  -> 7 días después -2.3%
+2022-08-26 23h  día     desde máx -6.8%  día -5.7%  -> 7 días después +0.9%
+2022-10-25 17h  día     desde máx -9.9%  día -5.5%  -> 7 días después -4.9%
+2022-11-08 18h  día     desde máx -10.2%  día -7.2%  -> 7 días después +3.3%
+2024-04-02 15h  día     desde máx -8.1%  día -5.2%  -> 7 días después +5.3%
+2025-05-10 22h  día     desde máx -5.5%  día -5.5%  -> 7 días después +0.3%
+2026-03-04 15h  día     desde máx -8.1%  día -5.3%  -> 7 días después +3.7%
+2026-03-16 22h  día     desde máx -10.3%  día -5.1%  -> 7 días después +5.7%
+Total 43; media a 7 días +0.24%; positivas 60%
+
+## VEREDICTO (frente a L7)
+L1 hoy, vuelve a 1 d     retorno 1/3 · Sharpe 1/3 · caída -5.9 puntos -> no pasa
+L30 hoy, vuelve a 30 d   retorno 3/3 · Sharpe 3/3 · caída +5.9 puntos -> PASA
+N sin frenos             retorno 3/3 · Sharpe 3/3 · caída -1.0 puntos -> PASA
+D8 día -8 %              retorno 1/3 · Sharpe 1/3 · caída -8.6 puntos -> no pasa
+M solo max -25 %         retorno 2/3 · Sharpe 1/3 · caída -5.5 puntos -> no pasa
+M40 solo max -40 %       retorno 3/3 · Sharpe 3/3 · caída -2.6 puntos -> no pasa
+G gradual                retorno 0/3 · Sharpe 0/3 · caída +7.9 puntos -> no pasa
