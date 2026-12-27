@@ -1,0 +1,15 @@
+Ethereum bloque 26722913 · Arbitrum bloque 537196622
+Cartera en Ethereum: ETH 0.004724 · USDC 0.00 · PAXG 0.000000
+OK   CCTP en Ethereum: dominio 0
+OK   CCTP en Arbitrum: dominio 3
+Comisiones CCTP Arbitrum -> Ethereum: [{'finalityThreshold': 1000, 'minimumFee': 1.4}, {'finalityThreshold': 2000, 'minimumFee': 0}]
+OK   enviar 30 USDC Arbitrum -> Ethereum: gas 119,774 · devuelve -
+Comisiones CCTP Ethereum -> Arbitrum: [{'finalityThreshold': 1000, 'minimumFee': 1}, {'finalityThreshold': 2000, 'minimumFee': 0}]
+OK   enviar 30 USDC Ethereum -> Arbitrum: gas 119,607 · devuelve -
+OK   comprar 30 $ de PAXG (cotizado 0.008290): gas 160,614 · devuelve 8290483461897977
+OK   vender ese PAXG (cotizado 29.9698 $): gas 161,067 · devuelve 29969772
+OK   recoger un envío real de CCTP (ya entregado): ('execution reverted: Nonce already used', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000
+OK   recoger un envío real de CCTP (ya entregado): ('execution reverted: Nonce already used', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000
+ETH para gas (LI.FI, across): envío 0.001700, llega al menos 0.001687 ETH en ~6 s
+OK   simulación del envío de ETH para gas
+Gas de Ethereum ahora: 0.048 gwei
