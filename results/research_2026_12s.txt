@@ -1,0 +1,30 @@
+# Oro con los parámetros de BTC y ETH — reales
+(*) no realizable hoy: haría falta pedir PAXG prestado
+
+## Oro solo, 100 % del capital, por encima de lo que da el USDC en espera
+                                                   desde 2005 |                   desde jul-2018 | operaciones al año, acierto
+compleja, solo largo          +0.2% al año, caída -51% S  0.09 |  +6.2% al año, caída -11% S  0.77 | 8.2, 54%
+sencilla, solo largo          +1.5% al año, caída -44% S  0.22 |  +6.4% al año, caída -15% S  0.63 | 5.1, 44%
+compleja, largo+corto (*)     -2.3% al año, caída -61% S -0.16 |  +3.4% al año, caída -22% S  0.41 | 13.6, 49%
+sencilla, largo+corto (*)     -2.2% al año, caída -65% S -0.09 |  +3.5% al año, caída -28% S  0.36 | 9.2, 38%
+mantener                      +5.9% al año, caída -53% S  0.49 |  +9.0% al año, caída -36% S  0.68 | -
+
+## BTC/ETH con la gestión sencilla, + oro al 25 %
+                              al año  caída Sharpe verdes | al año en cada mitad
+sin oro                       +27.5% -29.7%   0.98    58% | +38.6% / +17.2%
+compleja, solo largo          +27.2% -29.0%   0.97    60% | +37.1% / +18.1%
+sencilla, solo largo          +28.2% -27.2%   0.99    59% | +37.9% / +19.1%
+compleja, largo+corto (*)     +25.2% -29.0%   0.91    58% | +35.4% / +15.8%
+sencilla, largo+corto (*)     +26.4% -27.3%   0.94    57% | +36.3% / +17.2%
+mantener                      +30.3% -27.3%   1.05    59% | +39.3% / +22.0%
+-> la que más gana: mantener · CUMPLE el criterio
+
+## BTC/ETH con la gestión compleja (bot de hoy), + oro al 25 %
+                              al año  caída Sharpe verdes | al año en cada mitad
+sin oro                       +16.2% -27.4%   0.74    58% | +18.2% / +14.2%
+compleja, solo largo          +16.0% -26.4%   0.73    59% | +16.9% / +15.1%
+sencilla, solo largo          +16.9% -25.9%   0.76    59% | +17.6% / +16.1%
+compleja, largo+corto (*)     +14.2% -26.4%   0.66    57% | +15.5% / +12.9%
+sencilla, largo+corto (*)     +15.3% -25.9%   0.70    57% | +16.3% / +14.2%
+mantener                      +19.1% -26.2%   0.83    60% | +19.0% / +19.2%
+-> la que más gana: mantener · CUMPLE el criterio
