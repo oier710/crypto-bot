@@ -1,0 +1,85 @@
+# Darse la vuelta e impulso — BTC/ETH 1h reales, 2018-07-01 -> 2026-12-27
+Comprobación con producción: diferencia máxima 0.000000 $ (debe ser 0)
+
+## COMPLETO (2018-07-01 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                  +542.6%  +24.5%  -39.4%   0.78  41/101  -15.6%  341  178.47 |   0    0%    +0.00
+G1 gira en el stop         -68.9%  -12.8%  -76.9%  -0.22  53/101  -36.7%  319   66.14 | 124   45%  -118.22
+G2 gira, media posición    -17.0%   -2.2%  -62.0%   0.08  49/101  -22.3%  328   74.13 | 128   46%   -77.27
+G3 gira, stop inicial       -4.1%   -0.5%  -65.9%   0.17  50/101  -33.5%  331   68.54 |  79   39%   -68.32
+G4 gira si cruza EMA20     +52.3%   +5.1%  -58.8%   0.31  46/101  -23.2%  322  103.18 |  96   48%  -154.80
+I1 impulso 1 ATR          +639.3%  +26.6%  -41.8%   0.81  39/101  -18.8%  357  231.45 | 107   60%  +153.52
+I2 impulso 1.5 ATR        +787.2%  +29.3%  -39.1%   0.87  49/101  -15.5%  342  230.32 |  63   71%  +213.98
+I3 impulso 1.5, gira      +271.3%  +16.7%  -43.5%   0.60  46/101  -28.5%  356  184.91 | 126   63%   +24.68
+
+## 1ª MITAD (2018-07-01 -> 2022-09-28)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                  +181.0%  +27.5%  -39.4%   0.77  21/50   -15.0%  181   64.41 |   0    0%    +0.00
+G1 gira en el stop         -14.3%   -3.6%  -54.1%   0.13  23/50   -36.7%  173   39.94 |  65   48%   -65.25
+G2 gira, media posición    +28.9%   +6.2%  -41.2%   0.35  22/50   -22.3%  177   41.62 |  67   48%   -35.08
+G3 gira, stop inicial      -11.4%   -2.8%  -61.8%   0.15  27/50   -33.5%  177   39.28 |  45   40%   -58.33
+G4 gira si cruza EMA20     +59.0%  +11.5%  -40.7%   0.47  20/50   -23.2%  168   54.66 |  45   49%   -83.73
+I1 impulso 1 ATR          +219.4%  +31.5%  -41.8%   0.83  18/50   -18.8%  178   75.21 |  43   60%  +114.06
+I2 impulso 1.5 ATR        +269.4%  +36.0%  -39.1%   0.90  22/50   -15.4%  171   75.89 |  17   82%   +66.08
+I3 impulso 1.5, gira      +289.6%  +37.7%  -35.7%   0.95  18/50   -28.5%  176   75.49 |  52   67%  +121.17
+
+## 2ª MITAD (2022-09-28 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                  +117.0%  +20.0%  -17.3%   0.88  22/51   -12.6%  160   50.95 |   0    0%    +0.00
+G1 gira en el stop         -51.9%  -15.8%  -68.7%  -0.63  27/51   -17.1%  146   31.65 |  59   44%   -62.77
+G2 gira, media posición    -25.7%   -6.8%  -52.3%  -0.28  29/51   -12.8%  145   30.13 |  60   45%   -35.07
+G3 gira, stop inicial       -2.1%   -0.5%  -56.1%   0.11  25/51   -14.3%  152   33.50 |  37   43%   -23.26
+G4 gira si cruza EMA20      -8.4%   -2.1%  -52.3%   0.04  27/51   -15.0%  155   37.25 |  51   49%   -44.27
+I1 impulso 1 ATR          +105.0%  +18.4%  -23.8%   0.78  20/51   -13.0%  178   60.10 |  62   60%   +20.77
+I2 impulso 1.5 ATR        +138.2%  +22.7%  -19.1%   0.94  23/51   -12.1%  169   56.22 |  45   67%   +50.56
+I3 impulso 1.5, gira       +11.1%   +2.5%  -37.9%   0.23  25/51   -16.2%  179   42.16 |  73   60%    -2.39
+
+## TERCIO 1 (2018-07-01 -> 2021-04-29)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                  +119.4%  +32.0%  -39.4%   0.86  13/33   -15.0%  125   32.86 |   0    0%    +0.00
+G1 gira en el stop         -36.7%  -14.9%  -54.1%  -0.16  17/33   -36.7%  124   27.54 |  49   39%   -86.87
+G2 gira, media posición     +4.6%   +1.6%  -41.2%   0.22  16/33   -22.3%  128   26.68 |  51   39%   -54.33
+G3 gira, stop inicial      -32.2%  -12.8%  -61.8%  -0.12  18/33   -33.5%  127   27.55 |  33   33%   -73.40
+G4 gira si cruza EMA20     +52.0%  +16.0%  -32.2%   0.57  14/33   -12.0%  118   34.05 |  31   45%   -72.70
+I1 impulso 1 ATR          +175.6%  +43.1%  -39.8%   1.03  11/33   -15.6%  123   36.73 |  31   61%   +61.62
+I2 impulso 1.5 ATR        +219.4%  +50.7%  -39.1%   1.15  13/33   -15.4%  116   35.04 |  14   86%   +80.07
+I3 impulso 1.5, gira      +166.3%  +41.4%  -35.7%   1.03  11/33   -28.5%  127   36.68 |  41   63%   +30.89
+
+## TERCIO 2 (2021-04-29 -> 2024-02-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                   +59.8%  +18.0%  -27.9%   0.67  16/34   -11.9%  106   33.14 |   0    0%    +0.00
+G1 gira en el stop         +85.8%  +24.5%  -28.5%   0.86  14/34   -18.4%   94   36.43 |  33   61%   +13.39
+G2 gira, media posición    +77.0%  +22.4%  -23.8%   0.90  13/34   -14.6%   94   30.39 |  33   61%    +6.14
+G3 gira, stop inicial      +14.0%   +4.8%  -34.4%   0.29  17/34   -14.6%   97   29.77 |  25   44%   -21.36
+G4 gira si cruza EMA20     +26.2%   +8.6%  -39.6%   0.41  15/34   -23.4%   94   29.64 |  28   54%   -24.77
+I1 impulso 1 ATR           +51.4%  +15.8%  -38.5%   0.60  15/34   -15.4%  112   35.00 |  33   61%   +26.66
+I2 impulso 1.5 ATR         +57.9%  +17.5%  -31.2%   0.66  15/34   -12.0%  113   33.77 |  19   53%   +13.50
+I3 impulso 1.5, gira       +59.0%  +17.8%  -29.2%   0.69  16/34   -13.3%  106   37.24 |  37   62%   +17.74
+
+## TERCIO 3 (2024-02-27 -> 2026-12-27)
+variante                  retorno    CAGR   caída Sharpe  meses-  peor m  ops costes$ | giros/impulsos: nº, acierto, $
+A actual                   +94.8%  +26.6%  -17.7%   1.02  11/34   -14.0%  110   34.84 |   0    0%    +0.00
+G1 gira en el stop         -47.6%  -20.4%  -66.8%  -0.78  20/34   -17.0%  105   20.52 |  44   43%   -38.99
+G2 gira, media posición    -33.7%  -13.5%  -53.3%  -0.65  18/34   -13.3%   99   18.23 |  42   40%   -24.04
+G3 gira, stop inicial      +19.0%   +6.3%  -51.6%   0.36  15/34   -14.4%  105   24.07 |  23   43%    -2.49
+G4 gira si cruza EMA20     -10.3%   -3.8%  -52.9%  -0.02  17/34   -15.8%  110   24.52 |  36   44%   -31.41
+I1 impulso 1 ATR           +82.2%  +23.6%  -24.1%   0.88  15/34   -14.7%  122   40.35 |  42   57%    -2.51
+I2 impulso 1.5 ATR        +126.8%  +33.6%  -16.4%   1.17  16/34   -14.5%  113   39.80 |  28   75%   +28.10
+I3 impulso 1.5, gira       -14.8%   -5.5%  -53.0%  -0.06  18/34   -23.9%  127   26.44 |  49   59%   -19.62
+
+## Sistema actual según el tipo de mes
+lateral      34 meses · media +0.41% · en rojo 50% · peor -14.9% · mejor +13.5% · acumulado +6%
+intermedio   34 meses · media +0.90% · en rojo 50% · peor -15.5% · mejor +18.8% · acumulado +20%
+tendencia    34 meses · media +5.17% · en rojo 29% · peor -12.0% · mejor +25.3% · acumulado +390%
+
+## Peor caída: -39.4%, del 2019-07-09 al 2020-04-08 (274 días)
+Operaciones cerradas 35, en pérdida 16; la peor -13.95 $ sobre 147.97 $ de máximo (-9.4% de la cartera)
+
+## VEREDICTO
+G1 gira en el stop       mitades 0/2 · tercios 1/3 · caída peor · meses rojo más -> no pasa
+G2 gira, media posición  mitades 0/2 · tercios 1/3 · caída peor · meses rojo más -> no pasa
+G3 gira, stop inicial    mitades 0/2 · tercios 0/3 · caída peor · meses rojo más -> no pasa
+G4 gira si cruza EMA20   mitades 0/2 · tercios 0/3 · caída peor · meses rojo más -> no pasa
+I1 impulso 1 ATR         mitades 1/2 · tercios 1/3 · caída peor · meses rojo ok -> no pasa
+I2 impulso 1.5 ATR       mitades 2/2 · tercios 2/3 · caída ok · meses rojo más -> no pasa
+I3 impulso 1.5, gira     mitades 1/2 · tercios 1/3 · caída peor · meses rojo más -> no pasa
