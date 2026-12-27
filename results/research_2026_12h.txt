@@ -1,0 +1,80 @@
+# Prueba en datos nunca usados — BTC/ETH Coinbase 1h reales, 2018-07-01 -> 2024-03-27
+BTC: 50279 horas, faltan 25; comprar y mantener +1000%
+ETH: 50296 horas, faltan 8; comprar y mantener +694%
+
+## COMPLETO (2018-07-01 -> 2024-03-27)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)      +244.9%  +24.1%  -39.4%   0.73  30/68   -15.0%  235     59%    92.65
+R3 cierre EMA20       +152.6%  +17.5%  -42.4%   0.62  32/68   -14.8%  199     55%    78.95
+R3 vecina EMA10        +79.0%  +10.7%  -44.6%   0.46  33/68   -26.7%  201     54%    63.61
+R3 vecina EMA30       +149.1%  +17.2%  -35.9%   0.62  31/68   -18.1%  205     58%    71.99
+R2 giro 0.5 ATR       +206.6%  +21.6%  -38.6%   0.67  32/68   -26.5%  230     55%    91.88
+persigue 2 ATR        +251.0%  +24.5%  -41.6%   0.73  31/68   -15.5%  260     58%    98.42
+persigue 4 ATR        +260.7%  +25.0%  -42.9%   0.75  29/68   -13.3%  224     59%    96.28
+
+## 1ª MITAD (2018-07-01 -> 2021-05-14)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)      +140.2%  +35.7%  -39.4%   0.92  13/34   -15.0%  127     60%    33.64
+R3 cierre EMA20       +194.0%  +45.6%  -38.7%   1.12  13/34   -12.8%  108     58%    32.16
+R3 vecina EMA10       +105.4%  +28.5%  -35.3%   0.84  14/34   -14.4%  113     58%    29.05
+R3 vecina EMA30       +122.6%  +32.2%  -35.9%   0.89  13/34   -18.1%  111     58%    29.92
+R2 giro 0.5 ATR       +180.4%  +43.2%  -38.6%   1.02  14/34   -12.1%  126     56%    34.16
+persigue 2 ATR        +126.2%  +32.9%  -41.6%   0.84  14/34   -14.8%  142     58%    35.80
+persigue 4 ATR        +138.1%  +35.3%  -42.9%   0.90  13/34   -13.3%  123     59%    34.27
+
+## 2ª MITAD (2021-05-14 -> 2024-03-27)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)       +64.3%  +18.9%  -27.5%   0.68  16/34   -12.1%  108     57%    31.72
+R3 cierre EMA20         +8.4%   +2.8%  -28.5%   0.21  16/34   -13.3%   91     51%    23.76
+R3 vecina EMA10         +9.2%   +3.1%  -28.1%   0.22  16/34   -18.0%   88     49%    23.10
+R3 vecina EMA30        +28.5%   +9.1%  -28.4%   0.42  15/34   -13.3%   94     57%    25.53
+R2 giro 0.5 ATR        +61.1%  +18.1%  -22.5%   0.67  15/34   -14.8%  104     53%    29.50
+persigue 2 ATR         +78.5%  +22.4%  -27.6%   0.76  15/34   -10.7%  118     58%    35.60
+persigue 4 ATR         +83.2%  +23.5%  -25.6%   0.81  16/34    -8.8%  101     57%    32.56
+
+## TERCIO 1 (2018-07-01 -> 2020-05-29)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)       -12.7%   -6.8%  -39.4%   0.05  11/22   -15.0%   87     56%    22.60
+R3 cierre EMA20         +4.0%   +2.1%  -38.7%   0.25  11/22   -12.8%   72     56%    20.55
+R3 vecina EMA10        -15.7%   -8.6%  -35.3%  -0.04  12/22   -14.4%   73     53%    18.89
+R3 vecina EMA30        -10.9%   -5.9%  -35.9%   0.05  11/22   -18.1%   74     55%    19.48
+R2 giro 0.5 ATR         -3.8%   -2.0%  -38.6%   0.17  11/22   -12.1%   85     54%    22.36
+persigue 2 ATR         -17.4%   -9.5%  -41.6%   0.01  11/22   -14.8%   93     55%    23.87
+persigue 4 ATR          -4.9%   -2.6%  -42.9%   0.15  11/22   -13.3%   83     57%    23.09
+
+## TERCIO 2 (2020-05-29 -> 2022-04-28)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)      +133.4%  +55.8%  -30.9%   1.18   9/23   -10.4%   79     58%    33.87
+R3 cierre EMA20        +80.7%  +36.2%  -38.1%   0.95  10/23   -11.9%   68     54%    27.75
+R3 vecina EMA10        +75.1%  +34.0%  -35.2%   0.92  10/23   -11.9%   72     57%    26.95
+R3 vecina EMA30        +88.7%  +39.4%  -35.1%   1.00  10/23   -11.5%   69     55%    28.29
+R2 giro 0.5 ATR       +115.0%  +49.2%  -28.5%   1.09   9/23   -12.3%   77     55%    31.18
+persigue 2 ATR        +158.5%  +64.3%  -31.6%   1.25  10/23   -10.2%   88     58%    37.16
+persigue 4 ATR        +127.4%  +53.7%  -29.2%   1.17   9/23    -8.6%   74     58%    30.23
+
+## TERCIO 3 (2022-04-28 -> 2024-03-27)
+variante              retorno    CAGR   caída Sharpe  meses-  peor m  ops acierto  costes$
+A actual (3 ATR)       +88.5%  +39.3%  -18.2%   1.40   9/23    -9.0%   69     62%    23.42
+R3 cierre EMA20        +37.7%  +18.2%  -26.6%   0.83  11/23   -11.8%   59     54%    18.31
+R3 vecina EMA10        +37.3%  +18.0%  -28.0%   0.81  10/23   -20.1%   56     52%    17.19
+R3 vecina EMA30        +58.5%  +27.2%  -20.6%   1.11   9/23   -10.7%   62     63%    19.76
+R2 giro 0.5 ATR        +80.5%  +36.2%  -18.3%   1.33   9/23   -16.0%   68     56%    21.99
+persigue 2 ATR         +96.4%  +42.3%  -16.3%   1.42   9/23   -10.8%   79     62%    26.57
+persigue 4 ATR         +84.9%  +37.9%  -18.2%   1.37   9/23    -9.0%   67     61%    23.19
+
+## Por años (curva del periodo completo)
+año     A actual (3 ATR)   R3 cierre EMA20   R3 vecina EMA10   R3 vecina EMA30   R2 giro 0.5 ATR    persigue 2 ATR    persigue 4 ATR
+2018              -11.2%            +10.2%             -9.8%            -11.6%             -7.7%             -6.5%             +1.5%
+2019              +25.7%            +11.9%            +18.9%            +15.7%            +31.0%            +18.1%            +24.1%
+2020              +24.3%            +34.0%            +21.0%            +33.9%            +23.5%            +24.6%            +14.1%
+2021              +85.6%            +51.1%            +41.0%            +48.0%            +89.9%            +86.9%           +101.1%
+2022               -7.1%            -16.3%            -26.4%            -12.3%            -21.3%             -5.2%             -8.0%
+2023              +14.1%             +5.6%             +9.4%            +12.8%            +16.9%            +17.2%            +10.9%
+2024              +27.8%            +15.3%            +22.3%            +25.1%            +18.8%            +24.1%            +23.6%
+
+## VEREDICTO
+P0 el sistema actual gana fuera de muestra: SÍ
+P1 R3: Sharpe mejor 1/3 · caída no peor 1/3 · vecinas 0/2 -> no pasa
+P2 R2 giro 0.5 ATR: mitades 1/2 · tercios 1/3 · caída ok -> no pasa
+P3 persigue 2 ATR: mitades 1/2 · tercios 2/3 · caída peor -> no pasa
+P3 persigue 4 ATR: mitades 1/2 · tercios 1/3 · caída peor -> no pasa
