@@ -1,0 +1,15 @@
+# ¿Oro apalancado? Deuda al 6 % anual
+
+## Oro solo desde 2005-01-03, con todo el dinero en oro
+1x:  +6.5% al año · caída -57% · Sharpe 0.41 · liquidaciones 0
+2x:  +5.2% al año · caída -84% · Sharpe 0.32 · liquidaciones 0
+3x:  +4.3% al año · caída -95% · Sharpe 0.35 · liquidaciones 0
+
+## Sobre BTC/ETH con la gestión sencilla (desde 2018-07-01)
+sin oro                                      +27.5% al año · caída -29.7% · Sharpe 0.98 · verdes 58%
+25 % sin deuda                               +30.4% al año · caída -27.3% · Sharpe 1.05 · verdes 59% · 15 reajustes, 0 liquidaciones
+25 % a 2x (exposición 50 %)                  +32.7% al año · caída -26.8% · Sharpe 1.08 · verdes 60% · 15 reajustes, 0 liquidaciones
+50 % sin deuda (exposición 50 %)             +34.0% al año · caída -26.7% · Sharpe 1.11 · verdes 60% · 15 reajustes, 0 liquidaciones
+25 % a 3x (exposición 75 %)                  +35.3% al año · caída -27.6% · Sharpe 1.10 · verdes 62% · 9 reajustes, 0 liquidaciones
+75 % sin deuda (exposición 75 %) (*)         +35.9% al año · caída -27.4% · Sharpe 1.12 · verdes 62% · 11 reajustes, 0 liquidaciones
+(*) no cabe: BTC y ETH pueden usar a la vez hasta el 50 % del dinero
