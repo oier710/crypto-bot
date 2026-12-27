@@ -6,336 +6,361 @@
 <title>Panel del crypto-bot</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: cabecera con la cifra clave → tiras de estado → gráfico de equity → posiciones → operaciones cerradas → salud.
-   Una columna en móvil, dos en escritorio. Estética de terminal de mesa de operaciones, sobria. */
+/* Orden de lectura: cuánto hay → cómo va → qué hay abierto → dónde está el dinero → resultados → seguridad → historial. */
 :root{
-  --bg:#f5f6f4; --panel:#ffffff; --fg:#14181a; --muted:#5d686c; --line:#dde1df;
-  --accent:#1f6f8b; --good:#1d7a4a; --bad:#b4372c; --warn:#a66a00; --grid:#e8ebe9;
-  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  color-scheme:light;
+  --bg:#f3f5f4; --panel:#fff; --fg:#14181a; --muted:#566266; --line:#dbe0de; --grid:#e8ebe9;
+  --accent:#1f6f8b; --good:#1a7346; --bad:#b4372c; --warn:#8f5b00;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1314; --panel:#161c1e; --fg:#e6ecea; --muted:#94a19f; --line:#26302f;
-  --accent:#58b4d1; --good:#4cc283; --bad:#ef7a6c; --warn:#e2b04a; --grid:#1f2827; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1314; --panel:#161c1e; --fg:#e6ecea; --muted:#94a19f; --line:#26302f;
-  --accent:#58b4d1; --good:#4cc283; --bad:#ef7a6c; --warn:#e2b04a; --grid:#1f2827; color-scheme:dark}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1314; --panel:#161c1e; --fg:#e6ecea; --muted:#9aa7a5; --line:#29343a; --grid:#1f2827;
+  --accent:#58b4d1; --good:#4cc283; --bad:#ef7a6c; --warn:#e2b04a; color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--font);
-  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--font);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1080px;margin:0 auto;display:grid;gap:16px}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;padding-top:8px}
-h1{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.big{font:500 40px/1.05 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:14px;margin-top:4px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
-.dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .muted{color:var(--muted)}
+header{display:grid;gap:2px;padding:4px 0 2px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:15px;font-weight:500;color:var(--muted);margin:0}
+.big{font-size:46px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.lead{font-size:16px;margin:4px 0 0;max-width:62ch}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tile{background:var(--panel);padding:12px 14px;min-width:0}
-.tile .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.tile .v{font:500 20px/1.3 var(--mono);font-variant-numeric:tabular-nums;margin-top:2px}
-.tile .n{font-size:12px;color:var(--muted)}
-.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
-section h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-section h2 span{font-weight:400;letter-spacing:0;text-transform:none}
-.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
-.chart{position:relative;height:220px}
-.chart svg{width:100%;height:100%;display:block}
-.chart text{fill:var(--muted);font:11px var(--mono)}
-.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:12px var(--mono);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.ranges{display:flex;gap:4px}
-.ranges button{font:12px var(--font);background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 8px;cursor:pointer}
-.ranges button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.ranges button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pos{display:grid;gap:10px}
-.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.coin{font-weight:600;font-size:16px}
-.side{font-size:11px;font-weight:600;letter-spacing:.06em;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
-.side.s{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
-.side.l{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
-.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;font-size:12px}
-.kv div span{display:block;color:var(--muted);font-size:11px}
-.kv div b{font:500 13px var(--mono);font-variant-numeric:tabular-nums}
-.bar{height:6px;border-radius:3px;background:var(--grid);position:relative;overflow:hidden}
-.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent);border-radius:3px}
-.empty{color:var(--muted);font-size:14px}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
-td.r,th.r{text-align:right}
-.health{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:13px}
-@media (max-width:420px){.health{grid-template-columns:minmax(0,1fr)}}
-.health div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px dashed var(--grid);padding-bottom:4px}
-.health b{white-space:nowrap}
-.health span{color:var(--muted)}
-footer{color:var(--muted);font-size:12px;text-align:center}
-.err{border-color:var(--bad);color:var(--bad)}
-@media (max-width:760px){.hdr-r{align-items:flex-start!important;flex-direction:row!important;flex-wrap:wrap} .grid2{grid-template-columns:minmax(0,1fr)} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .big{font-size:34px}}
-@media (max-width:380px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:600;line-height:1.3}
+.tile .n{font-size:13px;color:var(--muted);line-height:1.35}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+h2{font-size:17px;font-weight:600;margin:0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
+.sh .muted{font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools button,.more{font:500 13px var(--font);min-height:34px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 11px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{position:relative;height:240px;touch-action:pan-y}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.chart text{fill:var(--muted);font:12px var(--font)}
+.key{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:16px;height:0;border-top:2px solid var(--accent);vertical-align:4px;margin-right:6px}
+.key i.h{border-top-color:var(--muted)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;line-height:1.4;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pos{display:grid;gap:18px}
+.pos>div+div{border-top:1px solid var(--grid);padding-top:16px}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ptop b{font-size:17px;font-weight:600} .ptop .amt{font-size:19px;font-weight:600;white-space:nowrap}
+.track{position:relative;height:34px;margin:10px 7px 0}
+.track .rail{position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:var(--grid)}
+.track .fill{position:absolute;top:15px;height:4px}
+.track .tick{position:absolute;top:9px;width:2px;height:16px;margin-left:-1px;background:var(--muted)}
+.track .now{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--panel)}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.ends div:last-child{text-align:right} .ends b{display:block;color:var(--fg);font-weight:500;font-size:14px}
+.ends .nowlab b{font-weight:600}
+.pnote{font-size:14px;margin:8px 0 0;color:var(--muted)}
+.rows{display:grid;gap:0;margin:0}
+.rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--grid)}
+.rows>div:last-child{border-bottom:0;padding-bottom:0} .rows>div:first-child{padding-top:0}
+.rows dt{color:var(--muted);min-width:0} .rows dt small{display:block;font-size:13px}
+.rows dd{margin:0;font-weight:500;text-align:right;white-space:nowrap}
+.bars{display:grid;gap:9px}
+.bars .b{display:grid;grid-template-columns:3.6em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:14px}
+.bars .t{position:relative;height:16px} .bars .t::before{content:"";position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--line);left:var(--z)}
+.bars .t i{position:absolute;top:0;bottom:0} .bars .n{text-align:right;font-weight:500;white-space:nowrap}
+.sub{font-size:14px;font-weight:600;margin:18px 0 10px}
+.meter{margin-bottom:14px} .meter .l{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.meter .m{height:8px;border-radius:4px;background:var(--grid);overflow:hidden} .meter .m i{display:block;height:100%;min-width:2px;background:var(--accent)}
+.ops{display:grid}
+.ops details{border-bottom:1px solid var(--grid)} .ops details:last-child{border-bottom:0}
+.ops summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+.ops summary::-webkit-details-marker{display:none}
+.ops summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;margin-top:-4px}
+.ops details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.ops .a b{font-weight:600} .ops .a small{display:block;font-size:13px;color:var(--muted)} .ops .r{font-weight:600;white-space:nowrap}
+.ops table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 12px}
+.ops th{font-weight:500;color:var(--muted);text-align:left;padding:4px 8px 4px 0} .ops td{padding:4px 8px 4px 0;vertical-align:top}
+.ops .e{text-align:right;padding-right:0;white-space:nowrap} .ops td.e+td.e,.ops th.e+th.e{padding-left:10px}
+.more{margin-top:10px;width:100%;min-height:42px}
+.log{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.log li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px} .log time{color:var(--muted);font-size:14px} .log b{font-weight:600} .log p{margin:1px 0 0;color:var(--muted);font-size:14px}
+.next{border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:12px}
+footer{color:var(--muted);font-size:13px;text-align:center} .err{color:var(--bad)}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)} .cols .stack{display:contents} .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .big{font-size:42px} .chart{height:220px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>Crypto-bot · equity</h1>
-      <div class="big" id="eq">—</div>
-      <div class="sub" id="eqsub">Cargando datos del bot…</div>
-    </div>
-    <div class="hdr-r" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-      <span class="pill" id="status"><i class="dot warn"></i>conectando</span>
-      <span class="pill" id="updated">—</span>
-    </div>
+    <div class="hrow"><h1>Dinero total del bot</h1><span class="state" id="status"><i class="dot warn"></i>conectando</span></div>
+    <div class="big" id="eq">—</div>
+    <p class="lead" id="lead">Cargando los datos del bot…</p>
   </header>
 
-  <div class="tiles" id="tiles">
-    <div class="tile"><div class="k">Sobre 115,75 $</div><div class="v" id="t-pnl">—</div><div class="n" id="t-pnlp">desde 26-sep</div></div>
-    <div class="tile"><div class="k">Cobrado</div><div class="v" id="t-real">—</div><div class="n" id="t-realn">operaciones cerradas</div></div>
-    <div class="tile"><div class="k">Sin cobrar</div><div class="v" id="t-unr">—</div><div class="n">posiciones abiertas</div></div>
-    <div class="tile"><div class="k">Desde el máximo</div><div class="v" id="t-dd">—</div><div class="n" id="t-ddn">—</div></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Ganancia total</div><div class="v" id="t-pnl">—</div><div class="n" id="t-pnln">—</div></div>
+    <div class="tile"><div class="k">Ya cobrado</div><div class="v" id="t-real">—</div><div class="n" id="t-realn">—</div></div>
+    <div class="tile"><div class="k">En juego ahora</div><div class="v" id="t-unr">—</div><div class="n" id="t-unrn">—</div></div>
+    <div class="tile"><div class="k">BTC y ETH sin bot</div><div class="v" id="t-hold">—</div><div class="n" id="t-holdn">—</div></div>
   </div>
 
   <section>
-    <h2>Equity <span class="ranges" role="group" aria-label="Periodo">
-      <button type="button" id="r-7" data-d="7" aria-pressed="false">7 d</button>
-      <button type="button" id="r-30" data-d="30" aria-pressed="true">30 d</button>
-      <button type="button" id="r-all" data-d="0" aria-pressed="false">Todo</button></span></h2>
-    <div class="chart" id="chart" role="img" aria-label="Evolución del equity del bot"></div>
+    <div class="sh"><h2>Evolución</h2>
+      <div class="tools"><span class="tools" role="group" aria-label="Periodo" id="ranges">
+        <button type="button" data-d="7" aria-pressed="false">7 días</button><button type="button" data-d="30" aria-pressed="true">30 días</button><button type="button" data-d="0" aria-pressed="false">Todo</button></span>
+        <button type="button" id="cmp" aria-pressed="false">Comparar</button></div></div>
+    <div class="chart" id="chart" role="img" aria-label="Evolución del dinero total del bot"></div>
+    <div class="key" id="key"></div>
   </section>
 
-  <div class="grid2">
-    <section>
-      <h2>Posiciones abiertas <span id="posn"></span></h2>
-      <div class="pos" id="pos"><div class="empty">—</div></div>
-    </section>
-    <div style="display:grid;gap:16px;align-content:start;min-width:0">
-      <section>
-        <h2>Acumulación BTC / ETH</h2>
-        <div class="health" id="acc"><div><span>—</span></div></div>
-      </section>
-      <section>
-        <h2>Salud</h2>
-        <div class="health" id="health"><div><span>—</span></div></div>
-      </section>
+  <div class="cols">
+    <div class="stack">
+      <section class="o1"><div class="sh"><h2>Operaciones abiertas</h2><span class="muted" id="posn"></span></div><div class="pos" id="pos"></div></section>
+      <section class="o3"><div class="sh"><h2>Operaciones cerradas</h2><span class="muted" id="opsn"></span></div><div class="ops" id="ops"></div><button type="button" class="more" id="more" hidden></button></section>
+    </div>
+    <div class="stack">
+      <section class="o2"><div class="sh"><h2>Dónde está el dinero</h2></div><dl class="rows" id="money"></dl></section>
+      <section class="o4"><div class="sh"><h2>Resultado por mes</h2><span class="muted">todo incluido</span></div><div class="bars" id="months"></div>
+        <h3 class="sub" id="coinsh">Cobrado por moneda</h3><div class="bars" id="coins"></div></section>
+      <section class="o5"><div class="sh"><h2>Seguridad</h2></div><div id="brakes"></div><dl class="rows" id="health"></dl></section>
+      <section class="o6" id="logbox" hidden><div class="sh"><h2>Cambios del bot</h2></div><div id="next"></div><ul class="log" id="log"></ul><button type="button" class="more" id="morelog" hidden>Ver todos los cambios</button></section>
     </div>
   </div>
 
-  <section>
-    <h2>Operaciones cerradas <span id="closedn"></span></h2>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Fecha</th><th>Moneda</th><th>Evento</th><th class="r">Entrada</th><th class="r">Salida</th><th class="r">Neto</th><th class="r">Acumulado</th></tr></thead>
-      <tbody id="closed"></tbody>
-    </table></div>
-  </section>
-
-  <footer id="foot">Datos públicos del repositorio oier710/crypto-bot · se actualiza solo cada 5 min · solo lectura</footer>
+  <footer id="foot"></footer>
 </div>
 
 <script>
 (() => {
-  const RAW = 'https://raw.githubusercontent.com/oier710/crypto-bot/main/logs/';
-  const START = 115.75;
-  const EQ_COLS = ["time","equity_usd","usdc","eth_usd","btc_usd","eth_qty","btc_qty","eth_price","btc_price","gas_eth",
+  const RAW = 'https://raw.githubusercontent.com/oier710/crypto-bot/main/';
+  const START = 115.75, DAY = 864e5, MAX_DAY = .05, MAX_DD = .25;
+  const COLS = ["time","equity_usd","usdc","eth_usd","btc_usd","eth_qty","btc_qty","eth_price","btc_price","gas_eth",
     "ausdc","debt_eth_usd","debt_btc_usd","hf","arb_usd","arb_qty","arb_price","debt_arb_usd","accum_usd","equity_total","dusdc","hf_dolo"];
   const $ = (id) => document.getElementById(id);
-  const usd = (v, d = 2) => (v == null || isNaN(v)) ? '—' : v.toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' $';
-  const sgn = (v, d = 2) => (v == null || isNaN(v)) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' $';
-  const pct = (v, d = 1) => (v == null || isNaN(v)) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
-  const px = (v) => v == null || isNaN(v) ? '—' : v.toLocaleString('es-ES', {maximumFractionDigits: v < 1 ? 4 : v < 100 ? 2 : 0});
-  const cls = (v) => v > 0.005 ? 'good' : v < -0.005 ? 'bad' : '';
-  const miami = (d) => d.toLocaleString('es-ES', {timeZone: 'America/New_York', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
-  const set = (id, text, c) => { const el = $(id); if (!el) return; el.textContent = text; if (c !== undefined) el.className = el.className.replace(/\b(good|bad|warn)\b/g, '').trim() + (c ? ' ' + c : ''); };
+  const f = (v, d) => Math.abs(v).toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always'});
+  const NB = '\u00a0';
+  const ok = (v) => v != null && isFinite(v);
+  const sign = (v, d) => +Math.abs(v).toFixed(d) === 0 ? '' : v > 0 ? '+' : '−';
+  const usd = (v, d = 2) => ok(v) ? (v < 0 ? '−' : '') + f(v, d) + NB + '$' : '—';
+  const sgn = (v, d = 2) => ok(v) ? sign(v, d) + f(v, d) + NB + '$' : '—';
+  const pct = (v, d = 1) => ok(v) ? sign(v * 100, d) + f(v * 100, d) + NB + '%' : '—';
+  const px = (v) => ok(v) ? f(v, v < 1 ? 4 : v < 100 ? 2 : 0) + NB + '$' : '—';
+  const cls = (v) => v > .005 ? 'good' : v < -.005 ? 'bad' : '';
+  const num = (v) => parseFloat(v) || 0;
+  const dm = (t) => new Date(t).toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}).replace('.', '').replace('sept', 'sep');
+  const el = (tag, c, ...kids) => { const e = document.createElement(tag); if (c) e.className = c; e.append(...kids.filter((k) => k != null)); return e; };
+  const put = (id, text, c) => { const e = $(id); e.textContent = text; if (c !== undefined) e.className = e.className.split(' ')[0] + (c ? ' ' + c : ''); };
+  const row = (box, k, v, c, note) => box.append(el('div', '', el('dt', '', k, note ? el('small', '', note) : null), el('dd', c || '', v)));
 
-  let EQ = [], range = 30;
+  let EQ = [], range = 30, compare = false, allOps = false, allLog = false, simple = false;
 
-  function parseCSV(txt, cols) {
-    const lines = txt.trim().split(/\r?\n/);
-    const head = cols || lines[0].split(',');
-    return lines.slice(1).map((l) => { const p = l.split(','); const o = {}; head.forEach((h, i) => o[h] = p[i]); return o; });
+  const csv = (txt, cols) => { const [h, ...ls] = txt.trim().split(/\r?\n/); const head = cols || h.split(','); return ls.map((l) => { const p = l.split(','), o = {}; head.forEach((k, i) => o[k] = p[i]); return o; }); };
+  async function get(url, json) {
+    const r = await fetch(url + '?t=' + Math.floor(Date.now() / 6e4), {cache: 'no-store'});
+    if (!r.ok) throw new Error(url.split('/').pop() + ' (' + r.status + ')');
+    return json ? r.json() : r.text();
   }
-  async function get(name, kind) {
-    const r = await fetch(RAW + name + '?t=' + Math.floor(Date.now() / 60000), {cache: 'no-store'});
-    if (!r.ok) throw new Error(name + ': ' + r.status);
-    return kind === 'json' ? r.json() : r.text();
-  }
 
+  // ---------------------------------------------------------------- gráfico
+  function thin(rows, n) {                       // conserva el mínimo y el máximo de cada tramo: no se pierde ningún pico
+    if (rows.length <= n * 2) return rows;
+    const out = [rows[0]], k = rows.length / n;
+    for (let i = 0; i < n; i++) {
+      const s = rows.slice(Math.floor(i * k), Math.floor((i + 1) * k)); if (!s.length) continue;
+      let a = s[0], b = s[0]; for (const r of s) { if (r.v < a.v) a = r; if (r.v > b.v) b = r; }
+      out.push(...(a.t < b.t ? [a, b] : a === b ? [a] : [b, a]));
+    }
+    out.push(rows[rows.length - 1]); return out;
+  }
   function drawChart() {
-    const box = $('chart');
-    const W = Math.max(280, box.clientWidth), H = box.clientHeight || 220;
-    const now = EQ.length ? EQ[EQ.length - 1].t : Date.now();
-    let rows = range ? EQ.filter((r) => r.t >= now - range * 864e5) : EQ;
+    const box = $('chart'), W = Math.max(280, box.clientWidth), H = box.clientHeight || 220;
+    let rows = range ? EQ.filter((r) => r.t >= EQ[EQ.length - 1].t - range * DAY) : EQ;
     if (rows.length < 2) rows = EQ;
-    if (rows.length < 2) { box.textContent = 'Sin datos todavía.'; return; }
-    const ys = rows.map((r) => r.v).concat(range ? [] : [START]);
-    let lo = Math.min(...ys), hi = Math.max(...ys);
-    const padv = Math.max(0.5, (hi - lo) * 0.12); lo -= padv; hi += padv;
-    const t0 = rows[0].t, t1 = rows[rows.length - 1].t;
-    const ml = 48, mr = 10, mt = 10, mb = 22;
-    const x = (t) => ml + (t - t0) / (t1 - t0 || 1) * (W - ml - mr);
-    const y = (v) => mt + (hi - v) / (hi - lo) * (H - mt - mb);
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
-    const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
-    const step = (hi - lo) > 12 ? 5 : (hi - lo) > 5 ? 2 : (hi - lo) > 2 ? 1 : 0.5;
+    if (rows.length < 2) { box.textContent = 'Todavía no hay datos.'; return; }
+    const pts = thin(rows, 260), ys = pts.flatMap((r) => compare ? [r.v, r.h] : [r.v]).concat(range ? [] : [START]);
+    let lo = Math.min(...ys), hi = Math.max(...ys); const pad = Math.max(.6, (hi - lo) * .1); lo -= pad; hi += pad;
+    const t0 = rows[0].t, t1 = rows[rows.length - 1].t, ml = 44, mr = 8, mt = 8, mb = 24;
+    const x = (t) => ml + (t - t0) / (t1 - t0) * (W - ml - mr), y = (v) => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const add = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+    const step = [.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find((s) => (hi - lo) / s <= 5) || 1000;
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
-      add('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--grid)', 'stroke-width': 1});
-      add('text', {x: ml - 6, y: y(v) + 4, 'text-anchor': 'end'}, v.toFixed(step < 1 ? 1 : 0));
+      add('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--grid)'});
+      add('text', {x: ml - 7, y: y(v) + 4, 'text-anchor': 'end'}, f(v, step < 1 ? 1 : 0) + ' $');
     }
-    if (START > lo && START < hi) {
-      add('line', {x1: ml, x2: W - mr, y1: y(START), y2: y(START), stroke: 'var(--muted)', 'stroke-dasharray': '4 4', 'stroke-width': 1});
-      add('text', {x: W - mr, y: y(START) - 4, 'text-anchor': 'end'}, 'inicio 115,75');
-    }
-    const days = (t1 - t0) / 864e5, nt = W < 500 ? 3 : 5;
-    for (let i = 0; i <= nt; i++) {
-      const t = t0 + (t1 - t0) * i / nt;
-      add('text', {x: x(t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nt ? 'end' : 'middle'},
-        new Date(t).toLocaleDateString('es-ES', {day: 'numeric', month: 'short', ...(days < 3 ? {hour: '2-digit'} : {})}));
-    }
-    const d = rows.map((r, i) => (i ? 'L' : 'M') + x(r.t).toFixed(1) + ' ' + y(r.v).toFixed(1)).join(' ');
-    add('path', {d: d + ` L${x(t1)} ${H - mb} L${x(t0)} ${H - mb} Z`, fill: 'var(--accent)', 'fill-opacity': 0.1, stroke: 'none'});
-    add('path', {d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.8, 'stroke-linejoin': 'round'});
-    const last = rows[rows.length - 1];
-    add('circle', {cx: x(last.t), cy: y(last.v), r: 3.5, fill: 'var(--accent)'});
-    const cross = add('line', {y1: mt, y2: H - mb, stroke: 'var(--muted)', 'stroke-width': 1, opacity: 0});
-    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+    const n = W < 500 ? 3 : 5;
+    for (let i = 0; i <= n; i++) add('text', {x: x(t0 + (t1 - t0) * i / n), y: H - 5, 'text-anchor': i ? i === n ? 'end' : 'middle' : 'start'}, dm(t0 + (t1 - t0) * i / n));
+    if (START > lo && START < hi) add('line', {x1: ml, x2: W - mr, y1: y(START), y2: y(START), stroke: 'var(--muted)', 'stroke-dasharray': '3 4'});
+    const line = (k) => pts.map((r, i) => (i ? 'L' : 'M') + x(r.t).toFixed(1) + ' ' + y(r[k]).toFixed(1)).join('');
+    if (compare) add('path', {d: line('h'), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-linejoin': 'round'});
+    add('path', {d: line('v'), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round'});
+    const L = rows[rows.length - 1]; add('circle', {cx: x(L.t), cy: y(L.v), r: 4, fill: 'var(--accent)', stroke: 'var(--panel)', 'stroke-width': 2});
+    const cross = add('line', {y1: mt, y2: H - mb, stroke: 'var(--muted)', opacity: 0}), tip = el('div', 'tip'); tip.hidden = true;
     box.replaceChildren(svg, tip);
     const move = (ev) => {
-      const r = box.getBoundingClientRect(); const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-      const t = t0 + (cx * W / r.width - ml) / (W - ml - mr) * (t1 - t0);
-      let best = rows[0]; for (const p of rows) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
-      cross.setAttribute('x1', x(best.t)); cross.setAttribute('x2', x(best.t)); cross.setAttribute('opacity', .6);
-      tip.hidden = false; tip.textContent = `${miami(new Date(best.t))} · ${usd(best.v)}`;
-      const left = Math.min(Math.max(0, x(best.t) * r.width / W - tip.offsetWidth / 2), r.width - tip.offsetWidth);
-      tip.style.left = left + 'px'; tip.style.top = '0px';
+      const b = box.getBoundingClientRect(), t = t0 + (ev.clientX - b.left - ml) / (W - ml - mr) * (t1 - t0);
+      let q = rows[0]; for (const p of rows) if (Math.abs(p.t - t) < Math.abs(q.t - t)) q = p;
+      cross.setAttribute('x1', x(q.t)); cross.setAttribute('x2', x(q.t)); cross.setAttribute('opacity', .6);
+      tip.hidden = false;
+      tip.replaceChildren(el('div', 'muted', new Date(q.t).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})), el('div', '', 'Bot ' + usd(q.v)), compare ? el('div', '', 'BTC y ETH ' + usd(q.h)) : null);
+      tip.style.left = Math.min(Math.max(0, x(q.t) - tip.offsetWidth / 2), b.width - tip.offsetWidth) + 'px';
     };
-    box.onmousemove = move; box.ontouchmove = move;
-    box.onmouseleave = () => { tip.hidden = true; cross.setAttribute('opacity', 0); };
+    const off = () => { tip.hidden = true; cross.setAttribute('opacity', 0); };
+    box.onpointermove = move; box.onpointerdown = move; box.onpointerleave = off;
+    $('key').replaceChildren(el('span', '', el('i'), 'Bot'), ...(compare ? [el('span', '', el('i', 'h'), 'Los mismos 115,75 $ en BTC y ETH, sin tocar')] : []), START > lo && START < hi ? el('span', '', 'Línea de puntos: dinero inicial') : '');
   }
 
+  function bars(box, items) {
+    const m = Math.max(...items.map((i) => i.v), 0), n = Math.min(...items.map((i) => i.v), 0), span = m - n || 1, z = -n / span * 100;
+    box.replaceChildren(...items.map((i) => {
+      const t = el('span', 't'), b = el('i'); t.style.setProperty('--z', z + '%');
+      b.style.cssText = `width:max(2px,${Math.abs(i.v) / span * 100}%);background:var(--${i.v < 0 ? 'bad' : 'good'});border-radius:${i.v < 0 ? '4px 0 0 4px' : '0 4px 4px 0'};` + (i.v < 0 ? `right:${100 - z}%` : `left:${z}%`);
+      t.append(b); return el('div', 'b', el('span', '', i.k), t, el('span', 'n', sgn(i.v)));
+    }));
+  }
+
+  const why = (e) => e.startsWith('parcial') ? 'Cobró un tercio' : e === 'stop' ? 'Tocó el stop' : /señal [+-]?0/.test(e) ? 'Se acabó la tendencia' : e.startsWith('señal') ? 'Cambió la tendencia'
+    : e.startsWith('límite') ? 'Saltó el freno' : e.startsWith('factor') ? 'Cierre por seguridad' : e;
+  const dir = (s) => s === 'corto' || s < 0 ? 'a la baja' : 'al alza';
+
   function render(eqTxt, st, pnlTxt, trTxt) {
-    EQ = parseCSV(eqTxt, EQ_COLS).map((r) => ({t: Date.parse(r.time), v: parseFloat(r.equity_total || r.equity_usd), r}))
-      .filter((p) => !isNaN(p.t) && !isNaN(p.v));
-    const lastRow = EQ[EQ.length - 1], L = lastRow.r;
-    const eq = lastRow.v, peak = Math.max(...EQ.map((p) => p.v));
-    const pnl = parseCSV(pnlTxt);
-    const realized = pnl.length ? parseFloat(pnl[pnl.length - 1].total_usd) : 0;
-    // costes operativos: recargas de gas pagadas con USDC (filas GAS de onchain_trades.csv)
-    const gasRows = trTxt ? parseCSV(trTxt).filter((r) => r.side === 'GAS') : [];
-    const gasUsd = gasRows.reduce((a, r) => a + (parseFloat(r.usd) || 0), 0);
-    const prices = {ETH: parseFloat(L.eth_price), BTC: parseFloat(L.btc_price), ARB: parseFloat(L.arb_price)};
+    const raw = csv(eqTxt, COLS).filter((r) => r.time && ok(parseFloat(r.equity_usd)));
+    const e0 = num(raw[0].eth_price), b0 = num(raw[0].btc_price);
+    EQ = raw.map((r) => ({t: Date.parse(r.time), v: parseFloat(r.equity_total || r.equity_usd), h: START * (num(r.eth_price) / e0 + num(r.btc_price) / b0) / 2, r}));
+    const last = EQ[EQ.length - 1], L = last.r, total = last.v, trade = num(L.equity_usd);
+    const pnl = csv(pnlTxt), tr = trTxt ? csv(trTxt) : [];
+    const cobrado = pnl.length ? num(pnl[pnl.length - 1].total_usd) : 0;
+    const gasRows = tr.filter((r) => r.side === 'GAS'), gas = gasRows.reduce((a, r) => a + num(r.usd), 0);
+    const price = {ETH: num(L.eth_price), BTC: num(L.btc_price), ARB: num(L.arb_price)};
+    const age = (Date.now() - last.t) / 6e4, coins = Object.keys(st.pos || {});
 
-    set('eq', usd(eq));
-    set('t-pnl', sgn(eq - START), cls(eq - START)); set('t-pnlp', pct(eq / START - 1) + ' desde el 26-sep');
-    set('t-real', sgn(realized), cls(realized)); set('t-realn', `${pnl.length} cierres · costes operativos −${gasUsd.toFixed(2)} $`);
-    set('t-dd', pct(eq / peak - 1), eq / peak - 1 < -0.10 ? 'bad' : eq / peak - 1 < -0.03 ? 'warn' : '');
-    set('t-ddn', 'máximo ' + usd(peak));
-
-    // posiciones
-    const posEl = $('pos'); posEl.replaceChildren();
-    let unr = 0; const coins = Object.keys(st.pos || {});
+    // operaciones abiertas
+    const box = $('pos'); box.replaceChildren(); let open = 0;
     for (const c of coins) {
-      const p = st.pos[c], s = p.side, price = prices[c], stop = (st.stops || {})[c];
-      const u = s * (price - p.entry) * p.qty_now; unr += u;
-      const lock = stop != null ? s * (stop - p.entry) * p.qty_now : null;
-      const next = p.pt_done === 0 ? p.ref + s * 1.5 * p.atr : p.pt_done === 1 ? p.ref + s * 3 * p.atr : null;
-      const frac = p.full_qty ? p.qty_now / p.full_qty : 1;
-      const card = document.createElement('div'); card.className = 'card';
-      const top = document.createElement('div'); top.className = 'top';
-      const name = document.createElement('div'); name.className = 'coin'; name.textContent = c;
-      const tag = document.createElement('span'); tag.className = 'side ' + (s < 0 ? 's' : 'l'); tag.textContent = s < 0 ? 'CORTO' : 'LARGO';
-      name.appendChild(tag);
-      const val = document.createElement('div'); val.className = 'num ' + cls(u); val.textContent = sgn(u);
-      top.append(name, val);
-      const kv = document.createElement('div'); kv.className = 'kv';
-      const cell = (k, v, c2) => { const d = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = k; const b = document.createElement('b'); b.textContent = v; if (c2) b.className = c2; d.append(sp, b); kv.appendChild(d); };
-      cell('Entrada', px(p.entry)); cell('Precio', px(price)); cell('Tamaño', frac > 0.99 ? 'completo' : frac > 0.6 ? '2/3' : '1/3');
-      cell(p.pt_done >= 1 ? 'Stop (persigue)' : 'Stop', px(stop)); cell('Si salta', lock == null ? '—' : sgn(lock), lock == null ? '' : cls(lock));
-      cell('Próx. parcial', next == null ? 'hechos' : px(next));
-      card.append(top, kv);
-      if (next != null && stop != null) {   // progreso desde el stop hasta el próximo parcial
-        const f = Math.min(1, Math.max(0, (price - stop) / (next - stop)));
-        const bar = document.createElement('div'); bar.className = 'bar'; bar.title = 'del stop al próximo parcial';
-        const i = document.createElement('i'); i.style.width = (f * 100).toFixed(0) + '%'; bar.appendChild(i); card.appendChild(bar);
+      const p = st.pos[c], s = p.side, now = price[c], stop = (st.stops || {})[c], q = p.qty_now;
+      const u = s * (now - p.entry) * q; open += u;
+      const next = simple ? null : p.pt_done === 0 ? p.ref + s * 1.5 * p.atr : p.pt_done === 1 ? p.ref + s * 3 * p.atr : null;
+      const card = el('div', '', el('div', 'ptop', el('span', '', el('b', '', c), ' ' + dir(s)), el('span', 'amt ' + cls(u), sgn(u))));
+      if (stop != null) {
+        const vals = [p.entry, now].map((v) => s * (v - stop)), end = Math.max(next != null ? s * (next - stop) : 0, ...vals) * (next != null ? 1 : 1.08) || 1;
+        const at = (v) => Math.min(100, Math.max(0, s * (v - stop) / end * 100)), a = at(p.entry), b = at(now), T = el('div', 'track', el('div', 'rail'));
+        const mk = (k, css) => { const e = el('div', k); e.style.cssText = css; T.append(e); };
+        const col = u < 0 ? 'var(--bad)' : 'var(--good)';
+        mk('fill', `left:${Math.min(a, b)}%;width:${Math.abs(a - b)}%;background:${col}`); mk('tick', `left:${a}%`); mk('now', `left:${b}%;background:${col}`);
+        T.setAttribute('role', 'img'); T.setAttribute('aria-label', `Entrada ${px(p.entry)}, precio ${px(now)}, stop ${px(stop)}`);
+        const marks = [['Stop', stop], ['Entró a', p.entry], ['Ahora', now]]; if (next != null) marks.push(['Próximo cobro', next]);
+        marks.sort((m, n) => s * (m[1] - n[1]));      // mismo orden que en la barra
+        card.append(T, el('div', 'ends', ...marks.map(([k, v]) => el('div', k === 'Ahora' ? 'nowlab' : '', k, el('b', '', px(v))))));
+        const far = Math.abs(stop / now - 1), lose = s * (stop - p.entry) * q, frac = q / (p.full_qty || q);
+        card.append(el('p', 'pnote', `Gana si ${c} ${s < 0 ? 'baja' : 'sube'}. El stop está a un ${f(far * 100, 1)}\u00a0%; si lo toca, esta operación ${lose < 0 ? 'pierde' : 'se queda con'} ${usd(Math.abs(lose))}.` + (frac < .95 ? ` Ya cobró una parte: queda el ${f(frac * 100, 0)}\u00a0%.` : '')));
       }
-      posEl.appendChild(card);
+      box.append(card);
     }
-    if (!coins.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Sin posiciones abiertas: el bot está fuera del mercado.'; posEl.appendChild(e); }
-    set('posn', coins.length ? `${coins.length} abiertas · Dolomite` : '');
-    set('t-unr', sgn(unr), cls(unr));
+    if (!coins.length) box.append(el('div', 'muted', 'Ninguna. El bot espera a que haya una tendencia clara.'));
+    put('posn', coins.length ? coins.map((c) => c + ' ' + usd(st.pos[c].qty_now * price[c], 0)).join(' · ') : '');
 
-    // frase resumen
-    const day = EQ.filter((p) => p.t >= lastRow.t - 864e5)[0];
-    const dch = day ? eq - day.v : 0;
-    set('eqsub', `${sgn(eq - START)} sobre el capital inicial · ${sgn(dch)} en 24 h · cobrado ${sgn(realized)}`);
+    // cabecera
+    put('eq', usd(total));
+    const prev = EQ.find((p) => p.t >= last.t - DAY), d24 = total - prev.v, sh = coins.filter((c) => st.pos[c].side < 0), lg = coins.filter((c) => st.pos[c].side > 0), y = (a) => a.join(' y ');
+    const bet = st.halted ? 'El freno cerró todo. El bot no vuelve a operar hasta que se reactive a mano.' : !coins.length ? 'Ahora no hay nada abierto.' : 'El bot ' + [sh.length ? `gana si ${sh.length > 1 ? 'bajan' : 'baja'} ${y(sh)}` : '', lg.length ? `gana si ${lg.length > 1 ? 'suben' : 'sube'} ${y(lg)}` : ''].filter(Boolean).join(' y ') + '.';
+    $('lead').replaceChildren(el('span', cls(d24), sgn(d24)), ' en 24 horas. ' + bet);
+    const bad = st.halted || age > 120;
+    $('status').replaceChildren(el('i', 'dot ' + (bad ? 'bad' : age > 40 ? 'warn' : '')), st.halted ? 'Parado por el freno' : age > 120 ? `Sin datos desde hace ${f(age / 60, 0)} h` : `Funcionando, hace ${Math.max(0, Math.round(age))} min`);
+    const gain = total - START;
+    put('t-pnl', sgn(gain), cls(gain)); put('t-pnln', `${pct(total / START - 1)} desde el 26 sep`);
+    put('t-real', sgn(cobrado), cls(cobrado)); put('t-realn', 'con comisiones descontadas');
+    put('t-unr', sgn(open), cls(open)); put('t-unrn', coins.length ? 'cambia con el precio' : 'nada abierto');
+    put('t-hold', sgn(last.h - START), cls(last.h - START)); put('t-holdn', `${pct(last.h / START - 1)} en el mismo tiempo`);
 
-    // acumulación
-    const a = st.accum || {}; const acc = $('acc'); acc.replaceChildren();
-    const row = (el, k, v, c2) => { const d = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = k; const b = document.createElement('b'); b.className = 'num' + (c2 ? ' ' + c2 : ''); b.textContent = v; d.append(sp, b); el.appendChild(d); };
-    const q = a.qty || {};
-    row(acc, 'BTC guardado', q.BTC ? q.BTC.toFixed(6) + ' BTC' : '0');
-    row(acc, 'ETH guardado', q.ETH ? q.ETH.toFixed(5) + ' ETH' : '0');
-    row(acc, 'Apartado para comprar', usd(a.pending_usd || 0));
-    row(acc, 'Valor acumulado', usd(parseFloat(L.accum_usd) || 0));
+    // dónde está el dinero
+    const m = $('money'); m.replaceChildren();
+    const g = st.gold || {}, x = g.xfer || {}, goldUsd = num(g.qty) * num(g.px), way = x.mined && !x.delivered ? num(x.usd) : 0, goldAll = goldUsd + num(g.usdc) + way;
+    const cash = num(L.usdc) + num(L.ausdc) + num(L.dusdc), debt = num(L.debt_eth_usd) + num(L.debt_btc_usd) + num(L.debt_arb_usd);
+    row(m, 'Dólares', usd(cash), '', num(L.dusdc) > 1 ? 'casi todo en Dolomite, ganando interés' : 'en la cartera');
+    if (debt > .05) row(m, 'Monedas prestadas para operar a la baja', '−' + usd(debt), '', 'se devuelven al cerrar');
+    const longs = trade - cash + debt - goldAll; if (longs > 1) row(m, 'Monedas compradas al alza', usd(longs));
+    if (goldAll > .01) {
+      const og = tr.filter((r) => r.coin === 'ORO'), cost = og.reduce((a, r) => a + (r.side === 'COMPRA' ? 1 : -1) * num(r.usd), 0);
+      row(m, 'Oro (PAXG)', usd(goldAll), '', `${f(goldAll / trade * 100, 0)} % del dinero para operar · resultado ${sgn(goldUsd - cost)}`);
+      if (way) row(m, 'De eso, en camino entre redes', usd(way));
+    }
+    const a = st.accum || {}, qy = a.qty || {}, acc = num(L.accum_usd);
+    row(m, 'BTC y ETH guardados', usd(acc), '', `${f(num(qy.BTC), 6)} BTC y ${f(num(qy.ETH), 5)} ETH · costaron ${usd(num(a.cost_usd))}`);
+    row(m, el('strong', '', 'Total'), usd(total));
+    if (num(a.pending_usd) > .005) row(m, 'Apartado para comprar BTC y ETH', usd(num(a.pending_usd)), '', 'ya incluido arriba');
 
-    // salud
+    // por mes: lo que cambió el total en cada mes
+    const ends = new Map(); for (const p of EQ) ends.set(new Date(p.t).toISOString().slice(0, 7), p.v);
+    let before = START; const ms = [];
+    for (const [k, v] of ends) { ms.push({k: new Date(k + '-15').toLocaleDateString('es-ES', {month: 'short'}).replace('.', '').replace('sept', 'sep'), v: v - before}); before = v; }
+    bars($('months'), ms.slice(-12));
+    const by = {}; for (const r of pnl) by[r.coin] = (by[r.coin] || 0) + num(r.neto_usd);
+    $('coinsh').hidden = !pnl.length;
+    bars($('coins'), Object.entries(by).sort((p, q) => q[1] - p[1]).map(([k, v]) => ({k, v})));
+
+    // operaciones cerradas: se agrupan los cobros de una misma operación
+    const cur = {}, ops = [];
+    for (const r of pnl) {
+      const o = cur[r.coin] || (cur[r.coin] = {coin: r.coin, lado: r.lado, rows: []}); o.rows.push(r);
+      if (!/^(parcial|ajuste)/.test(r.evento)) { ops.push(o); delete cur[r.coin]; }
+    }
+    for (const o of ops) { o.net = o.rows.reduce((z, r) => z + num(r.neto_usd), 0); o.end = o.rows[o.rows.length - 1]; }
+    const won = ops.filter((o) => o.net > 0).length; ops.reverse();
+    put('opsn', ops.length ? `${won} de ${ops.length} con ganancia` : '');
+    const drawOps = () => {
+      $('ops').replaceChildren(...(allOps ? ops : ops.slice(0, 6)).map((o) => {
+        const n = o.rows.length, t = el('table', '', el('thead', '', el('tr', '', el('th', '', 'Día'), el('th', '', 'Qué pasó'), el('th', 'e', 'Precio'), el('th', 'e', 'Neto'))),
+          el('tbody', '', ...o.rows.map((r) => el('tr', '', el('td', '', dm(r.time)), el('td', '', why(r.evento)), el('td', 'e', px(num(r.salida))), el('td', 'e ' + cls(num(r.neto_usd)), sgn(num(r.neto_usd)))))));
+        return el('details', '', el('summary', '', el('span', 'a', el('b', '', o.coin), ' ' + dir(o.lado), el('small', '', `${dm(o.end.time)} · ${why(o.end.evento).toLowerCase()}${n > 1 ? ` · en ${n} partes` : ''}`)), el('span', 'r ' + cls(o.net), sgn(o.net))), t);
+      }));
+      if (!ops.length) $('ops').append(el('div', 'muted', 'Todavía no se ha cerrado ninguna.'));
+      $('more').hidden = ops.length <= 6; $('more').textContent = allOps ? 'Ver solo las últimas' : `Ver las ${ops.length} operaciones`;
+    };
+    $('more').onclick = () => { allOps = !allOps; drawOps(); }; drawOps();
+
+    // seguridad
+    const day = st.day_start_equity ? trade / st.day_start_equity - 1 : 0, dd = st.peak_equity ? trade / st.peak_equity - 1 : 0;
+    const meter = (k, v, lim) => { const i = el('i'), use = Math.min(1, Math.max(0, -v / lim)); i.style.cssText = `width:${use * 100}%;` + (use > .8 ? 'background:var(--bad)' : use > .5 ? 'background:var(--warn)' : '');
+      return el('div', 'meter', el('div', 'l', el('span', '', k), el('span', 'muted', `${pct(v)} de −${f(lim * 100, 0)} %`)), el('div', 'm', i)); };
+    $('brakes').replaceChildren(meter('Freno del día', Math.min(day, 0), MAX_DAY), meter('Freno desde el máximo', Math.min(dd, 0), MAX_DD));
     const h = $('health'); h.replaceChildren();
-    const age = (Date.now() - lastRow.t) / 60000;
-    const hf = parseFloat(L.hf_dolo);
-    row(h, 'Última ejecución', age < 1 ? 'ahora' : `hace ${Math.round(age)} min`, age > 120 ? 'bad' : age > 40 ? 'warn' : 'good');
-    row(h, 'Estado', st.halted ? 'PARADO' : 'operando', st.halted ? 'bad' : 'good');
-    row(h, 'Salud Dolomite', isNaN(hf) || hf > 1e6 ? '∞' : hf.toFixed(2), hf < 1.5 ? 'bad' : hf < 2 ? 'warn' : 'good');
-    row(h, 'Gas (ETH)', (parseFloat(L.gas_eth) || 0).toFixed(5), parseFloat(L.gas_eth) < 0.0008 ? 'bad' : '');
-    row(h, 'Costes operativos (gas)', gasRows.length ? `−${gasUsd.toFixed(2)} $ en ${gasRows.length} recarga${gasRows.length > 1 ? 's' : ''}` : '0 $');
-    row(h, 'Ciclo diario', st.last_signal_day || '—');
-    row(h, 'USDC', usd(parseFloat(L.usdc) + (parseFloat(L.dusdc) || 0)));
-
-    const dot = age > 120 || st.halted ? 'bad' : age > 40 ? 'warn' : '';
-    const stEl = $('status'); stEl.replaceChildren();
-    const i = document.createElement('i'); i.className = 'dot ' + dot; stEl.append(i, document.createTextNode(st.halted ? 'parado' : age > 120 ? 'sin ejecutar' : 'operando'));
-    set('updated', 'datos ' + miami(new Date(lastRow.t)) + ' Miami');
-
-    // cerradas
-    const tb = $('closed'); tb.replaceChildren();
-    for (const r of pnl.slice().reverse()) {
-      const tr = document.createElement('tr');
-      const td = (v, c2) => { const e = document.createElement('td'); e.textContent = v; if (c2) e.className = c2; tr.appendChild(e); };
-      td(new Date(r.time).toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}));
-      td(r.coin + ' ' + r.lado); td(r.evento); td(px(parseFloat(r.entrada)), 'r num'); td(px(parseFloat(r.salida)), 'r num');
-      const n = parseFloat(r.neto_usd); td(sgn(n), 'r num ' + cls(n));
-      const t = parseFloat(r.total_usd); td(sgn(t), 'r num ' + cls(t));
-      tb.appendChild(tr);
-    }
-    set('closedn', pnl.length + ' en total');
+    const hf = parseFloat(L.hf_dolo), none = !ok(hf) || hf > 1e6;
+    row(h, 'Garantía de los préstamos', none ? 'Sin préstamos' : hf < 1.5 ? 'Justa' : 'Holgada', none ? '' : hf < 1.5 ? 'bad' : 'good', none ? '' : `${f(hf, 2)}; por debajo de 1,25 el bot cierra solo`);
+    const gq = num(L.gas_eth); row(h, 'Reserva para gas', usd(gq * price.ETH), gq < .0008 ? 'bad' : '', 'se recarga sola');
+    row(h, 'Gastado en gas', usd(gas), '', gasRows.length === 1 ? '1 recarga' : `${gasRows.length} recargas`);
+    const td = new Date().toISOString().slice(0, 10); row(h, 'Señal del día', st.last_signal_day === td ? 'Revisada hoy' : 'Pendiente', st.last_signal_day === td ? '' : 'warn');
     drawChart();
+  }
+
+  function drawLog(j) {
+    const li = (c) => el('li', '', Object.assign(el('time', '', dm(c.fecha + 'T12:00')), {dateTime: c.fecha}), el('div', '', c.titulo ? el('b', '', c.titulo) : null, el('p', '', c.texto)));
+    const td = new Date().toISOString().slice(0, 10), nx = (j.proximo || []).filter((n) => n.fecha >= td);
+    $('next').replaceChildren(...(nx.length ? [el('div', 'next', el('ul', 'log', ...nx.map((n) => li({...n, titulo: 'Próximo paso'}))))] : []));
+    const all = j.cambios || []; $('log').replaceChildren(...(allLog ? all : all.slice(0, 3)).map(li));
+    $('morelog').hidden = allLog || all.length <= 3; $('morelog').onclick = () => { allLog = true; drawLog(j); };
+    $('logbox').hidden = false;
   }
 
   async function load() {
     try {
-      const [eqTxt, st, pnlTxt, trTxt] = await Promise.all([get('equity.csv'), get('onchain_state.json', 'json'), get('pnl.csv'),
-        get('onchain_trades.csv').catch(() => '')]);
-      render(eqTxt, st, pnlTxt, trTxt);
-      $('foot').classList.remove('err');
-      $('foot').textContent = 'Datos públicos del repositorio oier710/crypto-bot · se actualiza solo cada 5 min · solo lectura';
-    } catch (e) {
-      $('foot').classList.add('err');
-      $('foot').textContent = 'No se pudieron leer los datos (' + e.message + '). Se reintenta en 5 min.';
-    }
+      const L = RAW + 'logs/';
+      const [e, s, p, t] = await Promise.all([get(L + 'equity.csv'), get(L + 'onchain_state.json', true), get(L + 'pnl.csv'), get(L + 'onchain_trades.csv').catch(() => '')]);
+      render(e, s, p, t);
+      put('foot', 'Se actualiza solo cada 5 minutos. Aquí solo se mira: no se puede operar.', '');
+    } catch (err) { put('foot', `No he podido leer los datos: ${err.message}. Lo intento otra vez en 5 minutos.`, 'err'); $('foot').className = 'err'; }
   }
-  for (const b of document.querySelectorAll('.ranges button')) b.addEventListener('click', () => {
-    range = +b.dataset.d; for (const o of document.querySelectorAll('.ranges button')) o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); drawChart();
-  });
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => EQ.length && drawChart(), 150); });
-  load(); setInterval(load, 5 * 60 * 1000);
+  $('ranges').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; range = +b.dataset.d; for (const o of $('ranges').children) o.setAttribute('aria-pressed', o === b); if (EQ.length) drawChart(); });
+  $('cmp').addEventListener('click', () => { compare = !compare; $('cmp').setAttribute('aria-pressed', compare); if (EQ.length) drawChart(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => EQ.length && drawChart(), 150); });
+  // si el bot pasa a la gestión simple, deja de haber cobros parciales y el panel no los anuncia
+  get(RAW + 'bot/onchain.py').then((c) => { simple = /^SIMPLE_MGMT\s*=\s*True/m.test(c); }).catch(() => {}).finally(() => { load(); setInterval(load, 3e5); });
+  get('cambios.json', true).then(drawLog).catch(() => {});
 })();
 </script>
 </body>

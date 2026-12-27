@@ -1,0 +1,15 @@
+{
+  "proximo": [
+    {"fecha": "2027-01-16", "texto": "Revisión a fondo y decisión sobre la gestión simple: solo señal y stop."}
+  ],
+  "cambios": [
+    {"fecha": "2026-12-27", "titulo": "Operaciones más pequeñas y fuera ARB", "texto": "Cada operación nueva usa el 25 % del saldo (antes casi el 32 %) y solo se opera con BTC y ETH."},
+    {"fecha": "2026-12-26", "titulo": "El stop vuelve a dar más margen", "texto": "Vuelve a 3 veces la volatilidad diaria. El ajuste a 2 veces costó unos 3,70 $ de más."},
+    {"fecha": "2026-12-20", "titulo": "Precio de respaldo", "texto": "Si Coinbase falla, el bot usa Kraken o Bitstamp."},
+    {"fecha": "2026-12-17", "titulo": "Stop más ajustado", "texto": "De 3 a 2 veces la volatilidad diaria. Se deshizo el 26 de diciembre."},
+    {"fecha": "2026-11-24", "titulo": "Interés y gas automáticos", "texto": "Los dólares en espera ganan interés en Dolomite y el bot recarga su propio gas."},
+    {"fecha": "2026-11-18", "titulo": "Stop que persigue al precio", "texto": "Tras el primer cobro, el stop sigue al precio para proteger la ganancia."},
+    {"fecha": "2026-10-30", "titulo": "Entra ARB", "texto": "Tercera moneda, con el 15 % del capital. Se retiró el 27 de diciembre."},
+    {"fecha": "2026-09-26", "titulo": "Arranque", "texto": "El bot empieza a operar con 115,75 $."}
+  ]
+}
