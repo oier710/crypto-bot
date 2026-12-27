@@ -19,6 +19,8 @@ import pandas as pd  # noqa: E402
 
 from bot import onchain as oc  # noqa: E402
 _PROD_TRAIL = oc.TRAIL_ATR
+_PROD_WEIGHTS, _PROD_FRACTION, _PROD_SYMBOLS = dict(oc.WEIGHTS), oc.POSITION_FRACTION, oc.SYMBOLS
+oc.POSITION_FRACTION = 0.75  # los bloques 1-35 están calculados con 0.75 (producción: ver bloque 36)
 oc.TRAIL_ATR = 3.0  # las pruebas del mecanismo están calculadas con 3 ATR (producción: ver bloque 32)
 import logging  # noqa: E402
 
@@ -1026,6 +1028,52 @@ try:
         check(True, "los tres caídos: falla (como antes) y la ejecución se reintenta")
 finally:
     _rq.get = _real_get
+
+print("\n== 36. Producción 27-dic: tamaño 50 %, ARB a peso 0 (no abre; lo abierto se gestiona) y lo abierto no se redimensiona")
+check(_PROD_WEIGHTS == {"BTC": 0.5, "ETH": 0.5, "ARB": 0.0} and _PROD_FRACTION == 0.5 and "ARB" in _PROD_SYMBOLS, "parámetros de producción")
+oc.SYMBOLS, oc.WEIGHTS, oc.POSITION_FRACTION, oc.SHORT_VENUE = _PROD_SYMBOLS, _PROD_WEIGHTS, _PROD_FRACTION, dict(REAL_VENUE)
+FakeChain.closing = ()
+
+
+def dia():
+    s = oc.load_state(); s["last_signal_day"] = None; oc.save_state(s)
+
+
+P.update(ETH=2500.0, BTC=80000.0, ARB=0.30)
+for sg, k in ((1, "larga"), (-1, "corta")):
+    SIG.update(ETH=sg, BTC=sg, ARB=sg)
+    fresh({"dUSDC": 120.0}); dia()
+    st = run(daily=True); b = FakeChain.state
+    eth = b[oc.WETH] * P["ETH"] if sg == 1 else b["debt_ETH"] * P["ETH"]
+    btc = b[oc.WBTC] * P["BTC"] if sg == 1 else b["debt_BTC"] * P["BTC"]
+    check(abs(eth - 30) < 0.6 and abs(btc - 30) < 0.6, f"señal {k}: ETH y BTC al 25 % de 120$ (ETH {eth:.2f}$, BTC {btc:.2f}$)")
+    check(b[oc.ARB] < 1e-9 and b["debt_ARB"] < 1e-9 and "ARB" not in st["pos"] and "ARB" not in st["stops"], f"señal {k} en ARB: no abre nada")
+# caso real de hoy: cortos de ETH y BTC abiertos con el tamaño antiguo -> ni se tocan ni se recortan
+SIG.update(ETH=-1, BTC=-1, ARB=0)
+pe, pb = oc.new_pos(-1, 2450.0, 105.0, 0.018, -1), oc.new_pos(-1, 79000.0, 3000.0, 0.0005, -1)
+fresh({"dUSDC": 207.0, "debt_ETH": 0.018, "debt_BTC": 0.0005}, {"ETH": pe, "BTC": pb}, {"ETH": 2700.0, "BTC": 85000.0}); dia()
+st = run(daily=True); b = FakeChain.state
+check(abs(b["debt_ETH"] - 0.018) < 1e-9 and abs(b["debt_BTC"] - 0.0005) < 1e-9, "cortos abiertos: mismo tamaño tras el ciclo diario")
+check(st["stops"]["ETH"] == 2700.0 and st["stops"]["BTC"] == 85000.0, "sus stops no cambian")
+# al saltar el stop, la operación siguiente ya usa el tamaño nuevo
+st = run(eth=2701.0)
+check(FakeChain.state["debt_ETH"] < 1e-9, "ETH: el stop cierra el corto antiguo entero")
+s = oc.load_state(); s["stopped_today"] = {}; s["last_signal_day"] = None; oc.save_state(s)
+e0, _ = oc.portfolio(FakeChain(), P)
+st = run(daily=True)
+check(abs(FakeChain.state["debt_ETH"] * P["ETH"] - e0 * 0.25) < 0.6, f"la reentrada usa el 25 % ({FakeChain.state['debt_ETH'] * P['ETH']:.2f}$ de {e0:.2f}$)")
+# si hubiera un corto de ARB abierto al desplegar: se mantiene, respeta su stop y no vuelve a abrirse
+SIG.update(ETH=0, BTC=0, ARB=-1); P.update(ETH=2500.0, BTC=80000.0, ARB=0.30)
+pa = oc.new_pos(-1, 0.30, 0.02, 45.0, -1)
+fresh({"dUSDC": 130.0, "debt_ARB": 45.0}, {"ARB": pa}, {"ARB": 0.34}); dia()
+st = run(daily=True)
+check(abs(FakeChain.state["debt_ARB"] - 45.0) < 1e-6 and st["stops"].get("ARB") == 0.34, "corto de ARB ya abierto: sigue con su stop")
+P["ARB"] = 0.345
+st = run()
+check(FakeChain.state["debt_ARB"] < 1e-9 and "ARB" not in st["pos"], "su stop lo cierra")
+s = oc.load_state(); s["stopped_today"] = {}; s["last_signal_day"] = None; oc.save_state(s)
+st = run(daily=True)
+check(FakeChain.state["debt_ARB"] < 1e-9 and "ARB" not in st["pos"], "y al día siguiente no se reabre")
 
 print(f"\nEquity final simulada: {eq:.2f} $")
 print(f"\n{'TODO OK' if not fails else f'{len(fails)} FALLOS'}")

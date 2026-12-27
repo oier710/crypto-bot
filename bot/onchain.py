@@ -96,14 +96,18 @@ PATHS = {  # rutas Uniswap (fee 0.05 %)
 # ------------------------------------------------------------------ parámetros
 STRATEGY_PARAMS = dict(fast=20, slow=60, adx_n=14, adx_min=20, allow_short=True)
 SYMBOLS = ("BTC", "ETH", "ARB")   # ARB desde 2026-10-29: largo en Uniswap, corto vía Dolomite (research_2026_10g)
-# Reparto del capital de trading por moneda (research_2026_10g: ARB al 15 % sube la rentabilidad de +61 % a +79 %
-# a 3 años con la misma caída máxima; a partir del 20 % la caída se pasa de −20 %). Sin entrada -> partes iguales.
-WEIGHTS = {"BTC": 0.425, "ETH": 0.425, "ARB": 0.15}
+# Reparto del capital de trading por moneda. Sin entrada -> partes iguales. 2026-12-27 (Oier): ARB pasa del 15 % a 0
+# (research_2026_12l/12m: la cartera va mejor sin ella y 0 de 14 altcoins mejoran a BTC/ETH). Con peso 0 no se abre nada
+# nuevo en ARB, pero sigue en SYMBOLS para gestionar (stop, señal) lo que hubiera abierto y valorar los restos.
+WEIGHTS = {"BTC": 0.50, "ETH": 0.50, "ARB": 0.0}
 # Dónde se pide prestada cada moneda para los cortos. Desde 2026-11-05 TODO en Dolomite: Aave Arbitrum puso el
 # LTV del USDC a 0 (ya no sirve como garantía: borrow revierte con LtvValidationFailed; results/research_aave_usdc_check.txt).
 # Dolomite: WETH 1.6 M$ / WBTC 3.1 M$ disponibles, 3.3 % / 1.6 %/año. El camino de Aave se conserva como respaldo.
 SHORT_VENUE = {"BTC": "dolomite", "ETH": "dolomite", "ARB": "dolomite"}
-POSITION_FRACTION = 0.75
+# 2026-12-27 (Oier: "no ir a arriesgar más"): de 0.75 a 0.50. Cada posición nueva de BTC o ETH = 25 % de la equity (antes
+# 31.9 %). research_2026_12m con los frenos reales, 2018-2026: caída −34 % vs −38 %, +12 %/año vs +19 %/año. Lo ya abierto
+# no se redimensiona.
+POSITION_FRACTION = 0.50
 # v4: acumulación. La base de trading se queda con el 70 % de cada ganancia realizada nueva (por encima del
 # máximo anterior); el 30 % compra ACCUM_COINS a partes iguales y se aparta (nunca se vende, no cuenta para
 # stops ni límites). Las compras se agrupan hasta alcanzar MIN_TRADE_USD por moneda. Oier, 2026-10-25.

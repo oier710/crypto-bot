@@ -6,7 +6,7 @@ Objetivo: crecimiento lento y consistente con riesgo controlado.
 ## Cómo funciona
 
 - **Estrategia v2**: tendencia EMA 20/60 + ADX ≥ 20 en velas **diarias** de BTC y ETH, largos y cortos.
-  75 % de cada mitad del capital por posición, stop 2×ATR(14). Límites: −5 % en un día o −25 % desde
+  50 % de cada mitad del capital por posición (desde 27-dic-2026; antes 75 %), stop 2×ATR(14). Límites: −5 % en un día o −25 % desde
   máximo → cierra todo y se para (`halted`).
 - **Dónde opera**: Uniswap V3 (largos) y Aave V3 (cortos sintéticos) en Arbitrum One, con una cuenta
   de MetaMask dedicada solo a esto.
