@@ -1,0 +1,94 @@
+# Auditoría de la estrategia — reales, 2018-07-01 -> 2026-12-27
+
+## 1. Rivales simples
+                                    al año   caída Sharpe ret/caída verdes  peor m días sin máx. | Sharpe mitades
+BOT (tamaño 50 %)                   +16.2%  -27.4%   0.74      0.59    59%  -10.1%           585 | 0.72 / 0.82
+BOT tamaño 75 % (hasta hoy)         +24.5%  -39.4%   0.78      0.62    59%  -15.6%           764 | 0.77 / 0.88
+mantener BTC/ETH al 100 %           +24.9%  -76.3%   0.67      0.33    54%  -41.0%          1098 | 0.78 / 0.54
+mantener BTC/ETH al 50 %            +18.8%  -48.5%   0.67      0.39    55%  -22.3%           841 | 0.78 / 0.54
+media de 200, solo largo, 50 %      +21.1%  -35.8%   0.94      0.59    69%  -15.2%           936 | 1.06 / 0.80
+signo a 90 días, solo largo, 50 %   +16.5%  -41.6%   0.75      0.40    61%  -26.5%           846 | 0.87 / 0.62
+signo a 90 días, largo+corto, 50 %   +8.3%  -66.0%   0.41      0.13    53%  -39.5%          1725 | 0.49 / 0.31
+Donchian publicado, solo largo      +13.2%  -14.8%   1.08      0.89    45%   -5.2%           936 | 1.46 / 0.68
+
+## 2. ¿Qué pieza aporta? (se quita una cada vez)
+                                    al año   caída Sharpe ret/caída verdes  peor m días sin máx. | Sharpe mitades
+BOT (tamaño 50 %)                   +16.2%  -27.4%   0.74      0.59    59%  -10.1%           585 | 0.72 / 0.82
+sin filtro ADX                      +15.2%  -35.7%   0.66      0.42    55%  -17.8%          1268 | 0.74 / 0.47
+sin parciales ni persecución        +27.5%  -29.7%   0.98      0.92    60%  -10.2%           522 | 1.10 / 0.87
+sin reentrada                       +17.7%  -24.1%   0.87      0.73    59%   -9.2%           510 | 0.96 / 0.78
+sin stop que persigue               +15.4%  -26.4%   0.73      0.58    60%   -8.9%           516 | 0.76 / 0.74
+solo la señal (sin stops)           +28.0%  -29.5%   1.00      0.95    60%   -9.7%           522 | 1.12 / 0.89
+
+## 3. ¿Depende de haber elegido 20/60?
+                                    al año   caída Sharpe ret/caída verdes  peor m días sin máx. | Sharpe mitades
+EMA 10/30                            +1.7%  -50.2%   0.19      0.03    55%  -18.8%          1938 | 0.30 / 0.08
+EMA 15/45                            +6.3%  -36.9%   0.38      0.17    56%  -11.4%           971 | 0.30 / 0.51
+EMA 20/60                           +16.2%  -27.4%   0.74      0.59    59%  -10.1%           585 | 0.72 / 0.82
+EMA 30/90                            +4.3%  -48.7%   0.29      0.09    55%  -27.6%          1054 | 0.19 / 0.52
+EMA 40/120                           +2.2%  -52.0%   0.21      0.04    55%  -13.0%          1905 | 0.19 / 0.28
+EMA 50/200                           -5.0%  -60.6%  -0.11     -0.08    50%  -22.6%          2934 | -0.17 / 0.03
+
+## 4. Mejoras de manual
+                                    al año   caída Sharpe ret/caída verdes  peor m días sin máx. | Sharpe mitades
+BOT (tamaño 50 %)                   +16.2%  -27.4%   0.74      0.59    59%  -10.1%           585 | 0.72 / 0.82
+conjunto 3 velocidades               +3.2%  -32.6%   0.26      0.10    54%  -11.2%          1474 | 0.28 / -0.12
+tamaño por volatilidad              +21.0%  -24.0%   0.89      0.87    59%  -13.8%           441 | 0.87 / 0.88
+conjunto + volatilidad               +7.2%  -30.6%   0.43      0.23    54%  -11.8%           600 | 0.43 / 0.05
+-> conjunto 3 velocidades: Sharpe 0/3 · caída mayor · verdes -5 puntos => no pasa
+-> tamaño por volatilidad: Sharpe 3/3 · caída menor · verdes +0 puntos => PASA
+-> conjunto + volatilidad: Sharpe 0/3 · caída mayor · verdes -5 puntos => no pasa
+
+## Suerte: 3101 días; estadístico t de la ventaja 2.16 (2 = convincente con UNA prueba; llevamos > 150)
+ventaja medida       | 1a: pierde 24%, mediana +15%, malo(5 %) -17%, caída típica -17% | 2a: pierde 15%, mediana +35%, malo(5 %) -16%, caída típica -21% | 3a: pierde 10%, mediana +56%, malo(5 %) -11%, caída típica -24% | 5a: pierde 5%, mediana +112%, malo(5 %) +0%, caída típica -28%
+mitad de la ventaja  | 1a: pierde 39%, mediana +6%, malo(5 %) -24%, caída típica -19% | 2a: pierde 33%, mediana +13%, malo(5 %) -29%, caída típica -25% | 3a: pierde 30%, mediana +19%, malo(5 %) -31%, caída típica -29% | 5a: pierde 25%, mediana +36%, malo(5 %) -36%, caída típica -34%
+sin ventaja          | 1a: pierde 56%, mediana -3%, malo(5 %) -31%, caída típica -22% | 2a: pierde 58%, mediana -5%, malo(5 %) -40%, caída típica -29% | 3a: pierde 61%, mediana -9%, malo(5 %) -49%, caída típica -36% | 5a: pierde 62%, mediana -14%, malo(5 %) -58%, caída típica -44%
+
+## Real frente a simulado, 26-sep -> 2026-12-27
+Real 125.35 $ (+8.3%) · simulado 127.96 $ (+10.5%, caída -8.4%, 12 cierres) · simulado persiguiendo a 2 ATR 124.67 $ · comprar y mantener BTC/ETH -40.8%
+
+## Otros mercados, mismo sistema (Sharpe; coste 0.05 % por lado, sin financiación)
+mercado        desde      largo+corto solo largo mantener corr. BTC/ETH | desde 2018: largo+corto, solo largo
+oro            2005-01-03        0.31       0.41     0.62          0.01 | 0.75, 0.96
+plata          2005-01-03        0.10       0.25     0.42          0.05 | 0.10, 0.38
+cobre          2005-01-03        0.05       0.08     0.35          0.06 | -0.10, 0.11
+platino        2005-01-03       -0.02       0.04     0.23          0.02 | -0.09, -0.09
+petróleo       2005-01-03        0.16       0.35     0.28          0.02 | -0.10, 0.29
+gas natural    2005-01-03       -0.36      -0.17     0.25          0.01 | -0.48, -0.13
+maíz           2005-01-03       -0.11      -0.02     0.27          0.01 | 0.14, 0.36
+trigo          2005-01-03       -0.43      -0.35     0.25          0.00 | -0.74, -0.67
+soja           2005-01-03       -0.00       0.19     0.28          0.03 | -0.12, 0.19
+café           2005-01-03       -0.61      -0.15     0.31          0.02 | -0.47, 0.08
+azúcar         2005-01-03       -0.00       0.20     0.25         -0.02 | -0.65, -0.19
+cacao          sin datos (CC=F: solo 1 velas (¿no diarias?))
+bono 10 a      2005-01-03       -0.31      -0.28    -0.01          0.04 | -0.06, -0.04
+bono 30 a      2005-01-03       -0.16      -0.16     0.03          0.01 | -0.09, -0.28
+euro           2005-01-03       -0.34      -0.45    -0.04          0.03 | -0.67, -0.49
+yen            2005-01-03       -0.06       0.14     0.23          0.01 | 0.34, 0.34
+libra          2005-01-03       -0.01      -0.36    -0.15          0.02 | 0.09, -0.11
+dólar austr.   2006-05-15        0.16       0.13    -0.00          0.09 | -0.16, -0.14
+S&P 500        2005-01-03        0.22       0.48     0.53          0.14 | -0.06, 0.28
+Nikkei         2005-01-04        0.01       0.32     0.45         -0.01 | 0.06, 0.47
+Mediana de Sharpe por mercado: largo+corto -0.01, solo largo 0.08
+Cesta 20 mercados L+C: Sharpe 0.05 desde 2005; -0.07 desde 2018
+   70% BTC/ETH + 30% cesta, a igual riesgo: Sharpe 0.89 -> 0.70 · caída -11% -> -17% · verdes 59% -> 58% · mitades 0/2 => no pasa
+   50% BTC/ETH + 50% cesta, a igual riesgo: Sharpe 0.89 -> 0.43 · caída -11% -> -23% · verdes 59% -> 61% · mitades 0/2 => no pasa
+Cesta 20 mercados solo largo: Sharpe 0.08 desde 2005; 0.23 desde 2018
+   70% BTC/ETH + 30% cesta, a igual riesgo: Sharpe 0.89 -> 0.86 · caída -11% -> -17% · verdes 59% -> 58% · mitades 1/2 => no pasa
+   50% BTC/ETH + 50% cesta, a igual riesgo: Sharpe 0.89 -> 0.71 · caída -11% -> -23% · verdes 59% -> 58% · mitades 1/2 => no pasa
+Cesta oro solo largo: Sharpe 0.42 desde 2005; 0.90 desde 2018
+   70% BTC/ETH + 30% cesta, a igual riesgo: Sharpe 0.98 -> 1.27 · caída -9% -> -10% · verdes 59% -> 63% · mitades 2/2 => no pasa
+   50% BTC/ETH + 50% cesta, a igual riesgo: Sharpe 0.98 -> 1.36 · caída -9% -> -12% · verdes 59% -> 67% · mitades 2/2 => no pasa
+Cesta oro y plata solo largo: Sharpe 0.33 desde 2005; 0.65 desde 2018
+   70% BTC/ETH + 30% cesta, a igual riesgo: Sharpe 0.98 -> 1.16 · caída -9% -> -10% · verdes 59% -> 63% · mitades 2/2 => no pasa
+   50% BTC/ETH + 50% cesta, a igual riesgo: Sharpe 0.98 -> 1.16 · caída -9% -> -11% · verdes 59% -> 64% · mitades 2/2 => no pasa
+
+## Liquidez en Arbitrum hoy (DefiLlama): metales y divisas tokenizados
+spiko                  EURSAFO                     255,342,330 $  volumen 24 h            0 $  apy 2.5 %
+morpho-blue            KPK-EURE-YIELD                1,437,527 $  volumen 24 h            0 $  apy 3.0 %
+uniswap-v3             PGOLD-USDT                      294,482 $  volumen 24 h            0 $  apy 0.0 %
+morpho-blue            XAUT0                           164,078 $  volumen 24 h            0 $  apy 0.0 %
+uniswap-v3             EURE-USDC                       163,788 $  volumen 24 h       18,635 $  apy 1.6 %
+morpho-blue            XAUT0                            43,242 $  volumen 24 h            0 $  apy 0.0 %
+gamma                  EUROS-USDC                       31,779 $  volumen 24 h            0 $  apy 0.0 %
+curve-dex              USDC-EURE                        11,841 $  volumen 24 h        1,045 $  apy 0.6 %
