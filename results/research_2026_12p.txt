@@ -1,0 +1,48 @@
+# Oro y euro con el mismo sistema — reales, 2018-07-01 -> 2026-12-27
+
+## Cada uno solo, 100 % del capital, solo largo (señal + stop), coste 0.30 %
+oro   todo         -0.1% al año · caída -55% · Sharpe 0.07 · verdes 28% rojos 32% · 5.1 operaciones al año
+oro   desde 2018   +4.9% al año · caída -17% · Sharpe 0.50 · verdes 35% rojos 29% · 4.7 operaciones al año
+euro  todo         -4.7% al año · caída -65% · Sharpe -1.08 · verdes 14% rojos 36% · 4.2 operaciones al año
+euro  desde 2018   -4.0% al año · caída -30% · Sharpe -1.28 · verdes 12% rojos 33% · 4.1 operaciones al año
+
+## bot de hoy + activo sobre el dinero parado (desde 2018-07-01)
+                                al año  caída Sharpe verdes  rojos | Sharpe mitades
+solo BTC/ETH                    +16.2%   -27%   0.74    58%    41% | 0.72 / 0.83
++ oro 25%, gas 0.00 $           +17.8%   -26%   0.79    59%    40% | 0.73 / 0.95
++ oro 25%, gas 0.25 $           +15.6%   -26%   0.71    59%    41% | 0.66 / 0.84
++ oro 25%, gas 1.00 $            +9.2%   -27%   0.48    55%    45% | 0.46 / 0.52
++ oro 50%, gas 0.00 $           +19.3%   -25%   0.82    60%    39% | 0.73 / 1.01
++ oro 50%, gas 0.25 $           +17.0%   -25%   0.75    59%    40% | 0.66 / 0.91
++ oro 50%, gas 1.00 $           +10.5%   -26%   0.52    56%    43% | 0.47 / 0.61
+-> oro: no pasa [False, False]
++ euro 25%, gas 0.00 $          +15.0%   -30%   0.70    59%    40% | 0.69 / 0.75
++ euro 25%, gas 0.25 $          +13.1%   -31%   0.63    59%    40% | 0.65 / 0.63
++ euro 25%, gas 1.00 $           +7.6%   -37%   0.42    53%    46% | 0.54 / 0.27
++ euro 50%, gas 0.00 $          +13.8%   -32%   0.65    57%    41% | 0.67 / 0.67
++ euro 50%, gas 0.25 $          +12.0%   -34%   0.58    57%    42% | 0.63 / 0.55
++ euro 50%, gas 1.00 $           +6.5%   -39%   0.38    51%    47% | 0.51 / 0.19
+-> euro: no pasa [False, False]
+
+## versión simple + activo sobre el dinero parado (desde 2018-07-01)
+                                al año  caída Sharpe verdes  rojos | Sharpe mitades
+solo BTC/ETH                    +27.5%   -30%   0.98    58%    39% | 1.10 / 0.88
++ oro 25%, gas 0.00 $           +29.2%   -27%   1.02    59%    39% | 1.10 / 0.98
++ oro 25%, gas 0.25 $           +26.8%   -28%   0.95    59%    40% | 1.05 / 0.88
++ oro 25%, gas 1.00 $           +19.7%   -29%   0.75    55%    42% | 0.88 / 0.60
++ oro 50%, gas 0.00 $           +30.8%   -27%   1.05    59%    39% | 1.10 / 1.04
++ oro 50%, gas 0.25 $           +28.3%   -28%   0.98    59%    40% | 1.05 / 0.95
++ oro 50%, gas 1.00 $           +21.2%   -29%   0.78    55%    42% | 0.88 / 0.68
+-> oro: no pasa [False, False]
++ euro 25%, gas 0.00 $          +26.1%   -32%   0.94    59%    39% | 1.07 / 0.81
++ euro 25%, gas 0.25 $          +24.1%   -34%   0.89    59%    39% | 1.04 / 0.70
++ euro 25%, gas 1.00 $          +18.0%   -39%   0.71    55%    42% | 0.94 / 0.38
++ euro 50%, gas 0.00 $          +24.8%   -34%   0.90    58%    39% | 1.05 / 0.74
++ euro 50%, gas 0.25 $          +22.8%   -36%   0.85    58%    40% | 1.02 / 0.63
++ euro 50%, gas 1.00 $          +16.8%   -41%   0.67    55%    43% | 0.92 / 0.31
+-> euro: no pasa [False, False]
+
+## PAXG en Ethereum ahora (bloque 26722564): gas 0.036 gwei, ETH 1,595 $
+   30 $: ida y vuelta 0.10% + gas ~0.02 $ · ruta ['USDC', 500, 'PAXG'] · precio pagado 3,617 $/onza
+  100 $: ida y vuelta 0.10% + gas ~0.02 $ · ruta ['USDC', 500, 'PAXG'] · precio pagado 3,617 $/onza
+ 1000 $: ida y vuelta 0.13% + gas ~0.02 $ · ruta ['USDC', 500, 'PAXG'] · precio pagado 3,618 $/onza
