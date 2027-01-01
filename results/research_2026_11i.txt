@@ -2,130 +2,131 @@
 
 ## 1. Escaneo de préstamos en Dolomite (Arbitrum) — ¿qué se puede poner en corto?
 moneda       suministrado     prestado   disponible  interés
-SAVETH          2,859,343            0    2,859,343    0.00%
-UNI             1,922,959       27,515    1,895,444    0.13%
-GLV[WBTC-USDC]      1,007,926            0    1,007,926    0.00%
-GM                870,939            0      870,939    0.00%
-GLV[WETH-USDC]        772,233            0      772,233    0.00%
-GM                719,971            0      719,971    0.00%
-GM                583,686            0      583,686    0.00%
-LINK              691,757      114,241      577,516    1.67%
-PENDLE            612,771       81,731      531,040    2.53%
-GM                465,300            0      465,300    0.00%
-GM                290,110            0      290,110    0.00%
-GM                269,249            0      269,249    0.00%
-GM                234,764            0      234,764    0.00%
-GM                191,740            0      191,740    0.00%
-GM                 92,763            0       92,763    0.00%
-GM                 89,147            0       89,147    0.00%
-GMX                46,480            0       46,480    0.00%
-GM                 40,913            0       40,913    0.00%
+SAVETH          2,741,352            0    2,741,352    0.00%
+UNI             1,545,530       19,395    1,526,135    0.11%
+GM                822,222            0      822,222    0.00%
+GLV[WBTC-USDC]        767,141            0      767,141    0.00%
+GM                602,674            0      602,674    0.00%
+PENDLE            582,548       17,012      565,536    0.55%
+GLV[WETH-USDC]        482,483            0      482,483    0.00%
+LINK              574,498       95,365      479,133    1.67%
+GM                283,250            0      283,250    0.00%
+GM                269,580            0      269,580    0.00%
+GM                236,333            0      236,333    0.00%
+GM                191,355            0      191,355    0.00%
+GM                177,261            0      177,261    0.00%
+GM                 94,994            0       94,994    0.00%
+GM                 88,608            0       88,608    0.00%
+GM                 74,572            0       74,572    0.00%
+GM                 40,384            0       40,384    0.00%
+GMX                37,183            0       37,183    0.00%
+GM                 35,720            0       35,720    0.00%
 Candidatos fijos SIN préstamo suficiente hoy en Dolomite (no se podrían poner en corto): GMX, AAVE, CRV, LDO — se prueban igual, pero solo cuentan si Dolomite los presta.
 
 ## 2. Datos (Coinbase 1h)
-  BTC: 2023-12-03 → 2026-12-02
-  ETH: 2023-12-03 → 2026-12-02
-  ARB: 2023-12-03 → 2026-12-02
-  PENDLE: 2025-03-01 → 2026-12-02
-  LINK: 2023-12-03 → 2026-12-02
-  UNI: 2023-12-03 → 2026-12-02
+  BTC: 2024-01-02 → 2027-01-01
+  ETH: 2024-01-02 → 2027-01-01
+  ARB: 2024-01-02 → 2027-01-01
+  PENDLE: 2025-03-01 → 2027-01-01
+  LINK: 2024-01-02 → 2027-01-01
+  UNI: 2024-01-02 → 2027-01-01
   GMX: no cotiza en Coinbase → fuera
-  AAVE: 2023-12-03 → 2026-12-02
-  CRV: 2023-12-03 → 2026-12-02
-  LDO: 2023-12-03 → 2026-12-02
+  AAVE: 2024-01-02 → 2027-01-01
+  CRV: 2024-01-02 → 2027-01-01
+  LDO: 2024-01-02 → 2027-01-01
 
 ## 3. Añadir cada moneda a la cartera actual (mismo periodo para las dos)
 Formato: retorno / caída máx. / meses en rojo. «estrés» = costes de la moneda nueva al 0.60 %/lado.
 
-### PENDLE (2025-05-30 → 2026-12-02, préstamo 5.0 %/año)
-  PENDLE sola (100 %): -14.4% / -49.2% / 11 meses rojo, 26 operaciones, acierto 46%
-  +PENDLE al 10%: +32.2% / -18.3% / 7  vs actual +44.3% / -14.8% / 7  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo ok); estrés +32.0% → no
-      mitad 1   actual +39.1% (-12.2%)  con PENDLE +35.2% (-11.2%)
-      mitad 2   actual +1.4% (-14.7%)  con PENDLE -3.5% (-17.8%)
-      tercio 1  actual +16.4% (-12.2%)  con PENDLE +13.2% (-11.2%)
-      tercio 2  actual +10.9% (-10.7%)  con PENDLE +8.0% (-12.0%)
-      tercio 3  actual +13.5% (-14.3%)  con PENDLE +11.7% (-14.5%)
-  +PENDLE al 15%: +29.8% / -20.2% / 8  vs actual +44.3% / -14.8% / 7  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +28.6% → no
-      mitad 1   actual +39.1% (-12.2%)  con PENDLE +33.6% (-11.7%)
-      mitad 2   actual +1.4% (-14.7%)  con PENDLE -4.3% (-20.1%)
-      tercio 1  actual +16.4% (-12.2%)  con PENDLE +11.9% (-11.7%)
-      tercio 2  actual +10.9% (-10.7%)  con PENDLE +6.9% (-13.2%)
-      tercio 3  actual +13.5% (-14.3%)  con PENDLE +11.1% (-14.5%)
+### PENDLE (2025-05-30 → 2027-01-01, préstamo 5.0 %/año)
+  PENDLE sola (100 %): -17.8% / -49.2% / 12 meses rojo, 26 operaciones, acierto 42%
+  +PENDLE al 10%: +36.8% / -21.2% / 7  vs actual +46.4% / -19.2% / 6  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +36.6% → no
+      mitad 1   actual +27.2% (-12.2%)  con PENDLE +24.2% (-11.2%)
+      mitad 2   actual +20.7% (-14.5%)  con PENDLE +13.6% (-15.9%)
+      tercio 1  actual +12.6% (-12.2%)  con PENDLE +10.0% (-11.2%)
+      tercio 2  actual +19.3% (-11.6%)  con PENDLE +14.8% (-12.8%)
+      tercio 3  actual +11.4% (-18.2%)  con PENDLE +10.7% (-18.1%)
+  +PENDLE al 15%: +33.6% / -23.0% / 7  vs actual +46.4% / -19.2% / 6  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +32.6% → no
+      mitad 1   actual +27.2% (-12.2%)  con PENDLE +23.1% (-11.7%)
+      mitad 2   actual +20.7% (-14.5%)  con PENDLE +12.0% (-17.8%)
+      tercio 1  actual +12.6% (-12.2%)  con PENDLE +9.1% (-11.7%)
+      tercio 2  actual +19.3% (-11.6%)  con PENDLE +13.0% (-13.8%)
+      tercio 3  actual +11.4% (-18.2%)  con PENDLE +10.7% (-18.0%)
 
-### LINK (2024-03-02 → 2026-12-02, préstamo 5.0 %/año)
-  LINK sola (100 %): +40.1% / -42.0% / 12 meses rojo, 46 operaciones, acierto 52%
-  +LINK al 10%: +92.0% / -18.4% / 14  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 0/3, caída ok, meses rojo MÁS); estrés +88.1% → no
-      mitad 1   actual +41.8% (-18.6%)  con LINK +34.2% (-17.6%)
-      mitad 2   actual +35.8% (-15.3%)  con LINK +33.1% (-15.3%)
-      tercio 1  actual +8.4% (-18.6%)  con LINK +7.3% (-17.6%)
-      tercio 2  actual +48.6% (-11.7%)  con LINK +40.4% (-10.9%)
-      tercio 3  actual +19.1% (-14.0%)  con LINK +18.7% (-12.0%)
-  +LINK al 15%: +86.4% / -17.4% / 16  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 1/3, caída ok, meses rojo MÁS); estrés +82.2% → no
-      mitad 1   actual +41.8% (-18.6%)  con LINK +30.0% (-17.2%)
-      mitad 2   actual +35.8% (-15.3%)  con LINK +34.3% (-14.4%)
-      tercio 1  actual +8.4% (-18.6%)  con LINK +7.6% (-17.2%)
-      tercio 2  actual +48.6% (-11.7%)  con LINK +37.9% (-10.4%)
-      tercio 3  actual +19.1% (-14.0%)  con LINK +19.7% (-11.5%)
+### LINK (2024-04-01 → 2027-01-01, préstamo 5.0 %/año)
+  LINK sola (100 %): +75.1% / -42.0% / 12 meses rojo, 44 operaciones, acierto 55%
+  +LINK al 10%: +98.8% / -23.4% / 13  vs actual +96.4% / -23.5% / 11  → no pasa (completo sí, mitades sí, tercios 1/3, caída ok, meses rojo MÁS); estrés +96.2% → no
+      mitad 1   actual +42.4% (-19.4%)  con LINK +45.2% (-18.7%)
+      mitad 2   actual +30.4% (-18.5%)  con LINK +30.6% (-16.9%)
+      tercio 1  actual +13.2% (-19.4%)  con LINK +20.4% (-18.7%)
+      tercio 2  actual +56.1% (-11.9%)  con LINK +49.7% (-11.0%)
+      tercio 3  actual +23.0% (-17.4%)  con LINK +21.5% (-16.1%)
+  +LINK al 15%: +98.1% / -22.4% / 14  vs actual +96.4% / -23.5% / 11  → no pasa (completo sí, mitades sí, tercios 2/3, caída ok, meses rojo MÁS); estrés +93.6% → no
+      mitad 1   actual +42.4% (-19.4%)  con LINK +43.5% (-18.1%)
+      mitad 2   actual +30.4% (-18.5%)  con LINK +32.9% (-15.9%)
+      tercio 1  actual +13.2% (-19.4%)  con LINK +21.5% (-18.1%)
+      tercio 2  actual +56.1% (-11.9%)  con LINK +47.3% (-10.4%)
+      tercio 3  actual +23.0% (-17.4%)  con LINK +24.6% (-14.2%)
 
-### UNI (2024-03-02 → 2026-12-02, préstamo 5.0 %/año)
-  UNI sola (100 %): +11.8% / -59.8% / 13 meses rojo, 60 operaciones, acierto 57%
-  +UNI al 10%: +87.9% / -18.7% / 13  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 1/3, caída ok, meses rojo MÁS); estrés +87.9% → no
-      mitad 1   actual +41.8% (-18.6%)  con UNI +32.4% (-17.8%)
-      mitad 2   actual +35.8% (-15.3%)  con UNI +34.8% (-15.2%)
-      tercio 1  actual +8.4% (-18.6%)  con UNI +2.6% (-17.8%)
-      tercio 2  actual +48.6% (-11.7%)  con UNI +42.7% (-11.9%)
-      tercio 3  actual +19.1% (-14.0%)  con UNI +21.8% (-12.1%)
-  +UNI al 15%: +83.9% / -20.4% / 15  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 1/3, caída PEOR, meses rojo MÁS); estrés +79.6% → no
-      mitad 1   actual +41.8% (-18.6%)  con UNI +28.1% (-20.4%)
-      mitad 2   actual +35.8% (-15.3%)  con UNI +31.5% (-14.9%)
-      tercio 1  actual +8.4% (-18.6%)  con UNI +0.9% (-20.4%)
-      tercio 2  actual +48.6% (-11.7%)  con UNI +42.1% (-12.6%)
-      tercio 3  actual +19.1% (-14.0%)  con UNI +23.5% (-12.3%)
+### UNI (2024-04-01 → 2027-01-01, préstamo 5.0 %/año)
+  UNI sola (100 %): +3.7% / -54.7% / 11 meses rojo, 58 operaciones, acierto 55%
+  +UNI al 10%: +91.8% / -24.1% / 12  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +91.7% → no
+      mitad 1   actual +42.4% (-19.4%)  con UNI +40.6% (-19.3%)
+      mitad 2   actual +30.4% (-18.5%)  con UNI +27.5% (-17.6%)
+      tercio 1  actual +13.2% (-19.4%)  con UNI +13.0% (-19.3%)
+      tercio 2  actual +56.1% (-11.9%)  con UNI +52.3% (-11.9%)
+      tercio 3  actual +23.0% (-17.4%)  con UNI +19.3% (-18.8%)
+  +UNI al 15%: +88.3% / -23.2% / 13  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 0/3, caída ok, meses rojo MÁS); estrés +85.3% → no
+      mitad 1   actual +42.4% (-19.4%)  con UNI +38.2% (-20.6%)
+      mitad 2   actual +30.4% (-18.5%)  con UNI +26.9% (-17.2%)
+      tercio 1  actual +13.2% (-19.4%)  con UNI +11.8% (-20.6%)
+      tercio 2  actual +56.1% (-11.9%)  con UNI +46.2% (-12.4%)
+      tercio 3  actual +23.0% (-17.4%)  con UNI +19.8% (-18.4%)
 
-### AAVE (2024-03-02 → 2026-12-02, préstamo 10.0 %/año)
-  AAVE sola (100 %): -14.8% / -44.0% / 18 meses rojo, 52 operaciones, acierto 54%
-  +AAVE al 10%: +87.9% / -19.1% / 14  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 0/3, caída ok, meses rojo MÁS); estrés +87.7% → no
-      mitad 1   actual +41.8% (-18.6%)  con AAVE +35.1% (-17.6%)
-      mitad 2   actual +35.8% (-15.3%)  con AAVE +25.2% (-17.7%)
-      tercio 1  actual +8.4% (-18.6%)  con AAVE +4.4% (-17.6%)
-      tercio 2  actual +48.6% (-11.7%)  con AAVE +41.9% (-11.3%)
-      tercio 3  actual +19.1% (-14.0%)  con AAVE +17.0% (-14.6%)
-  +AAVE al 15%: +80.9% / -19.1% / 14  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 0/3, caída ok, meses rojo MÁS); estrés +78.5% → no
-      mitad 1   actual +41.8% (-18.6%)  con AAVE +33.1% (-18.0%)
-      mitad 2   actual +35.8% (-15.3%)  con AAVE +22.9% (-18.1%)
-      tercio 1  actual +8.4% (-18.6%)  con AAVE +4.4% (-18.0%)
-      tercio 2  actual +48.6% (-11.7%)  con AAVE +40.1% (-10.9%)
-      tercio 3  actual +19.1% (-14.0%)  con AAVE +15.6% (-15.1%)
+### AAVE (2024-04-01 → 2027-01-01, préstamo 10.0 %/año)
+  AAVE sola (100 %): -6.6% / -44.0% / 17 meses rojo, 51 operaciones, acierto 55%
+  +AAVE al 10%: +94.0% / -24.9% / 12  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 1/3, caída PEOR, meses rojo MÁS); estrés +91.3% → no
+      mitad 1   actual +42.4% (-19.4%)  con AAVE +43.5% (-18.8%)
+      mitad 2   actual +30.4% (-18.5%)  con AAVE +24.2% (-19.8%)
+      tercio 1  actual +13.2% (-19.4%)  con AAVE +16.5% (-18.8%)
+      tercio 2  actual +56.1% (-11.9%)  con AAVE +49.9% (-11.3%)
+      tercio 3  actual +23.0% (-17.4%)  con AAVE +18.1% (-19.0%)
+  +AAVE al 15%: +86.0% / -25.3% / 12  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 1/3, caída PEOR, meses rojo MÁS); estrés +83.7% → no
+      mitad 1   actual +42.4% (-19.4%)  con AAVE +41.1% (-18.1%)
+      mitad 2   actual +30.4% (-18.5%)  con AAVE +21.8% (-20.3%)
+      tercio 1  actual +13.2% (-19.4%)  con AAVE +15.7% (-18.1%)
+      tercio 2  actual +56.1% (-11.9%)  con AAVE +47.2% (-11.0%)
+      tercio 3  actual +23.0% (-17.4%)  con AAVE +17.8% (-18.5%)
 
-### CRV (2024-03-02 → 2026-12-02, préstamo 10.0 %/año)
-  CRV sola (100 %): +78.3% / -40.9% / 12 meses rojo, 47 operaciones, acierto 64%
-  +CRV al 10%: +99.4% / -20.4% / 13  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 2/3, caída PEOR, meses rojo MÁS); estrés +93.5% → no
-      mitad 1   actual +41.8% (-18.6%)  con CRV +41.7% (-20.4%)
-      mitad 2   actual +35.8% (-15.3%)  con CRV +29.4% (-17.3%)
-      tercio 1  actual +8.4% (-18.6%)  con CRV +10.2% (-20.4%)
-      tercio 2  actual +48.6% (-11.7%)  con CRV +40.0% (-11.5%)
-      tercio 3  actual +19.1% (-14.0%)  con CRV +21.1% (-14.1%)
-  +CRV al 15%: +91.1% / -21.2% / 15  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 1/3, caída PEOR, meses rojo MÁS); estrés +85.9% → no
-      mitad 1   actual +41.8% (-18.6%)  con CRV +39.9% (-21.2%)
-      mitad 2   actual +35.8% (-15.3%)  con CRV +28.1% (-17.6%)
-      tercio 1  actual +8.4% (-18.6%)  con CRV +10.6% (-21.2%)
-      tercio 2  actual +48.6% (-11.7%)  con CRV +39.3% (-11.1%)
-      tercio 3  actual +19.1% (-14.0%)  con CRV +18.8% (-14.6%)
+### CRV (2024-04-01 → 2027-01-01, préstamo 10.0 %/año)
+  CRV sola (100 %): +135.2% / -41.3% / 10 meses rojo, 42 operaciones, acierto 69%
+  +CRV al 10%: +107.5% / -24.2% / 12  vs actual +96.4% / -23.5% / 11  → no pasa (completo sí, mitades sí, tercios 2/3, caída PEOR, meses rojo MÁS); estrés +100.1% → no
+      mitad 1   actual +42.4% (-19.4%)  con CRV +48.6% (-21.8%)
+      mitad 2   actual +30.4% (-18.5%)  con CRV +31.5% (-18.5%)
+      tercio 1  actual +13.2% (-19.4%)  con CRV +22.2% (-21.8%)
+      tercio 2  actual +56.1% (-11.9%)  con CRV +48.5% (-11.6%)
+      tercio 3  actual +23.0% (-17.4%)  con CRV +24.4% (-17.7%)
+  +CRV al 15%: +105.6% / -23.8% / 14  vs actual +96.4% / -23.5% / 11  → no pasa (completo sí, mitades sí, tercios 2/3, caída PEOR, meses rojo MÁS); estrés +97.2% → no
+      mitad 1   actual +42.4% (-19.4%)  con CRV +48.3% (-22.6%)
+      mitad 2   actual +30.4% (-18.5%)  con CRV +31.0% (-18.5%)
+      tercio 1  actual +13.2% (-19.4%)  con CRV +24.0% (-22.6%)
+      tercio 2  actual +56.1% (-11.9%)  con CRV +47.5% (-11.2%)
+      tercio 3  actual +23.0% (-17.4%)  con CRV +26.0% (-16.6%)
 
-### LDO (2024-03-02 → 2026-12-02, préstamo 10.0 %/año)
-  LDO sola (100 %): -54.6% / -74.7% / 13 meses rojo, 49 operaciones, acierto 53%
-  +LDO al 10%: +88.0% / -18.7% / 12  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 0/3, caída ok, meses rojo ok); estrés +87.9% → no
-      mitad 1   actual +41.8% (-18.6%)  con LDO +32.5% (-17.8%)
-      mitad 2   actual +35.8% (-15.3%)  con LDO +27.5% (-21.0%)
-      tercio 1  actual +8.4% (-18.6%)  con LDO +2.7% (-17.8%)
-      tercio 2  actual +48.6% (-11.7%)  con LDO +45.8% (-10.4%)
-      tercio 3  actual +19.1% (-14.0%)  con LDO +14.2% (-16.5%)
-  +LDO al 15%: +73.9% / -21.1% / 13  vs actual +104.9% / -19.2% / 12  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +73.7% → no
-      mitad 1   actual +41.8% (-18.6%)  con LDO +23.3% (-21.1%)
-      mitad 2   actual +35.8% (-15.3%)  con LDO +25.6% (-23.3%)
-      tercio 1  actual +8.4% (-18.6%)  con LDO -3.2% (-21.1%)
-      tercio 2  actual +48.6% (-11.7%)  con LDO +46.0% (-10.7%)
-      tercio 3  actual +19.1% (-14.0%)  con LDO +12.1% (-19.0%)
+### LDO (2024-04-01 → 2027-01-01, préstamo 10.0 %/año)
+  LDO sola (100 %): -2.4% / -52.9% / 11 meses rojo, 49 operaciones, acierto 55%
+  +LDO al 10%: +91.4% / -24.2% / 12  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 0/3, caída PEOR, meses rojo MÁS); estrés +91.2% → no
+      mitad 1   actual +42.4% (-19.4%)  con LDO +40.2% (-19.3%)
+      mitad 2   actual +30.4% (-18.5%)  con LDO +25.0% (-21.5%)
+      tercio 1  actual +13.2% (-19.4%)  con LDO +12.6% (-19.3%)
+      tercio 2  actual +56.1% (-11.9%)  con LDO +55.8% (-10.4%)
+      tercio 3  actual +23.0% (-17.4%)  con LDO +17.9% (-20.6%)
+  +LDO al 15%: +88.5% / -27.6% / 13  vs actual +96.4% / -23.5% / 11  → no pasa (completo no, mitades no, tercios 2/3, caída PEOR, meses rojo MÁS); estrés +86.2% → no
+      mitad 1   actual +42.4% (-19.4%)  con LDO +43.5% (-19.7%)
+      mitad 2   actual +30.4% (-18.5%)  con LDO +21.8% (-23.7%)
+      tercio 1  actual +13.2% (-19.4%)  con LDO +13.5% (-19.7%)
+      tercio 2  actual +56.1% (-11.9%)  con LDO +56.3% (-10.7%)
+      tercio 3  actual +23.0% (-17.4%)  con LDO +16.5% (-22.0%)
 
 ## 4. Cesta con todas las que pasan
   Ninguna moneda pasa con el 10 % y el 15 % y con costes de estrés.
