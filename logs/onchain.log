@@ -29026,3 +29026,6 @@ requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: ht
 2027-01-02 00:23:05,029 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
 2027-01-02 00:23:06,944 INFO USDC 161.49 (wallet 0.90 + Aave 0.00 + Dolomite 160.59) | ETH +0.11$ BTC -39.14$ ARB +0.00$ | deuda ETH 0.000000 BTC 0.000837 ARB 0.000000 | HF ∞ / Dolomite 3.56 | acumulado 4.80$ -> equity trading 122.45 USD (total 127.25)
 2027-01-02 00:23:10,289 INFO Chequeo de stops completado.
+2027-01-02 00:36:40,596 INFO Arbitrum One | cuenta 0x44Cc8F4417C5353686D93000431b240e9d187923 | Aave pool 0x794a6135 | Dolomite ok | dry_run=False
+2027-01-02 00:36:45,322 INFO USDC 161.49 (wallet 0.90 + Aave 0.00 + Dolomite 160.59) | ETH +0.11$ BTC -38.87$ ARB +0.00$ | deuda ETH 0.000000 BTC 0.000837 ARB 0.000000 | HF ∞ / Dolomite 3.58 | acumulado 4.77$ -> equity trading 122.72 USD (total 127.49)
+2027-01-02 00:36:53,675 INFO Chequeo de stops completado.
