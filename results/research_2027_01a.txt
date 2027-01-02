@@ -1,0 +1,94 @@
+# Cazador de explosiones — datos reales, 2018-07-01 -> 2027-01-02, 28 monedas
+Monedas: BTC (2017-09-01), ETH (2017-09-01), LTC (2017-09-01), BCH (2018-01-01), ETC (2018-08-01), XRP (2019-02-01), XLM (2019-03-01), LINK (2019-06-01), ATOM (2020-01-13), ALGO (2019-08-01), AAVE (2020-12-01), UNI (2020-09-01), CRV (2021-03-01), ADA (2021-03-01), DOGE (2021-05-31), DOT (2021-06-01), SOL (2021-06-01), AVAX (2021-09-01), FIL (2020-12-01), ICP (2021-05-01), SHIB (2021-09-01), NEAR (2022-08-29), INJ (2022-09-01), APT (2022-10-01), ARB (2023-03-01), OP (2022-05-30), SUI (2023-05-01), LDO (2022-11-01)
+Señales de ruptura con volumen: 4227
+
+## TOTAL (2018-07-01 -> 2027-01-02), costes reales
+variante                            retorno  al año   caída Sharpe verdes    ops acierto media/op sin costes sin 5 mej.
+stop 0.25 ATR, deja correr             -93%  -27.1%    -93%  -1.48     6%    630      8%   -1.62%     -0.25%      -142$
+stop 0.5 ATR, deja correr              -97%  -33.4%    -98%  -1.07    22%    645     15%   -1.63%     -0.22%      -177$
+stop 1 ATR, deja correr                -87%  -21.6%    -96%  -0.32    37%    737     26%   -0.76%     +0.52%      -303$
+stop 2 ATR, deja correr                -82%  -18.3%    -95%  -0.11    42%    508     38%   -0.52%     +0.91%      -259$
+stop 0.25 ATR, persigue pegado         -93%  -27.0%    -93%  -2.96     2%    675     19%   -1.57%     -0.24%      -118$
+stop 0.5 ATR, persigue pegado          -93%  -27.1%    -93%  -3.00     5%    646     25%   -1.64%     -0.30%      -119$
+stop 1 ATR, persigue pegado            -93%  -27.1%    -94%  -1.60     8%    594     31%   -1.73%     -0.40%      -137$
+stop 2 ATR, persigue pegado            -89%  -23.1%    -95%  -0.38    33%    848     39%   -0.74%     +0.58%      -212$
+tras calma, 0.5 ATR, deja correr       -60%  -10.3%    -72%  -0.41    26%    566     17%   -0.54%     +0.46%      -130$
+tras calma, 1 ATR, deja correr         -25%   -3.3%    -71%   0.01    39%    421     29%   -0.04%     +0.91%      -132$
+canal 10 días, 0.5 ATR                 -96%  -32.0%    -97%  -0.98    20%    690     14%   -1.49%     -0.09%      -194$
+canal 40 días, 0.5 ATR                 -97%  -32.9%    -97%  -1.15    18%    614     14%   -1.74%     -0.22%      -158$
+solo largos, 0.5 ATR                   -93%  -27.1%    -95%  -0.98    15%    737     15%   -1.31%     -0.05%      -192$
+solo BTC/ETH, 0.5 ATR                  +10%   +1.1%    -26%   0.16    28%    180     22%   +0.29%     +0.78%       -40$
+solo BTC/ETH, 2 ATR                    -23%   -3.0%    -44%  -0.08    36%    135     44%   -0.50%     +0.16%       -76$
+
+## 1ª MITAD (2018-07-01 -> 2022-10-01), costes reales
+variante                            retorno  al año   caída Sharpe verdes    ops acierto media/op sin costes sin 5 mej.
+stop 0.25 ATR, deja correr             -93%  -46.8%    -93%  -2.09    12%    630      8%   -1.62%     -0.25%      -142$
+stop 0.5 ATR, deja correr              -80%  -31.7%    -85%  -0.85    27%    476     15%   -1.20%     -0.15%      -158$
+stop 1 ATR, deja correr                -15%   -3.9%    -71%   0.15    40%    323     28%   +0.24%     +1.07%      -220$
+stop 2 ATR, deja correr                -24%   -6.3%    -68%   0.12    44%    222     40%   +0.33%     +1.32%      -192$
+stop 0.25 ATR, persigue pegado         -93%  -46.7%    -93%  -4.23     4%    675     19%   -1.57%     -0.24%      -118$
+stop 0.5 ATR, persigue pegado          -93%  -46.9%    -93%  -4.30    10%    646     25%   -1.64%     -0.30%      -119$
+stop 1 ATR, persigue pegado            -93%  -46.1%    -93%  -2.21    15%    587     31%   -1.71%     -0.40%      -136$
+stop 2 ATR, persigue pegado            -40%  -11.5%    -69%  -0.08    29%    351     41%   -0.22%     +0.62%      -155$
+tras calma, 0.5 ATR, deja correr       -30%   -8.0%    -44%  -0.30    25%    256     18%   -0.44%     +0.41%       -95$
+tras calma, 1 ATR, deja correr         -24%   -6.1%    -60%  -0.10    35%    195     28%   -0.27%     +0.53%      -131$
+canal 10 días, 0.5 ATR                 -82%  -33.6%    -88%  -0.85    23%    515     15%   -1.18%     -0.12%      -178$
+canal 40 días, 0.5 ATR                 -79%  -30.4%    -82%  -0.94    17%    405     15%   -1.37%     -0.29%      -137$
+solo largos, 0.5 ATR                   -51%  -15.5%    -63%  -0.38    23%    405     16%   -0.55%     +0.31%      -144$
+solo BTC/ETH, 0.5 ATR                  +10%   +2.4%    -26%   0.26    31%    104     21%   +0.49%     +0.99%       -39$
+solo BTC/ETH, 2 ATR                     -8%   -1.9%    -42%   0.02    40%     76     43%   -0.13%     +0.58%       -59$
+
+## 2ª MITAD (2022-10-01 -> 2027-01-02), costes reales
+variante                            retorno  al año   caída Sharpe verdes    ops acierto media/op sin costes sin 5 mej.
+stop 0.25 ATR, deja correr             -93%  -46.9%    -95%  -1.77    27%    732      8%   -1.37%     +0.19%      -147$
+stop 0.5 ATR, deja correr              -92%  -45.0%    -93%  -1.33    23%    702     15%   -1.26%     +0.30%      -147$
+stop 1 ATR, deja correr                -82%  -33.6%    -88%  -0.72    37%    443     25%   -1.32%     +0.09%      -151$
+stop 2 ATR, deja correr                -33%   -8.9%    -82%   0.06    44%    293     38%   +0.01%     +1.20%      -135$
+stop 0.25 ATR, persigue pegado         -93%  -46.8%    -93%  -3.71     0%    744     18%   -1.43%     -0.00%      -121$
+stop 0.5 ATR, persigue pegado          -93%  -46.8%    -93%  -3.71     6%    735     23%   -1.44%     -0.00%      -127$
+stop 1 ATR, persigue pegado            -93%  -46.9%    -93%  -2.11     8%    679     30%   -1.50%     -0.09%      -130$
+stop 2 ATR, persigue pegado            -67%  -22.9%    -82%  -0.35    40%    497     40%   -0.62%     +0.54%      -133$
+tras calma, 0.5 ATR, deja correr       -37%  -10.4%    -46%  -0.41    27%    310     17%   -0.49%     +0.49%       -87$
+tras calma, 1 ATR, deja correr          +2%   +0.6%    -32%   0.15    42%    226     31%   +0.24%     +1.24%       -49$
+canal 10 días, 0.5 ATR                 -84%  -34.7%    -87%  -0.83    25%    707     15%   -0.85%     +0.48%      -160$
+canal 40 días, 0.5 ATR                 -82%  -32.8%    -85%  -0.87    31%    592     15%   -0.94%     +0.37%      -137$
+solo largos, 0.5 ATR                   -79%  -30.6%    -84%  -0.84    21%    602     15%   -0.81%     +0.46%      -130$
+solo BTC/ETH, 0.5 ATR                   -1%   -0.3%    -14%   0.02    25%     76     24%   -0.00%     +0.49%       -22$
+solo BTC/ETH, 2 ATR                    -16%   -3.9%    -22%  -0.26    31%     59     44%   -0.97%     -0.39%       -42$
+
+## ¿Cuánto pesan los costes? TOTAL, mismo sistema (retorno al año / caída)
+stop 0.25 ATR, deja correr         sin   -5.0% /  -68%  ·  barato  -15.9% /  -83%  ·  real  -27.1% /  -93%
+stop 0.5 ATR, deja correr          sin   -2.0% /  -65%  ·  barato  -11.5% /  -80%  ·  real  -33.4% /  -98%
+stop 1 ATR, deja correr            sin   +3.9% /  -82%  ·  barato   -3.7% /  -88%  ·  real  -21.6% /  -96%
+stop 2 ATR, deja correr            sin   +4.5% /  -80%  ·  barato   -3.9% /  -87%  ·  real  -18.3% /  -95%
+stop 0.25 ATR, persigue pegado     sin  -12.1% /  -69%  ·  barato  -26.9% /  -93%  ·  real  -27.0% /  -93%
+stop 0.5 ATR, persigue pegado      sin  -12.3% /  -74%  ·  barato  -24.8% /  -92%  ·  real  -27.1% /  -93%
+stop 1 ATR, persigue pegado        sin   -8.7% /  -76%  ·  barato  -17.9% /  -89%  ·  real  -27.1% /  -94%
+stop 2 ATR, persigue pegado        sin   +7.1% /  -71%  ·  barato   -0.1% /  -79%  ·  real  -23.1% /  -95%
+
+## ¿La señal acierta las explosiones? Veces que avanza 3 ATR a favor antes de tocar el stop, máx. 30 días
+stop 0.25 ATR: con señal  8.3% · al azar  8.2% · en teoría, sin ventaja  7.7%
+stop 0.5  ATR: con señal 15.7% · al azar 14.1% · en teoría, sin ventaja 14.3%
+stop 1    ATR: con señal 27.0% · al azar 23.0% · en teoría, sin ventaja 25.0%
+stop 2    ATR: con señal 42.8% · al azar 32.2% · en teoría, sin ventaja 40.0%
+
+## Control: entradas al azar con el mismo stop y salida (20 veces), retorno total con costes reales y media bruta por operación
+stop 0.5 ATR, deja correr          señal -33.4%/año, bruto -0.22% · azar: mediana -19.9%/año, bruto +0.24%; la señal gana a 0% de los azares
+stop 2 ATR, deja correr            señal -18.3%/año, bruto +0.91% · azar: mediana -17.1%/año, bruto -0.15%; la señal gana a 40% de los azares
+
+## Detalle de la variante principal (stop 0.5 ATR, deja correr)
+Por año: 2018 -5%, 2019 +1%, 2020 -22%, 2021 -57%, 2022 -39%, 2023 -72%, 2024 -43%, 2025 +0%, 2026 +0%, 2027 +0%
+largos: 545 ops, acierto 15%, media neta -1.24%, resultado -50 $
+cortos: 100 ops, acierto 13%, media neta -3.79%, resultado -62 $
+Racha más larga de pérdidas seguidas: 38. Dura 7 h de mediana. Operaciones por semana: 1.5
+Mejores: FIL largo 2021-03-26 +105%, SOL largo 2023-10-20 +63%, XLM largo 2021-01-06 +57%, BCH largo 2020-01-03 +56%, CRV largo 2021-10-23 +46%, FIL largo 2022-07-30 +45%, XRP largo 2020-11-23 +43%, DOGE largo 2022-10-29 +41%
+
+## VEREDICTO con el criterio fijado antes
+stop 0.25 ATR, deja correr         total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 0.5 ATR, deja correr          total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 1 ATR, deja correr            total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 2 ATR, deja correr            total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 0.25 ATR, persigue pegado     total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 0.5 ATR, persigue pegado      total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 1 ATR, persigue pegado        total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
+stop 2 ATR, persigue pegado        total NO · mitades NO · caída NO · verdes NO · sin 5 NO · vecinos NO -> no pasa
